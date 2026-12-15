@@ -181,6 +181,10 @@ export default function Gallery() {
                 </span>
               )}
             </p>
+            <p>
+              Here is a collections of art I created! I do art for fun! I do art for myself!
+            </p>
+            <p>*Generally in order of creation, don't trust the dates!*</p>
             {import.meta.env.DEV && artworks.length > 1 && (
               <p className="gallery-dev-hint">
                 Type a position number, drag cards, or use arrows to reorder • Eye toggles public/private

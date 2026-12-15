@@ -2,6 +2,79 @@ import fs from "node:fs";
 import path from "node:path";
 
 const VIDEO_EXTENSIONS = new Set([".mp4", ".webm", ".mov", ".m4v", ".ogg"]);
+const NETSCAPE_LOOP_PREFIX = Buffer.from([
+  0x21, 0xff, 0x0b,
+  0x4e, 0x45, 0x54, 0x53, 0x43, 0x41, 0x50, 0x45, 0x32, 0x2e, 0x30, // "NETSCAPE2.0"
+  0x03, 0x01,
+]);
+const ANIMEXTS_LOOP_PREFIX = Buffer.from([
+  0x21, 0xff, 0x0b,
+  0x41, 0x4e, 0x49, 0x4d, 0x45, 0x58, 0x54, 0x53, 0x31, 0x2e, 0x30, // "ANIMEXTS1.0"
+  0x03, 0x01,
+]);
+const INFINITE_LOOP_BLOCK = Buffer.concat([
+  NETSCAPE_LOOP_PREFIX,
+  Buffer.from([0x00, 0x00, 0x00]),
+]);
+
+function countGifGraphicControls(buf) {
+  let count = 0;
+  for (let i = 13; i + 3 < buf.length; i++) {
+    if (buf[i] === 0x21 && buf[i + 1] === 0xf9 && buf[i + 2] === 0x04) {
+      count++;
+      if (count >= 2) return count;
+    }
+  }
+  return count;
+}
+
+/**
+ * Losslessly ensures an animated GIF loops forever (NETSCAPE2.0 loopCount = 0).
+ * Never re-encodes frames or modifies single-frame static GIFs.
+ */
+function ensureGifLoopsForever(filePath) {
+  if (!filePath.toLowerCase().endsWith(".gif") || !fs.existsSync(filePath)) {
+    return false;
+  }
+  const buf = fs.readFileSync(filePath);
+  if (buf.length < 14) return false;
+  const sig = buf.subarray(0, 6).toString("ascii");
+  if (sig !== "GIF89a" && sig !== "GIF87a") return false;
+
+  // Case 1: Existing NETSCAPE2.0 or ANIMEXTS1.0 loop extension -> patch loopCount to 0x0000
+  let idx = buf.indexOf(NETSCAPE_LOOP_PREFIX);
+  let prefixLen = NETSCAPE_LOOP_PREFIX.length;
+  if (idx === -1) {
+    idx = buf.indexOf(ANIMEXTS_LOOP_PREFIX);
+    prefixLen = ANIMEXTS_LOOP_PREFIX.length;
+  }
+  if (idx !== -1 && idx + prefixLen + 2 <= buf.length) {
+    if (buf[idx + prefixLen] === 0x00 && buf[idx + prefixLen + 1] === 0x00) {
+      return false; // Already infinite
+    }
+    const patched = Buffer.from(buf);
+    patched[idx + prefixLen] = 0x00;
+    patched[idx + prefixLen + 1] = 0x00;
+    fs.writeFileSync(filePath, patched);
+    return true;
+  }
+
+  // Case 2: Multi-frame GIF missing loop extension -> insert NETSCAPE2.0 block after GCT
+  if (countGifGraphicControls(buf) < 2) return false;
+  const packed = buf[10];
+  const hasGct = (packed & 0x80) !== 0;
+  const gctSize = hasGct ? 3 * (1 << ((packed & 0x07) + 1)) : 0;
+  const insertAt = 13 + gctSize;
+  if (insertAt > buf.length) return false;
+
+  const head = Buffer.from(buf.subarray(0, insertAt));
+  if (sig === "GIF87a") {
+    head.write("GIF89a", 0, "ascii");
+  }
+  const patched = Buffer.concat([head, INFINITE_LOOP_BLOCK, buf.subarray(insertAt)]);
+  fs.writeFileSync(filePath, patched);
+  return true;
+}
 
 function sanitizeSlug(raw) {
   const cleaned = String(raw || "")
@@ -151,6 +224,8 @@ export default function artUploaderPlugin() {
               out.on("error", reject);
               req.on("error", reject);
             });
+
+            ensureGifLoopsForever(targetFile);
 
             return sendJson(res, 200, {
               src: `/art/${slug}/${safeFilename}`,

@@ -1,5 +1,36 @@
 [
   {
+    "id": "look",
+    "title": "LOOK",
+    "startDate": "2026-09-19",
+    "endDate": "2026-09-20",
+    "note": "Inspired by The Prequel web series and a terrible trip to Little Ceasars",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797325862947-2",
+        "src": "/art/look/LOOK-cc2.gif",
+        "type": "image",
+        "label": "LOOK",
+        "date": "2026-09-20"
+      },
+      {
+        "id": "v-1797325870944-1",
+        "src": "/art/look/LOOK.gif",
+        "type": "image",
+        "label": "LOOK",
+        "date": "2026-09-19"
+      },
+      {
+        "id": "v-1797325862946-1",
+        "src": "/art/look/LOOK-cc.gif",
+        "type": "image",
+        "label": "LOOK",
+        "date": "2026-09-19"
+      }
+    ]
+  },
+  {
     "id": "wallpaper-compilation",
     "title": "Wallpaper compilation",
     "startDate": "2024-10-07",
@@ -186,32 +217,6 @@
         "type": "image",
         "label": "horsey",
         "date": "2025-08-23"
-      }
-    ]
-  },
-  {
-    "id": "look",
-    "title": "LOOK",
-    "note": "Inspired by a hectic experience at a Little Ceasars and The Prequel webseries",
-    "defaultVersionIndex": 0,
-    "versions": [
-      {
-        "id": "v-1797311784493-1",
-        "src": "/art/look/LOOK-cc2.gif",
-        "type": "image",
-        "label": "LOOK Final Color"
-      },
-      {
-        "id": "v-1797311807795-1",
-        "src": "/art/look/LOOK.gif",
-        "type": "image",
-        "label": "LOOK sketch"
-      },
-      {
-        "id": "v-1797311787709-1",
-        "src": "/art/look/LOOK-cc.gif",
-        "type": "image",
-        "label": "LOOK alt speed"
       }
     ]
   },
