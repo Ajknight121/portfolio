@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { FaPlay, FaYoutube } from "react-icons/fa";
 import type { ArtVersion } from "../types/art";
 import { inferMediaType } from "../data/artworks";
@@ -10,6 +10,19 @@ import {
 
 export type StageImageSizeMode = "original" | "fit";
 
+export interface ImageDimensions {
+  width: number;
+  height: number;
+}
+
+const imageDimensionCache = new Map<string, ImageDimensions>();
+
+export function getCachedImageDimensions(
+  src: string
+): ImageDimensions | undefined {
+  return imageDimensionCache.get(src);
+}
+
 interface ArtMediaProps {
   version: ArtVersion;
   alt: string;
@@ -17,6 +30,7 @@ interface ArtMediaProps {
   className?: string;
   imageSizeMode?: StageImageSizeMode;
   onImageClick?: () => void;
+  onImageDimensions?: (dimensions: ImageDimensions) => void;
 }
 
 export default function ArtMedia({
@@ -26,26 +40,39 @@ export default function ArtMedia({
   className = "",
   imageSizeMode = "original",
   onImageClick,
+  onImageDimensions,
 }: ArtMediaProps) {
-  const [loaded, setLoaded] = useState(false);
-  const [isPixelArt, setIsPixelArt] = useState(false);
+  const cachedDims = getCachedImageDimensions(version.src);
+  const [loaded, setLoaded] = useState(() => Boolean(cachedDims));
+  const [isPixelArt, setIsPixelArt] = useState(() =>
+    cachedDims ? cachedDims.width <= 256 && cachedDims.height <= 256 : false
+  );
   const imgRef = useRef<HTMLImageElement>(null);
   const mediaType = version.type || inferMediaType(version.src);
   const youtubeId = extractYouTubeId(version.src);
 
-  const inspectImageDimensions = (img: HTMLImageElement) => {
-    if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-      setLoaded(true);
-      setIsPixelArt(img.naturalWidth <= 256 && img.naturalHeight <= 256);
-    }
-  };
+  const inspectImageDimensions = useCallback(
+    (img: HTMLImageElement) => {
+      if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+        const dims: ImageDimensions = {
+          width: img.naturalWidth,
+          height: img.naturalHeight,
+        };
+        imageDimensionCache.set(version.src, dims);
+        setLoaded(true);
+        setIsPixelArt(dims.width <= 256 && dims.height <= 256);
+        onImageDimensions?.(dims);
+      }
+    },
+    [version.src, onImageDimensions]
+  );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const img = imgRef.current;
-    if (img && img.complete) {
+    if (img && img.complete && img.naturalWidth > 0 && img.naturalHeight > 0) {
       inspectImageDimensions(img);
     }
-  }, [version.src]);
+  }, [version.src, inspectImageDimensions]);
 
   if (mediaType === "youtube" || youtubeId) {
     if (mode === "stage" && youtubeId) {

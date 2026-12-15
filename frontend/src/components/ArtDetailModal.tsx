@@ -15,7 +15,10 @@ import {
   getDefaultVersionIndex,
   inferMediaType,
 } from "../data/artworks";
-import ArtMedia, { type StageImageSizeMode } from "./ArtMedia";
+import ArtMedia, {
+  getCachedImageDimensions,
+  type StageImageSizeMode,
+} from "./ArtMedia";
 
 interface ArtDetailModalProps {
   piece: ArtPiece;
@@ -26,6 +29,17 @@ interface ArtDetailModalProps {
 }
 
 type ModalPhase = "entering" | "open" | "closing";
+
+const SMALL_IMAGE_FIT_THRESHOLD_PX = 50;
+
+function isSmallImage(width: number, height: number): boolean {
+  return (
+    width > 0 &&
+    height > 0 &&
+    (width < SMALL_IMAGE_FIT_THRESHOLD_PX ||
+      height < SMALL_IMAGE_FIT_THRESHOLD_PX)
+  );
+}
 
 export default function ArtDetailModal({
   piece,
@@ -38,8 +52,31 @@ export default function ArtDetailModal({
     getDefaultVersionIndex(piece)
   );
   const [phase, setPhase] = useState<ModalPhase>("entering");
-  const [imageSizeMode, setImageSizeMode] =
-    useState<StageImageSizeMode>("original");
+  const [detectedDefaultModes, setDetectedDefaultModes] = useState<
+    Record<string, StageImageSizeMode>
+  >(() => {
+    const initialVersion =
+      piece.versions[getDefaultVersionIndex(piece)] ?? piece.versions[0];
+    if (
+      !initialVersion ||
+      (initialVersion.type || inferMediaType(initialVersion.src)) !== "image"
+    ) {
+      return {};
+    }
+    const originImg = originMediaEl?.querySelector("img");
+    if (
+      originImg &&
+      originImg.complete &&
+      isSmallImage(originImg.naturalWidth, originImg.naturalHeight)
+    ) {
+      const initialKey = initialVersion.id || initialVersion.src;
+      return { [initialKey]: "fit" };
+    }
+    return {};
+  });
+  const [userSizeOverrides, setUserSizeOverrides] = useState<
+    Record<string, StageImageSizeMode>
+  >({});
 
   const stageRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -48,16 +85,54 @@ export default function ArtDetailModal({
 
   const versions = piece.versions;
   const activeVersion = versions[activeIndex] ?? versions[0];
+  const activeVersionKey = activeVersion
+    ? activeVersion.id || activeVersion.src
+    : "";
   const hasMultipleVersions = versions.length > 1;
   const dateRange = formatArtDateRange(piece.startDate, piece.endDate);
   const isActiveImage = Boolean(
     activeVersion &&
       (activeVersion.type || inferMediaType(activeVersion.src)) === "image"
   );
+  const cachedActiveDims =
+    isActiveImage && activeVersion
+      ? getCachedImageDimensions(activeVersion.src)
+      : undefined;
+  const defaultImageSizeMode: StageImageSizeMode =
+    detectedDefaultModes[activeVersionKey] ??
+    (cachedActiveDims
+      ? isSmallImage(cachedActiveDims.width, cachedActiveDims.height)
+        ? "fit"
+        : "original"
+      : "original");
+  const imageSizeMode: StageImageSizeMode =
+    userSizeOverrides[activeVersionKey] ?? defaultImageSizeMode;
+
+  const handleStageImageDimensions = useCallback(
+    ({ width, height }: { width: number; height: number }) => {
+      if (!activeVersionKey) return;
+      const nextDefault: StageImageSizeMode = isSmallImage(width, height)
+        ? "fit"
+        : "original";
+      setDetectedDefaultModes((prev) =>
+        prev[activeVersionKey] === nextDefault
+          ? prev
+          : { ...prev, [activeVersionKey]: nextDefault }
+      );
+    },
+    [activeVersionKey]
+  );
 
   const toggleImageSizeMode = useCallback(() => {
-    setImageSizeMode((prev) => (prev === "original" ? "fit" : "original"));
-  }, []);
+    if (!activeVersionKey) return;
+    setUserSizeOverrides((prev) => {
+      const current = prev[activeVersionKey] ?? defaultImageSizeMode;
+      return {
+        ...prev,
+        [activeVersionKey]: current === "original" ? "fit" : "original",
+      };
+    });
+  }, [activeVersionKey, defaultImageSizeMode]);
 
   // FLIP Enter Animation: measure modal stage, invert back to clicked card rect, then play to identity
   useLayoutEffect(() => {
@@ -275,7 +350,7 @@ export default function ArtDetailModal({
                 {imageSizeMode === "original" ? (
                   <>
                     <FaExpand aria-hidden="true" />
-                    <span>Original</span>
+                    <span>"Original"</span>
                   </>
                 ) : (
                   <>
@@ -310,6 +385,9 @@ export default function ArtDetailModal({
                     mode="stage"
                     imageSizeMode={imageSizeMode}
                     onImageClick={isActiveImage ? toggleImageSizeMode : undefined}
+                    onImageDimensions={
+                      isActiveImage ? handleStageImageDimensions : undefined
+                    }
                   />
                 )}
               </div>

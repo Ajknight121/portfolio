@@ -13,6 +13,7 @@ import Gallery from "./pages/Gallery";
 
 function App() {
   const [isTop, setIsTop] = useState(true);
+  const [navExpanded, setNavExpanded] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -71,31 +72,43 @@ function App() {
 
   return (
     <>
-      <Navbar expand="lg" fixed="top" className={`navbar ${isTop ? "transparent-bg" : ""}`}>
+      <Navbar
+        expand="lg"
+        fixed="top"
+        expanded={navExpanded}
+        onToggle={setNavExpanded}
+        className={`navbar ${isTop ? "transparent-bg" : ""} ${navExpanded ? "nav-open" : ""}`}
+      >
         <Container fluid>
-          <Navbar.Toggle aria-controls="navbarScroll" />
-          <Navbar.Collapse id="navbarScroll">
-            <Nav className="me-auto my-2 my-lg-0" navbarScroll>
-              <Nav.Link className="navbar-link" onClick={() => handleNavClick("mission-target")} style={{ cursor: "pointer" }}>
-                About
-              </Nav.Link>
-              <Nav.Link className="navbar-link" onClick={() => handleNavClick("projects-target")} style={{ cursor: "pointer" }}>
-                Projects
-              </Nav.Link>
-              <Nav.Link as={Link} to="/resume" className="navbar-link" style={{ cursor: "pointer" }}>
-                Resume
-              </Nav.Link>
-              {/* <Nav.Link as={Link} to="/social" className="navbar-link" style={{ cursor: "pointer" }}>
-                Social
-              </Nav.Link> */}
-              <Nav.Link as={Link} to="/gallery" className="navbar-link" style={{ cursor: "pointer" }}>
-                Gallery
-              </Nav.Link>
-              <Nav.Link className="navbar-link" onClick={toggleTheme} style={{ cursor: "pointer" }}>
-                {theme === "light" ? <FaMoon /> : <FaSun />}
-              </Nav.Link>
-            </Nav>
-          </Navbar.Collapse>
+          <Navbar.Toggle aria-controls="navbarScroll" className="navbar-menu-toggle navbar-button">
+            <span className="navbar-toggler-icon" />
+            <span className="navbar-menu-label">Menu</span>
+          </Navbar.Toggle>
+          <div className="navbar-menu-panel">
+            <div className="navbar-maroon-accent" aria-hidden="true" />
+            <Navbar.Collapse id="navbarScroll">
+              <Nav className="me-auto my-2 my-lg-0" navbarScroll>
+                <Nav.Link className="navbar-link" onClick={() => handleNavClick("mission-target")} style={{ cursor: "pointer" }}>
+                  About
+                </Nav.Link>
+                <Nav.Link className="navbar-link" onClick={() => handleNavClick("projects-target")} style={{ cursor: "pointer" }}>
+                  Projects
+                </Nav.Link>
+                <Nav.Link as={Link} to="/resume" className="navbar-link" style={{ cursor: "pointer" }}>
+                  Resume
+                </Nav.Link>
+                {/* <Nav.Link as={Link} to="/social" className="navbar-link" style={{ cursor: "pointer" }}>
+                  Social
+                </Nav.Link> */}
+                <Nav.Link as={Link} to="/gallery" className="navbar-link" style={{ cursor: "pointer" }}>
+                  Gallery
+                </Nav.Link>
+                <Nav.Link className="navbar-link" onClick={toggleTheme} style={{ cursor: "pointer" }}>
+                  {theme === "light" ? <FaMoon /> : <FaSun />}
+                </Nav.Link>
+              </Nav>
+            </Navbar.Collapse>
+          </div>
         </Container>
       </Navbar>
 

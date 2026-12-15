@@ -545,6 +545,10 @@
   display: block;
 }
 
+.art-media-stage-img:not(.is-loaded) {
+  opacity: 0;
+}
+
 .art-media-stage-img.is-toggleable.is-original {
   cursor: zoom-in;
 }
