@@ -5,7 +5,9 @@ import { artworks } from "../data/artworks";
 import type { ArtPiece } from "../types/art";
 import Art from "../components/Art";
 import ArtDetailModal from "../components/ArtDetailModal";
+import YesNo from "../components/YesNo";
 import "../gallery.css";
+
 
 const DevArtUploadModal = import.meta.env.DEV
   ? lazy(() => import("../components/ArtUploadModal"))
@@ -192,6 +194,7 @@ export default function Gallery() {
             <h3>
               A collection my art! I do art for myself! I do art for fun!!
             </h3>
+            Want to talk about games, art, or music? Reach me on discord @Ajknight with a note so I know you're real
             <p>*Works mostly in order of creation, don't trust the dates!</p>
             <div style={{marginTop: "-10px"}}>**Click images for larger view</div>
             
@@ -301,6 +304,31 @@ export default function Gallery() {
           </section>
         )}
       </main>
+      <div className="gallery-extra-video">
+        <video
+          src="/img/startLiving.mp4"
+          controls
+          playsInline
+          preload="metadata"
+        >
+          Your browser does not support video playback.
+        </video>
+        <a
+          href="https://instagram.com/p/Dg2ZEFVRVPK/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          https://instagram.com/p/Dg2ZEFVRVPK/
+        </a>
+          <p>There continue to be challenges between me and feeling like i'm truly living my life, namely lack of job and car troubles. But I have been building a greater sense of invigoration embracing <b>ALL</b> the things I love and showing it.
+          I've had the nagging thought that I must appear perfect and appropriate on social media but that place is not real.
+          <p>I love art & music, I love dramatic and funny things, and I love all those guys with paws and claws.
+          I want to wake up to do things I love to do, I want my work to be done for more chances to do things I love. I'm not an introvert and i'm no extrovert but I love my friends and I'd like to share more of my things even when they are incomplete and be able to talk about them.</p>
+          <p>Would I like if this site instead was flooded with people?</p> <p><YesNo style={{fontWeight:"bolder"}} styleYes={{color: "red"}} styleNo={{color:"green"}}/>.</p>
+          But I don't care as I've done this art and will continue to do art firstly for myself.
+          </p>
+        
+      </div>
 
       {expanded && (
         <ArtDetailModal

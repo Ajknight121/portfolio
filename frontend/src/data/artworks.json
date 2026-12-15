@@ -103,7 +103,7 @@
     "title": "Javelin Throw",
     "startDate": "2024-07-31",
     "endDate": "2024-08-10",
-    "note": "",
+    "note": "In honor of the Olympics",
     "defaultVersionIndex": 0,
     "versions": [
       {
@@ -248,7 +248,7 @@
         "id": "v-1797325870944-1",
         "src": "/art/look/LOOK.gif",
         "type": "image",
-        "label": "LOOK",
+        "label": "My dearest friend, I urgently request that you direct your attention to the spectacle that is occurring in front of us",
         "date": "2026-09-19"
       },
       {
@@ -370,6 +370,39 @@
         "label": "pineapple trick - original",
         "caption": "https://x.com/LocalBateman/status/2077936574558507184?a=0lCxqkOslEsMADbRawA&s=20",
         "date": "2026-07-16"
+      }
+    ]
+  },
+  {
+    "id": "power-blackout-art",
+    "title": "Power blackout art",
+    "startDate": "2026-08-05",
+    "note": "Neighborhood power outage, I drew my friend's art requests by lantern and flashlight",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797361953578-1",
+        "src": "/art/power-blackout-art/burger-on-the-run.jpg",
+        "type": "image",
+        "label": "burger on the run",
+        "caption": "🍔 - Me",
+        "date": "2026-12-15"
+      },
+      {
+        "id": "v-1797361953578-2",
+        "src": "/art/power-blackout-art/frog-outtage.jpg",
+        "type": "image",
+        "label": "Frog outtage",
+        "caption": "\"A very angry frog, frustrated at the internet not working in his mini pc on his leaf desk, with a fused lightbulb uptop because it's pouring\"",
+        "date": "2026-12-15"
+      },
+      {
+        "id": "v-1797361953578-3",
+        "src": "/art/power-blackout-art/STARZ-out.jpg",
+        "type": "image",
+        "label": "STARZ' out",
+        "caption": "\"A very sad teenager sitting in front of a blank tv screen during a power outage wondering aloud why it no worky\"",
+        "date": "2026-12-15"
       }
     ]
   },
