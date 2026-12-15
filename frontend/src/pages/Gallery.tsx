@@ -289,7 +289,7 @@ export default function Gallery() {
           There continue to be challenges between me and feeling like i'm truly living my life,
           namely lack of job and car troubles. But I have been building a greater sense of
           invigoration embracing <b>ALL</b> the things I love and showing it. I've had the nagging
-          conception that I must appear always perfect and appropriate on social media but that place is not
+          conception that I must appear always cool and perfect on social media but that place is not
           real.
           <p>
             I love art & music, I love dramatic and funny things, and I love all those guys with
