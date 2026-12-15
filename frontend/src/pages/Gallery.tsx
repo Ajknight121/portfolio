@@ -8,7 +8,6 @@ import ArtDetailModal from "../components/ArtDetailModal";
 import YesNo from "../components/YesNo";
 import "../gallery.css";
 
-
 const DevArtUploadModal = import.meta.env.DEV
   ? lazy(() => import("../components/ArtUploadModal"))
   : null;
@@ -35,7 +34,7 @@ export default function Gallery() {
     void import("../utils/artDraftStore").then(({ hasArtDraft }) =>
       hasArtDraft("new").then((exists) => {
         if (!cancelled) setHasNewDraft(exists);
-      })
+      }),
     );
     return () => {
       cancelled = true;
@@ -47,7 +46,7 @@ export default function Gallery() {
     originRect: DOMRect,
     originMediaEl: HTMLElement,
     triggerEl: HTMLElement,
-    options?: { autoPlay?: boolean }
+    options?: { autoPlay?: boolean },
   ) => {
     setExpanded({
       piece,
@@ -78,10 +77,7 @@ export default function Gallery() {
     await persistOrder(ids);
   };
 
-  const handleMoveArtToPosition = async (
-    piece: ArtPiece,
-    nextPosition: number
-  ) => {
+  const handleMoveArtToPosition = async (piece: ArtPiece, nextPosition: number) => {
     if (!import.meta.env.DEV) return;
     const fromIdx = artworks.findIndex((a) => a.id === piece.id);
     const toIdx = Math.max(0, Math.min(artworks.length - 1, nextPosition - 1));
@@ -92,10 +88,7 @@ export default function Gallery() {
     await persistOrder(ids);
   };
 
-  const handleDropReorder = async (
-    targetPiece: ArtPiece,
-    e: React.DragEvent<HTMLElement>
-  ) => {
+  const handleDropReorder = async (targetPiece: ArtPiece, e: React.DragEvent<HTMLElement>) => {
     e.preventDefault();
     setDragOverId(null);
     if (!import.meta.env.DEV || !draggingId || draggingId === targetPiece.id) {
@@ -129,7 +122,7 @@ export default function Gallery() {
   const handleDeleteArt = async (piece: ArtPiece) => {
     if (!import.meta.env.DEV) return;
     const confirmed = window.confirm(
-      `Delete "${piece.title}" from artworks.json? (Any files inside public/art/${piece.id}/ will also be removed.)`
+      `Delete "${piece.title}" from artworks.json? (Any files inside public/art/${piece.id}/ will also be removed.)`,
     );
     if (!confirmed) return;
 
@@ -142,17 +135,12 @@ export default function Gallery() {
     });
   };
 
-  const privateCount = import.meta.env.DEV
-    ? artworks.filter((a) => a.isPrivate).length
-    : 0;
+  const privateCount = import.meta.env.DEV ? artworks.filter((a) => a.isPrivate).length : 0;
   const publicCount = artworks.length - privateCount;
 
   return (
     <div className="gallery-page">
-      <section
-        id="hero-section"
-        style={{ height: "18vh", minHeight: "150px", margin: 0 }}
-      >
+      <section id="hero-section" style={{ height: "18vh", minHeight: "150px", margin: 0 }}>
         <div
           className="hero-content"
           style={{
@@ -191,16 +179,15 @@ export default function Gallery() {
                 </span>
               )}
             </p>
-            <h3>
-              A collection my art! I do art for myself! I do art for fun!!
-            </h3>
-            Want to talk about games, art, or music? Reach me on discord @Ajknight with a note so I know you're real
+            <h3>A collection my art! I do art for myself! I do art for fun!!</h3>
+            Want to talk about games, art, or music? Reach me on discord @Ajknight with a note so I
+            know you're real
             <p>*Works mostly in order of creation, don't trust the dates!</p>
-            <div style={{marginTop: "-10px"}}>**Click images for larger view</div>
-            
+            <div style={{ marginTop: "-10px" }}>**Click images for larger view</div>
             {import.meta.env.DEV && artworks.length > 1 && (
               <p className="gallery-dev-hint">
-                Type a position number, drag cards, or use arrows to reorder • Eye toggles public/private
+                Type a position number, drag cards, or use arrows to reorder • Eye toggles
+                public/private
               </p>
             )}
           </div>
@@ -245,24 +232,17 @@ export default function Gallery() {
                 onSelect={handleSelectArt}
                 onMoveToPosition={
                   import.meta.env.DEV
-                    ? (target, nextPos) =>
-                        void handleMoveArtToPosition(target, nextPos)
+                    ? (target, nextPos) => void handleMoveArtToPosition(target, nextPos)
                     : undefined
                 }
                 onMovePrev={
-                  import.meta.env.DEV
-                    ? (target) => void handleMoveArt(target, -1)
-                    : undefined
+                  import.meta.env.DEV ? (target) => void handleMoveArt(target, -1) : undefined
                 }
                 onMoveNext={
-                  import.meta.env.DEV
-                    ? (target) => void handleMoveArt(target, 1)
-                    : undefined
+                  import.meta.env.DEV ? (target) => void handleMoveArt(target, 1) : undefined
                 }
                 onTogglePrivate={
-                  import.meta.env.DEV
-                    ? (target) => void handleTogglePrivate(target)
-                    : undefined
+                  import.meta.env.DEV ? (target) => void handleTogglePrivate(target) : undefined
                 }
                 onEdit={
                   import.meta.env.DEV
@@ -273,11 +253,7 @@ export default function Gallery() {
                     : undefined
                 }
                 onDelete={import.meta.env.DEV ? handleDeleteArt : undefined}
-                onDragStart={
-                  import.meta.env.DEV
-                    ? (target) => setDraggingId(target.id)
-                    : undefined
-                }
+                onDragStart={import.meta.env.DEV ? (target) => setDraggingId(target.id) : undefined}
                 onDragOver={
                   import.meta.env.DEV
                     ? (target, e) => {
@@ -287,9 +263,7 @@ export default function Gallery() {
                     : undefined
                 }
                 onDrop={
-                  import.meta.env.DEV
-                    ? (target, e) => void handleDropReorder(target, e)
-                    : undefined
+                  import.meta.env.DEV ? (target, e) => void handleDropReorder(target, e) : undefined
                 }
                 onDragEnd={
                   import.meta.env.DEV
@@ -305,29 +279,33 @@ export default function Gallery() {
         )}
       </main>
       <div className="gallery-extra-video">
-        <video
-          src="/img/startLiving.mp4"
-          controls
-          playsInline
-          preload="metadata"
-        >
+        <video src="/img/startLiving.mp4" controls playsInline preload="metadata">
           Your browser does not support video playback.
         </video>
-        <a
-          href="https://instagram.com/p/Dg2ZEFVRVPK/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a href="https://instagram.com/p/Dg2ZEFVRVPK/" target="_blank" rel="noopener noreferrer">
           https://instagram.com/p/Dg2ZEFVRVPK/
         </a>
-          <p>There continue to be challenges between me and feeling like i'm truly living my life, namely lack of job and car troubles. But I have been building a greater sense of invigoration embracing <b>ALL</b> the things I love and showing it.
-          I've had the nagging thought that I must appear perfect and appropriate on social media but that place is not real.
-          <p>I love art & music, I love dramatic and funny things, and I love all those guys with paws and claws.
-          I want to wake up to do things I love to do, I want my work to be done for more chances to do things I love. I'm not an introvert and i'm no extrovert but I love my friends and I'd like to share more of my things even when they are incomplete and be able to talk about them.</p>
-          <p>Would I like if this site instead was flooded with people?</p> <p><YesNo style={{fontWeight:"bolder"}} styleYes={{color: "red"}} styleNo={{color:"green"}}/>.</p>
-          But I don't care as I've done this art and will continue to do art firstly for myself.
+        <p>
+          There continue to be challenges between me and feeling like i'm truly living my life,
+          namely lack of job and car troubles. But I have been building a greater sense of
+          invigoration embracing <b>ALL</b> the things I love and showing it. I've had the nagging
+          conception that I must appear always perfect and appropriate on social media but that place is not
+          real.
+          <p>
+            I love art & music, I love dramatic and funny things, and I love all those guys with
+            paws and claws. I want to wake up to do things I love to do, I want my work to be done
+            for more chances to do things I love. I'm not an introvert and also no extrovert but I
+            love my friends and I'd like to share more of my things even when they are incomplete
+            and be able to talk about them!
           </p>
-        
+          <p>Would I like if this site instead was flooded with people? <YesNo
+              style={{ fontWeight: "bolder" }}
+              styleYes={{ color: "red" }}
+              styleNo={{ color: "green" }}
+            />.</p>{" "}
+          
+             But I don't care as I've done this art and will continue to do art firstly for myself.
+        </p>
       </div>
 
       {expanded && (
