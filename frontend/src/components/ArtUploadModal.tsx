@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   FaArrowDown,
@@ -8,15 +8,28 @@ import {
   FaTimes,
   FaTrash,
   FaUpload,
+  FaYoutube,
 } from "react-icons/fa";
 import type { ArtMediaType, ArtPiece } from "../types/art";
 import { getDefaultVersionIndex, inferMediaType } from "../data/artworks";
 import { extractFileDates } from "../utils/fileDates";
+import {
+  extractYouTubeId,
+  getYouTubeThumbnailUrl,
+  getYouTubeWatchUrl,
+} from "../utils/youtube";
+import {
+  deleteArtDraft,
+  loadArtDraft,
+  saveArtDraft,
+  type StoredArtDraft,
+} from "../utils/artDraftStore";
 
 interface ArtUploadModalProps {
   initialPiece?: ArtPiece | null;
   onClose: () => void;
   onSaved?: (piece: ArtPiece) => void;
+  onDraftChange?: (hasDraft: boolean) => void;
 }
 
 interface DraftVersion {
@@ -45,12 +58,82 @@ function defaultLabelFromFilename(filename: string): string {
   return stem.replace(/[-_]+/g, " ").trim() || "Version";
 }
 
+function previewUrlForExistingVersion(src: string, type: ArtMediaType): string {
+  if (type === "youtube") {
+    const ytId = extractYouTubeId(src);
+    if (ytId) return getYouTubeThumbnailUrl(ytId);
+  }
+  return src;
+}
+
+function buildInitialVersions(initialPiece?: ArtPiece | null): DraftVersion[] {
+  return (initialPiece?.versions ?? []).map((v, idx) => {
+    const type = v.type || inferMediaType(v.src);
+    return {
+      uid: `existing-${idx}-${v.id}`,
+      id: v.id,
+      existingSrc: v.src,
+      previewUrl: previewUrlForExistingVersion(v.src, type),
+      type,
+      label: v.label ?? "",
+      caption: v.caption ?? "",
+      date: v.date ?? "",
+    };
+  });
+}
+
+function hasAnyDraftContent(draft: StoredArtDraft): boolean {
+  return Boolean(
+    draft.title.trim() ||
+      draft.slug.trim() ||
+      draft.startDate ||
+      draft.endDate ||
+      draft.tagsText.trim() ||
+      draft.note.trim() ||
+      draft.isPrivate ||
+      draft.versions.length > 0
+  );
+}
+
+function shouldPersistDraft(
+  draft: StoredArtDraft,
+  initialPiece?: ArtPiece | null
+): boolean {
+  if (!initialPiece) {
+    return hasAnyDraftContent(draft);
+  }
+  if (
+    draft.title !== (initialPiece.title ?? "") ||
+    draft.startDate !== (initialPiece.startDate ?? "") ||
+    draft.endDate !== (initialPiece.endDate ?? "") ||
+    draft.tagsText !== (initialPiece.tags?.join(", ") ?? "") ||
+    draft.note !== (initialPiece.note ?? "") ||
+    Boolean(draft.isPrivate) !== Boolean(initialPiece.isPrivate) ||
+    draft.defaultIdx !== getDefaultVersionIndex(initialPiece) ||
+    draft.versions.length !== initialPiece.versions.length
+  ) {
+    return true;
+  }
+  return draft.versions.some((v, idx) => {
+    const orig = initialPiece.versions[idx];
+    return (
+      Boolean(v.file) ||
+      v.existingSrc !== orig.src ||
+      v.label !== (orig.label ?? "") ||
+      v.caption !== (orig.caption ?? "") ||
+      v.date !== (orig.date ?? "")
+    );
+  });
+}
+
 export default function ArtUploadModal({
   initialPiece,
   onClose,
   onSaved,
+  onDraftChange,
 }: ArtUploadModalProps) {
   const isEditing = Boolean(initialPiece);
+  const draftKey = initialPiece ? `edit:${initialPiece.id}` : "new";
 
   const [title, setTitle] = useState(initialPiece?.title ?? "");
   const [slug, setSlug] = useState(initialPiece?.id ?? "");
@@ -65,28 +148,196 @@ export default function ArtUploadModal({
   );
   const [tagsText, setTagsText] = useState(initialPiece?.tags?.join(", ") ?? "");
   const [note, setNote] = useState(initialPiece?.note ?? "");
+  const [isPrivate, setIsPrivate] = useState(Boolean(initialPiece?.isPrivate));
   const [defaultIdx, setDefaultIdx] = useState<number>(
     initialPiece ? getDefaultVersionIndex(initialPiece) : 0
   );
   const [versions, setVersions] = useState<DraftVersion[]>(() =>
-    (initialPiece?.versions ?? []).map((v, idx) => ({
-      uid: `existing-${idx}-${v.id}`,
-      id: v.id,
-      existingSrc: v.src,
-      previewUrl: v.src,
-      type: v.type || inferMediaType(v.src),
-      label: v.label ?? "",
-      caption: v.caption ?? "",
-      date: v.date ?? "",
-    }))
+    buildInitialVersions(initialPiece)
   );
 
+  const [draftLoaded, setDraftLoaded] = useState(false);
+  const [draftStatus, setDraftStatus] = useState<
+    "idle" | "restored" | "saved"
+  >("idle");
   const [isDragging, setIsDragging] = useState(false);
+  const [youtubeUrlInput, setYoutubeUrlInput] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const createdUrlsRef = useRef<string[]>([]);
+  const skipPersistOnCloseRef = useRef(false);
+  const latestDraftRef = useRef<StoredArtDraft | null>(null);
+
+  // Restore saved draft from IndexedDB on mount
+  useEffect(() => {
+    let cancelled = false;
+
+    void (async () => {
+      const stored = await loadArtDraft(draftKey);
+      if (cancelled) return;
+
+      if (stored && hasAnyDraftContent(stored)) {
+        setTitle(stored.title);
+        setSlug(stored.slug);
+        setSlugTouched(stored.slugTouched);
+        setStartDate(stored.startDate);
+        setStartDateTouched(stored.startDateTouched);
+        setEndDate(stored.endDate);
+        setEndDateTouched(stored.endDateTouched);
+        setTagsText(stored.tagsText);
+        setNote(stored.note);
+        setIsPrivate(Boolean(stored.isPrivate));
+        setDefaultIdx(stored.defaultIdx);
+        setVersions(
+          stored.versions.map((v) => {
+            let previewUrl = previewUrlForExistingVersion(
+              v.existingSrc || "",
+              v.type
+            );
+            if (v.file) {
+              previewUrl = URL.createObjectURL(v.file);
+              createdUrlsRef.current.push(previewUrl);
+            }
+            return {
+              ...v,
+              previewUrl,
+            };
+          })
+        );
+        setDraftStatus("restored");
+      }
+
+      setDraftLoaded(true);
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [draftKey]);
+
+  // Build current draft snapshot & auto-save (debounced) to IndexedDB
+  useEffect(() => {
+    if (!draftLoaded || skipPersistOnCloseRef.current) return;
+
+    const snapshot: StoredArtDraft = {
+      key: draftKey,
+      updatedAt: Date.now(),
+      title,
+      slug,
+      slugTouched,
+      startDate,
+      startDateTouched,
+      endDate,
+      endDateTouched,
+      tagsText,
+      note,
+      isPrivate,
+      defaultIdx,
+      versions: versions.map((v) => ({
+        uid: v.uid,
+        id: v.id,
+        file: v.file,
+        existingSrc: v.existingSrc,
+        type: v.type,
+        label: v.label,
+        caption: v.caption,
+        date: v.date,
+        modifiedDate: v.modifiedDate,
+      })),
+    };
+
+    latestDraftRef.current = snapshot;
+
+    const timer = window.setTimeout(() => {
+      if (skipPersistOnCloseRef.current) return;
+      if (shouldPersistDraft(snapshot, initialPiece)) {
+        void saveArtDraft(snapshot).then(() => {
+          setDraftStatus("saved");
+          if (!isEditing) onDraftChange?.(true);
+        });
+      } else {
+        void deleteArtDraft(draftKey).then(() => {
+          setDraftStatus("idle");
+          if (!isEditing) onDraftChange?.(false);
+        });
+      }
+    }, 250);
+
+    return () => window.clearTimeout(timer);
+  }, [
+    defaultIdx,
+    draftKey,
+    draftLoaded,
+    endDate,
+    endDateTouched,
+    initialPiece,
+    isEditing,
+    isPrivate,
+    note,
+    onDraftChange,
+    slug,
+    slugTouched,
+    startDate,
+    startDateTouched,
+    tagsText,
+    title,
+    versions,
+  ]);
+
+  // Flush any pending draft immediately when closing so fast clicks off never lose changes
+  const handleCloseKeepingDraft = useCallback(() => {
+    if (saving) return;
+    const latest = latestDraftRef.current;
+    if (draftLoaded && !skipPersistOnCloseRef.current && latest) {
+      if (shouldPersistDraft(latest, initialPiece)) {
+        void saveArtDraft(latest).then(() => {
+          if (!isEditing) onDraftChange?.(true);
+        });
+      } else {
+        void deleteArtDraft(draftKey).then(() => {
+          if (!isEditing) onDraftChange?.(false);
+        });
+      }
+    }
+    onClose();
+  }, [draftKey, draftLoaded, initialPiece, isEditing, onClose, onDraftChange, saving]);
+
+  const handleDiscardDraft = async () => {
+    if (saving) return;
+    const confirmed = window.confirm(
+      isEditing
+        ? "Discard your unsaved edits and revert to the saved artwork?"
+        : "Discard this draft and clear all fields and queued files?"
+    );
+    if (!confirmed) return;
+
+    skipPersistOnCloseRef.current = true;
+    await deleteArtDraft(draftKey);
+    if (!isEditing) onDraftChange?.(false);
+
+    // Revoke previously created object URLs and reset form cleanly
+    createdUrlsRef.current.forEach((u) => URL.revokeObjectURL(u));
+    createdUrlsRef.current = [];
+
+    setTitle(initialPiece?.title ?? "");
+    setSlug(initialPiece?.id ?? "");
+    setSlugTouched(Boolean(initialPiece));
+    setStartDate(initialPiece?.startDate ?? "");
+    setStartDateTouched(Boolean(initialPiece?.startDate));
+    setEndDate(initialPiece?.endDate ?? "");
+    setEndDateTouched(Boolean(initialPiece?.endDate));
+    setTagsText(initialPiece?.tags?.join(", ") ?? "");
+    setNote(initialPiece?.note ?? "");
+    setIsPrivate(Boolean(initialPiece?.isPrivate));
+    setDefaultIdx(initialPiece ? getDefaultVersionIndex(initialPiece) : 0);
+    setVersions(buildInitialVersions(initialPiece));
+    setDraftStatus("idle");
+    setError(null);
+    latestDraftRef.current = null;
+    skipPersistOnCloseRef.current = false;
+  };
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
@@ -101,12 +352,12 @@ export default function ArtUploadModal({
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && !saving) {
-        onClose();
+        handleCloseKeepingDraft();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onClose, saving]);
+  }, [handleCloseKeepingDraft, saving]);
 
   const handleTitleChange = (value: string) => {
     setTitle(value);
@@ -170,6 +421,33 @@ export default function ArtUploadModal({
     }
 
     setVersions((prev) => [...prev, ...added]);
+    setError(null);
+  };
+
+  const handleAddYouTubeVersion = () => {
+    const raw = youtubeUrlInput.trim();
+    if (!raw) return;
+    const ytId = extractYouTubeId(raw);
+    if (!ytId) {
+      setError(
+        "Could not recognize that YouTube link. Paste a youtube.com/watch, youtu.be, shorts, or embed URL."
+      );
+      return;
+    }
+
+    const newVersion: DraftVersion = {
+      uid: `yt-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      id: `yt-${ytId}`,
+      existingSrc: getYouTubeWatchUrl(ytId),
+      previewUrl: getYouTubeThumbnailUrl(ytId),
+      type: "youtube",
+      label: "YouTube Video",
+      caption: "",
+      date: startDate || "",
+    };
+
+    setVersions((prev) => [...prev, newVersion]);
+    setYoutubeUrlInput("");
     setError(null);
   };
 
@@ -278,6 +556,7 @@ export default function ArtUploadModal({
       const piecePayload: ArtPiece = {
         id: finalSlug,
         title: trimmedTitle,
+        ...(isPrivate ? { isPrivate: true } : {}),
         ...(startDate.trim() ? { startDate: startDate.trim() } : {}),
         ...(endDate.trim() ? { endDate: endDate.trim() } : {}),
         note: note.trim(),
@@ -298,6 +577,9 @@ export default function ArtUploadModal({
       }
 
       const data = (await saveRes.json()) as { piece: ArtPiece };
+      skipPersistOnCloseRef.current = true;
+      await deleteArtDraft(draftKey);
+      if (!isEditing) onDraftChange?.(false);
       onSaved?.(data.piece);
       onClose();
     } catch (err) {
@@ -307,6 +589,20 @@ export default function ArtUploadModal({
     }
   };
 
+  const hasDraftToDiscard =
+    draftStatus !== "idle" ||
+    (!isEditing &&
+      Boolean(
+        title.trim() ||
+          slug.trim() ||
+          startDate ||
+          endDate ||
+          tagsText.trim() ||
+          note.trim() ||
+          isPrivate ||
+          versions.length > 0
+      ));
+
   return createPortal(
     <div
       className="art-upload-overlay"
@@ -314,26 +610,35 @@ export default function ArtUploadModal({
       aria-modal="true"
       aria-labelledby="art-upload-modal-title"
       onClick={(e) => {
-        if (e.target === e.currentTarget && !saving) onClose();
+        if (e.target === e.currentTarget && !saving) {
+          handleCloseKeepingDraft();
+        }
       }}
     >
       <div className="art-upload-dialog">
         <header className="art-upload-header">
           <div>
-            <h2 id="art-upload-modal-title">
-              {isEditing ? "Edit Artwork" : "Add Artwork"}
-            </h2>
+            <div className="art-upload-title-row">
+              <h2 id="art-upload-modal-title">
+                {isEditing ? "Edit Artwork" : "Add Artwork"}
+              </h2>
+              {draftStatus !== "idle" && (
+                <span className="art-draft-badge">
+                  {draftStatus === "restored" ? "Draft restored" : "Draft saved"}
+                </span>
+              )}
+            </div>
             <p className="art-upload-subtitle">
               Local Dev Tool — saves media to <code>public/art/&lt;slug&gt;/</code> and
-              updates <code>src/data/artworks.json</code>.
+              updates <code>src/data/artworks.json</code>. Drafts auto-save locally.
             </p>
           </div>
           <button
             type="button"
             className="art-modal-close-btn"
-            onClick={onClose}
+            onClick={handleCloseKeepingDraft}
             disabled={saving}
-            aria-label="Close uploader"
+            aria-label="Close uploader (keeps draft)"
           >
             <FaTimes />
           </button>
@@ -411,6 +716,17 @@ export default function ArtUploadModal({
             />
           </label>
 
+          <label className="art-checkbox-field">
+            <input
+              type="checkbox"
+              checked={isPrivate}
+              onChange={(e) => setIsPrivate(e.target.checked)}
+            />
+            <span>
+              <strong>Private</strong> — hide from public build (visible in local dev only)
+            </span>
+          </label>
+
           {/* Dropzone for adding versions */}
           <div
             className={`art-dropzone ${isDragging ? "is-dragging" : ""}`}
@@ -422,7 +738,7 @@ export default function ArtUploadModal({
             onDrop={(e) => {
               e.preventDefault();
               setIsDragging(false);
-              if (e.dataTransfer.files) addFiles(e.dataTransfer.files);
+              if (e.dataTransfer.files) void addFiles(e.dataTransfer.files);
             }}
             onClick={() => fileInputRef.current?.click()}
             role="button"
@@ -444,10 +760,36 @@ export default function ArtUploadModal({
               multiple
               hidden
               onChange={(e) => {
-                if (e.target.files) addFiles(e.target.files);
+                if (e.target.files) void addFiles(e.target.files);
                 e.target.value = "";
               }}
             />
+          </div>
+
+          {/* Add YouTube link as a video version */}
+          <div className="art-youtube-add-row">
+            <FaYoutube className="art-youtube-input-icon" aria-hidden="true" />
+            <input
+              type="url"
+              value={youtubeUrlInput}
+              onChange={(e) => setYoutubeUrlInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  handleAddYouTubeVersion();
+                }
+              }}
+              placeholder="Or paste a YouTube link (watch, youtu.be, shorts, embed)..."
+              aria-label="YouTube video link"
+            />
+            <button
+              type="button"
+              className="art-btn-secondary art-youtube-add-btn"
+              onClick={handleAddYouTubeVersion}
+              disabled={!youtubeUrlInput.trim()}
+            >
+              Add YouTube
+            </button>
           </div>
 
           {/* Version list */}
@@ -471,6 +813,13 @@ export default function ArtUploadModal({
                           <video src={v.previewUrl} muted playsInline preload="metadata" />
                           <span className="art-video-badge art-video-badge-thumb">
                             <FaPlay />
+                          </span>
+                        </>
+                      ) : v.type === "youtube" ? (
+                        <>
+                          <img src={v.previewUrl} alt={v.label || `Version ${idx + 1}`} />
+                          <span className="art-video-badge art-video-badge-thumb art-youtube-badge">
+                            <FaYoutube />
                           </span>
                         </>
                       ) : (
@@ -556,17 +905,29 @@ export default function ArtUploadModal({
           {error && <p className="art-upload-error">{error}</p>}
 
           <footer className="art-upload-footer">
-            <button
-              type="button"
-              className="art-btn-secondary"
-              onClick={onClose}
-              disabled={saving}
-            >
-              Cancel
-            </button>
-            <button type="submit" className="art-btn-primary" disabled={saving}>
-              {saving ? "Saving..." : isEditing ? "Save Changes" : "Save Artwork"}
-            </button>
+            {hasDraftToDiscard && (
+              <button
+                type="button"
+                className="art-btn-discard"
+                onClick={() => void handleDiscardDraft()}
+                disabled={saving}
+              >
+                Discard Draft
+              </button>
+            )}
+            <div className="art-upload-footer-actions">
+              <button
+                type="button"
+                className="art-btn-secondary"
+                onClick={handleCloseKeepingDraft}
+                disabled={saving}
+              >
+                Close
+              </button>
+              <button type="submit" className="art-btn-primary" disabled={saving}>
+                {saving ? "Saving..." : isEditing ? "Save Changes" : "Save Artwork"}
+              </button>
+            </div>
           </footer>
         </form>
       </div>

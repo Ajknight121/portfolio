@@ -1,5 +1,13 @@
 import { useRef } from "react";
-import { FaEdit, FaImages, FaTrash } from "react-icons/fa";
+import {
+  FaChevronLeft,
+  FaChevronRight,
+  FaEdit,
+  FaEye,
+  FaEyeSlash,
+  FaImages,
+  FaTrash,
+} from "react-icons/fa";
 import type { ArtPiece } from "../types/art";
 import { formatArtDateRange, getDefaultVersion } from "../data/artworks";
 import ArtMedia from "./ArtMedia";
@@ -7,6 +15,10 @@ import ArtMedia from "./ArtMedia";
 export interface ArtProps {
   artContent: ArtPiece;
   isExpanded?: boolean;
+  canMovePrev?: boolean;
+  canMoveNext?: boolean;
+  isDragging?: boolean;
+  isDragOver?: boolean;
   onSelect: (
     piece: ArtPiece,
     originRect: DOMRect,
@@ -15,20 +27,39 @@ export interface ArtProps {
   ) => void;
   onEdit?: (piece: ArtPiece) => void;
   onDelete?: (piece: ArtPiece) => void;
+  onMovePrev?: (piece: ArtPiece) => void;
+  onMoveNext?: (piece: ArtPiece) => void;
+  onTogglePrivate?: (piece: ArtPiece) => void;
+  onDragStart?: (piece: ArtPiece) => void;
+  onDragOver?: (piece: ArtPiece, e: React.DragEvent<HTMLElement>) => void;
+  onDrop?: (piece: ArtPiece, e: React.DragEvent<HTMLElement>) => void;
+  onDragEnd?: () => void;
 }
 
 export default function Art({
   artContent,
   isExpanded = false,
+  canMovePrev = false,
+  canMoveNext = false,
+  isDragging = false,
+  isDragOver = false,
   onSelect,
   onEdit,
   onDelete,
+  onMovePrev,
+  onMoveNext,
+  onTogglePrivate,
+  onDragStart,
+  onDragOver,
+  onDrop,
+  onDragEnd,
 }: ArtProps) {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const mediaFrameRef = useRef<HTMLDivElement>(null);
   const defaultVersion = getDefaultVersion(artContent);
   const dateLabel = formatArtDateRange(artContent.startDate, artContent.endDate);
   const versionCount = artContent.versions.length;
+  const isPrivate = Boolean(artContent.isPrivate);
 
   const handleOpen = () => {
     const mediaEl = mediaFrameRef.current;
@@ -37,8 +68,39 @@ export default function Art({
     onSelect(artContent, mediaEl.getBoundingClientRect(), mediaEl, triggerEl);
   };
 
+  const hasDevControls =
+    import.meta.env.DEV &&
+    Boolean(onEdit || onDelete || onMovePrev || onMoveNext || onTogglePrivate);
+
   return (
-    <article className={`art-card ${isExpanded ? "is-lifted" : ""}`}>
+    <article
+      className={[
+        "art-card",
+        isExpanded ? "is-lifted" : "",
+        import.meta.env.DEV && isPrivate ? "is-private" : "",
+        isDragging ? "is-dragging-card" : "",
+        isDragOver ? "is-drag-over-card" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+      draggable={import.meta.env.DEV && Boolean(onDragStart)}
+      onDragStart={
+        import.meta.env.DEV && onDragStart
+          ? () => onDragStart(artContent)
+          : undefined
+      }
+      onDragOver={
+        import.meta.env.DEV && onDragOver
+          ? (e) => onDragOver(artContent, e)
+          : undefined
+      }
+      onDrop={
+        import.meta.env.DEV && onDrop
+          ? (e) => onDrop(artContent, e)
+          : undefined
+      }
+      onDragEnd={import.meta.env.DEV ? onDragEnd : undefined}
+    >
       <button
         ref={triggerRef}
         type="button"
@@ -63,6 +125,16 @@ export default function Art({
               <span>{versionCount}</span>
             </span>
           )}
+
+          {import.meta.env.DEV && isPrivate && (
+            <span
+              className="art-private-pill"
+              title="Private — hidden from public build"
+            >
+              <FaEyeSlash aria-hidden="true" />
+              <span>Private</span>
+            </span>
+          )}
         </div>
 
         <div className="art-card-footer">
@@ -71,8 +143,60 @@ export default function Art({
         </div>
       </button>
 
-      {import.meta.env.DEV && (onEdit || onDelete) && (
+      {hasDevControls && (
         <div className="art-card-dev-actions">
+          {onMovePrev && (
+            <button
+              type="button"
+              className="art-dev-icon-btn"
+              title="Move earlier (Dev)"
+              aria-label={`Move ${artContent.title} earlier`}
+              disabled={!canMovePrev}
+              onClick={(e) => {
+                e.stopPropagation();
+                onMovePrev(artContent);
+              }}
+            >
+              <FaChevronLeft />
+            </button>
+          )}
+          {onMoveNext && (
+            <button
+              type="button"
+              className="art-dev-icon-btn"
+              title="Move later (Dev)"
+              aria-label={`Move ${artContent.title} later`}
+              disabled={!canMoveNext}
+              onClick={(e) => {
+                e.stopPropagation();
+                onMoveNext(artContent);
+              }}
+            >
+              <FaChevronRight />
+            </button>
+          )}
+          {onTogglePrivate && (
+            <button
+              type="button"
+              className={`art-dev-icon-btn ${isPrivate ? "art-dev-icon-btn-private" : ""}`}
+              title={
+                isPrivate
+                  ? "Private — click to make public in builds (Dev)"
+                  : "Public — click to mark private (Dev)"
+              }
+              aria-label={
+                isPrivate
+                  ? `Make ${artContent.title} public`
+                  : `Mark ${artContent.title} private`
+              }
+              onClick={(e) => {
+                e.stopPropagation();
+                onTogglePrivate(artContent);
+              }}
+            >
+              {isPrivate ? <FaEyeSlash /> : <FaEye />}
+            </button>
+          )}
           {onEdit && (
             <button
               type="button"

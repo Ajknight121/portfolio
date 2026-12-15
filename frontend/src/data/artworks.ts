@@ -1,9 +1,11 @@
 import rawArtworks from "./artworks.json";
 import type { ArtMediaType, ArtPiece, ArtVersion } from "../types/art";
+import { isYouTubeUrl } from "../utils/youtube";
 
 const VIDEO_EXTENSIONS = new Set([".mp4", ".webm", ".mov", ".m4v", ".ogg"]);
 
 export function inferMediaType(filenameOrUrl: string): ArtMediaType {
+  if (isYouTubeUrl(filenameOrUrl)) return "youtube";
   const clean = filenameOrUrl.split("?")[0].split("#")[0].toLowerCase();
   const dotIdx = clean.lastIndexOf(".");
   if (dotIdx === -1) return "image";
@@ -30,10 +32,12 @@ export function formatArtDateRange(startDate?: string, endDate?: string): string
   return startDate || endDate || "";
 }
 
-export const artworks: ArtPiece[] = (rawArtworks as ArtPiece[]).map((piece) => ({
-  ...piece,
-  versions: piece.versions.map((v) => ({
-    ...v,
-    type: v.type || inferMediaType(v.src),
-  })),
-}));
+export const artworks: ArtPiece[] = (rawArtworks as ArtPiece[])
+  .filter((piece) => import.meta.env.DEV || !piece.isPrivate)
+  .map((piece) => ({
+    ...piece,
+    versions: piece.versions.map((v) => ({
+      ...v,
+      type: isYouTubeUrl(v.src) ? "youtube" : v.type || inferMediaType(v.src),
+    })),
+  }));

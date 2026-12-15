@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaPlus } from "react-icons/fa";
 import { artworks } from "../data/artworks";
@@ -22,6 +22,22 @@ export default function Gallery() {
   const [expanded, setExpanded] = useState<ExpandedArtState | null>(null);
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
   const [editingPiece, setEditingPiece] = useState<ArtPiece | null>(null);
+  const [hasNewDraft, setHasNewDraft] = useState(false);
+  const [draggingId, setDraggingId] = useState<string | null>(null);
+  const [dragOverId, setDragOverId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    let cancelled = false;
+    void import("../utils/artDraftStore").then(({ hasArtDraft }) =>
+      hasArtDraft("new").then((exists) => {
+        if (!cancelled) setHasNewDraft(exists);
+      })
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [uploadModalOpen]);
 
   const handleSelectArt = (
     piece: ArtPiece,
@@ -30,6 +46,60 @@ export default function Gallery() {
     triggerEl: HTMLElement
   ) => {
     setExpanded({ piece, originRect, originMediaEl, triggerEl });
+  };
+
+  const persistOrder = async (orderedIds: string[]) => {
+    if (!import.meta.env.DEV) return;
+    await fetch("/__dev-art/reorder", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ids: orderedIds }),
+    });
+  };
+
+  const handleMoveArt = async (piece: ArtPiece, delta: -1 | 1) => {
+    if (!import.meta.env.DEV) return;
+    const idx = artworks.findIndex((a) => a.id === piece.id);
+    const targetIdx = idx + delta;
+    if (idx === -1 || targetIdx < 0 || targetIdx >= artworks.length) return;
+    const ids = artworks.map((a) => a.id);
+    const [moved] = ids.splice(idx, 1);
+    ids.splice(targetIdx, 0, moved);
+    await persistOrder(ids);
+  };
+
+  const handleDropReorder = async (
+    targetPiece: ArtPiece,
+    e: React.DragEvent<HTMLElement>
+  ) => {
+    e.preventDefault();
+    setDragOverId(null);
+    if (!import.meta.env.DEV || !draggingId || draggingId === targetPiece.id) {
+      setDraggingId(null);
+      return;
+    }
+
+    const fromIdx = artworks.findIndex((a) => a.id === draggingId);
+    const toIdx = artworks.findIndex((a) => a.id === targetPiece.id);
+    setDraggingId(null);
+    if (fromIdx === -1 || toIdx === -1 || fromIdx === toIdx) return;
+
+    const ids = artworks.map((a) => a.id);
+    const [moved] = ids.splice(fromIdx, 1);
+    ids.splice(toIdx, 0, moved);
+    await persistOrder(ids);
+  };
+
+  const handleTogglePrivate = async (piece: ArtPiece) => {
+    if (!import.meta.env.DEV) return;
+    await fetch("/__dev-art/privacy", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: piece.id,
+        isPrivate: !piece.isPrivate,
+      }),
+    });
   };
 
   const handleDeleteArt = async (piece: ArtPiece) => {
@@ -47,6 +117,11 @@ export default function Gallery() {
       method: "DELETE",
     });
   };
+
+  const privateCount = import.meta.env.DEV
+    ? artworks.filter((a) => a.isPrivate).length
+    : 0;
+  const publicCount = artworks.length - privateCount;
 
   return (
     <div className="gallery-page">
@@ -82,9 +157,22 @@ export default function Gallery() {
 
       <main className="gallery-main">
         <div className="gallery-toolbar">
-          <p className="gallery-count">
-            {artworks.length} {artworks.length === 1 ? "Piece" : "Pieces"}
-          </p>
+          <div className="gallery-toolbar-info">
+            <p className="gallery-count">
+              {artworks.length} {artworks.length === 1 ? "Piece" : "Pieces"}
+              {import.meta.env.DEV && privateCount > 0 && (
+                <span className="gallery-count-sub">
+                  {" "}
+                  ({publicCount} public, {privateCount} private)
+                </span>
+              )}
+            </p>
+            {import.meta.env.DEV && artworks.length > 1 && (
+              <p className="gallery-dev-hint">
+                Drag cards or use card arrows to reorder • Eye toggles public/private
+              </p>
+            )}
+          </div>
 
           {import.meta.env.DEV && (
             <button
@@ -96,7 +184,7 @@ export default function Gallery() {
               }}
             >
               <FaPlus aria-hidden="true" />
-              <span>Add Artwork</span>
+              <span>{hasNewDraft ? "Resume Draft" : "Add Artwork"}</span>
             </button>
           )}
         </div>
@@ -112,12 +200,31 @@ export default function Gallery() {
           </div>
         ) : (
           <section className="art-display" aria-label="Artwork gallery">
-            {artworks.map((piece) => (
+            {artworks.map((piece, idx) => (
               <Art
                 key={piece.id}
                 artContent={piece}
                 isExpanded={expanded?.piece.id === piece.id}
+                canMovePrev={idx > 0}
+                canMoveNext={idx < artworks.length - 1}
+                isDragging={draggingId === piece.id}
+                isDragOver={dragOverId === piece.id && draggingId !== piece.id}
                 onSelect={handleSelectArt}
+                onMovePrev={
+                  import.meta.env.DEV
+                    ? (target) => void handleMoveArt(target, -1)
+                    : undefined
+                }
+                onMoveNext={
+                  import.meta.env.DEV
+                    ? (target) => void handleMoveArt(target, 1)
+                    : undefined
+                }
+                onTogglePrivate={
+                  import.meta.env.DEV
+                    ? (target) => void handleTogglePrivate(target)
+                    : undefined
+                }
                 onEdit={
                   import.meta.env.DEV
                     ? (target) => {
@@ -127,6 +234,32 @@ export default function Gallery() {
                     : undefined
                 }
                 onDelete={import.meta.env.DEV ? handleDeleteArt : undefined}
+                onDragStart={
+                  import.meta.env.DEV
+                    ? (target) => setDraggingId(target.id)
+                    : undefined
+                }
+                onDragOver={
+                  import.meta.env.DEV
+                    ? (target, e) => {
+                        e.preventDefault();
+                        if (dragOverId !== target.id) setDragOverId(target.id);
+                      }
+                    : undefined
+                }
+                onDrop={
+                  import.meta.env.DEV
+                    ? (target, e) => void handleDropReorder(target, e)
+                    : undefined
+                }
+                onDragEnd={
+                  import.meta.env.DEV
+                    ? () => {
+                        setDraggingId(null);
+                        setDragOverId(null);
+                      }
+                    : undefined
+                }
               />
             ))}
           </section>
@@ -147,6 +280,7 @@ export default function Gallery() {
         <Suspense fallback={null}>
           <DevArtUploadModal
             initialPiece={editingPiece}
+            onDraftChange={setHasNewDraft}
             onClose={() => {
               setUploadModalOpen(false);
               setEditingPiece(null);

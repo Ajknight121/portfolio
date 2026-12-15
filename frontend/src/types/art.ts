@@ -1,4 +1,4 @@
-export type ArtMediaType = "image" | "video";
+export type ArtMediaType = "image" | "video" | "youtube";
 
 export interface ArtVersion {
   id: string;
@@ -18,5 +18,6 @@ export interface ArtPiece {
   note: string;
   tags?: string[];
   defaultVersionIndex?: number;
+  isPrivate?: boolean;
   versions: ArtVersion[];
 }
