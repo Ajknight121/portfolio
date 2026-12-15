@@ -68,6 +68,20 @@ export default function Gallery() {
     await persistOrder(ids);
   };
 
+  const handleMoveArtToPosition = async (
+    piece: ArtPiece,
+    nextPosition: number
+  ) => {
+    if (!import.meta.env.DEV) return;
+    const fromIdx = artworks.findIndex((a) => a.id === piece.id);
+    const toIdx = Math.max(0, Math.min(artworks.length - 1, nextPosition - 1));
+    if (fromIdx === -1 || fromIdx === toIdx) return;
+    const ids = artworks.map((a) => a.id);
+    const [moved] = ids.splice(fromIdx, 1);
+    ids.splice(toIdx, 0, moved);
+    await persistOrder(ids);
+  };
+
   const handleDropReorder = async (
     targetPiece: ArtPiece,
     e: React.DragEvent<HTMLElement>
@@ -169,7 +183,7 @@ export default function Gallery() {
             </p>
             {import.meta.env.DEV && artworks.length > 1 && (
               <p className="gallery-dev-hint">
-                Drag cards or use card arrows to reorder • Eye toggles public/private
+                Type a position number, drag cards, or use arrows to reorder • Eye toggles public/private
               </p>
             )}
           </div>
@@ -205,11 +219,19 @@ export default function Gallery() {
                 key={piece.id}
                 artContent={piece}
                 isExpanded={expanded?.piece.id === piece.id}
+                position={idx + 1}
+                totalCount={artworks.length}
                 canMovePrev={idx > 0}
                 canMoveNext={idx < artworks.length - 1}
                 isDragging={draggingId === piece.id}
                 isDragOver={dragOverId === piece.id && draggingId !== piece.id}
                 onSelect={handleSelectArt}
+                onMoveToPosition={
+                  import.meta.env.DEV
+                    ? (target, nextPos) =>
+                        void handleMoveArtToPosition(target, nextPos)
+                    : undefined
+                }
                 onMovePrev={
                   import.meta.env.DEV
                     ? (target) => void handleMoveArt(target, -1)

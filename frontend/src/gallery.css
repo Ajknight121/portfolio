@@ -330,6 +330,58 @@
   color: #ffffff;
 }
 
+.art-order-field {
+  height: 30px;
+  padding: 0 7px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(24, 20, 75, 0.92);
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  cursor: text;
+}
+
+.art-order-field:focus-within {
+  outline: 2px solid var(--trail-yellow);
+  border-color: transparent;
+  background: #100d38;
+}
+
+.art-order-input {
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--trail-yellow);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: right;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.art-order-input::-webkit-inner-spin-button,
+.art-order-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.art-order-input:focus {
+  outline: none;
+}
+
+.art-order-total {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.78rem;
+  font-weight: 600;
+  user-select: none;
+}
+
+.art-version-order-input {
+  border-radius: 6px;
+}
+
 /* ==========================================================================
    Full-Screen FLIP Detail Lightbox Modal
    ========================================================================== */

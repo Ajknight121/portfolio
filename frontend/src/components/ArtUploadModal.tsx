@@ -24,6 +24,7 @@ import {
   saveArtDraft,
   type StoredArtDraft,
 } from "../utils/artDraftStore";
+import OrderNumberInput from "./OrderNumberInput";
 
 interface ArtUploadModalProps {
   initialPiece?: ArtPiece | null;
@@ -451,20 +452,24 @@ export default function ArtUploadModal({
     setError(null);
   };
 
-  const moveVersion = (idx: number, delta: -1 | 1) => {
-    const target = idx + delta;
-    if (target < 0 || target >= versions.length) return;
-    setVersions((prev) => {
-      const next = [...prev];
-      const [moved] = next.splice(idx, 1);
-      next.splice(target, 0, moved);
-      return next;
-    });
-    if (defaultIdx === idx) {
-      setDefaultIdx(target);
-    } else if (defaultIdx === target) {
-      setDefaultIdx(idx);
+  const moveVersionToIndex = (fromIdx: number, toIdx: number) => {
+    const clampedTo = Math.max(0, Math.min(versions.length - 1, toIdx));
+    if (fromIdx < 0 || fromIdx >= versions.length || fromIdx === clampedTo) {
+      return;
     }
+    const coverUid = versions[defaultIdx]?.uid;
+    const next = [...versions];
+    const [moved] = next.splice(fromIdx, 1);
+    next.splice(clampedTo, 0, moved);
+    setVersions(next);
+    if (coverUid) {
+      const nextDefault = next.findIndex((item) => item.uid === coverUid);
+      if (nextDefault >= 0) setDefaultIdx(nextDefault);
+    }
+  };
+
+  const moveVersion = (idx: number, delta: -1 | 1) => {
+    moveVersionToIndex(idx, idx + delta);
   };
 
   const removeVersion = (idx: number) => {
@@ -857,6 +862,17 @@ export default function ArtUploadModal({
                     </div>
 
                     <div className="art-upload-version-controls">
+                      {versions.length > 1 && (
+                        <OrderNumberInput
+                          position={idx + 1}
+                          max={versions.length}
+                          ariaLabel={`Order position for version ${v.label || idx + 1}`}
+                          className="art-version-order-input"
+                          onCommit={(nextPos) =>
+                            moveVersionToIndex(idx, nextPos - 1)
+                          }
+                        />
+                      )}
                       <button
                         type="button"
                         className={`art-ctrl-btn ${isCover ? "is-active-star" : ""}`}

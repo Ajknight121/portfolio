@@ -1,101 +1,5 @@
 [
   {
-    "id": "late-assignment",
-    "title": "Late Assignment",
-    "startDate": "2026-12-15",
-    "note": "",
-    "defaultVersionIndex": 0,
-    "versions": [
-      {
-        "id": "v-1797323715560-1",
-        "src": "/art/late-assignment/Late342CrimeScene-GIF.gif",
-        "type": "image",
-        "label": "Crime Scene",
-        "date": "2026-12-15"
-      }
-    ]
-  },
-  {
-    "id": "jump-course",
-    "title": "Jump Course",
-    "startDate": "2022-05-15",
-    "note": "",
-    "defaultVersionIndex": 0,
-    "versions": [
-      {
-        "id": "v-1797323682043-1",
-        "src": "/art/jump-course/Jump-course-1.gif",
-        "type": "image",
-        "label": "Jump course 1",
-        "date": "2026-12-15"
-      }
-    ]
-  },
-  {
-    "id": "very-angry-birds",
-    "title": "VERY Angry Birds",
-    "startDate": "2026-12-15",
-    "note": "",
-    "defaultVersionIndex": 0,
-    "versions": [
-      {
-        "id": "v-1797323652064-1",
-        "src": "/art/very-angry-birds/VeryAngryBird-redv1.gif",
-        "type": "image",
-        "label": "VeryAngryBird redv1",
-        "date": "2026-12-15"
-      }
-    ]
-  },
-  {
-    "id": "angry-bird-nft-1",
-    "title": "Angry Bird NFT #1",
-    "startDate": "2021-09-15",
-    "note": "There would be no more \"NFTs\" after this point",
-    "defaultVersionIndex": 0,
-    "versions": [
-      {
-        "id": "v-1797323367628-1",
-        "src": "/art/angry-bird-nft-1/Angry-Bird-NFT-1.jpg",
-        "type": "image",
-        "label": "Angry Bird NFT #1",
-        "date": "2026-12-15"
-      }
-    ]
-  },
-  {
-    "id": "atrocious-fire-barrel",
-    "title": "Atrocious Fire Barrel",
-    "startDate": "2021-09-15",
-    "note": "\"Atrocious Fire Barrel\" This was the title from the beginning",
-    "defaultVersionIndex": 0,
-    "versions": [
-      {
-        "id": "v-1797323282563-1",
-        "src": "/art/atrocious-fire-barrel/Atrocious-Fire-Barrel.jpg",
-        "type": "image",
-        "label": "Atrocious Fire Barrel",
-        "date": "2026-12-15"
-      }
-    ]
-  },
-  {
-    "id": "m4-sherman",
-    "title": "M4 Sherman",
-    "startDate": "2021-09-15",
-    "note": "My first digital animation",
-    "defaultVersionIndex": 0,
-    "versions": [
-      {
-        "id": "v-1797323228361-1",
-        "src": "/art/m4-sherman/_-M4-Sherman-Motion-Color-GIF.gif",
-        "type": "image",
-        "label": "M4 Sherman Motion Color GIF",
-        "date": "2026-12-15"
-      }
-    ]
-  },
-  {
     "id": "wallpaper-compilation",
     "title": "Wallpaper compilation",
     "startDate": "2024-10-07",
@@ -122,7 +26,7 @@
     "id": "athena",
     "title": "Athena!",
     "startDate": "2024-08-07",
-    "endDate": "2024-09-06",
+    "endDate": "2049-10-15",
     "note": "",
     "defaultVersionIndex": 0,
     "versions": [
@@ -132,124 +36,6 @@
         "type": "image",
         "label": "Water Bottle Fortress",
         "date": "2024-08-07"
-      }
-    ]
-  },
-  {
-    "id": "anime-girl-voices",
-    "title": "Anime girl voices.",
-    "startDate": "2025-07-30",
-    "note": "Anime girl voices.",
-    "defaultVersionIndex": 0,
-    "versions": [
-      {
-        "id": "v-1797322354031-1",
-        "src": "/art/anime-girl-voices/Anime-girl-voices.png",
-        "type": "image",
-        "label": "Anime girl voices.",
-        "date": "2025-07-30"
-      }
-    ]
-  },
-  {
-    "id": "apple-cat-wallpaper",
-    "title": "Apple Cat Wallpaper",
-    "startDate": "2024-09-22",
-    "note": "",
-    "defaultVersionIndex": 0,
-    "versions": [
-      {
-        "id": "v-1797322324489-1",
-        "src": "/art/apple-cat-wallpaper/AppleCat-exponetial.png",
-        "type": "image",
-        "label": "AppleCat exponetial",
-        "date": "2024-09-22"
-      }
-    ]
-  },
-  {
-    "id": "arrow-swarm",
-    "title": "Arrow Swarm",
-    "startDate": "2023-04-02",
-    "note": "Mobilized arrows over the sea.\nYou've seen this one somewhere I'm sure.",
-    "defaultVersionIndex": 0,
-    "versions": [
-      {
-        "id": "v-1797322223840-1",
-        "src": "/art/arrow-swarm/Arrow-Swarm-trails.png",
-        "type": "image",
-        "label": "Arrow Swarm trails",
-        "date": "2023-04-02"
-      }
-    ]
-  },
-  {
-    "id": "a-bear-5-halloween",
-    "title": "A Bear 5 Halloween",
-    "startDate": "2024-10-18",
-    "note": "",
-    "defaultVersionIndex": 1,
-    "versions": [
-      {
-        "id": "v-1797322882034-1",
-        "src": "/art/a-bear-5-halloween/Halloween-wallpapers.mp4",
-        "type": "video",
-        "label": "Halloween wallpapers",
-        "date": "2024-10-18"
-      },
-      {
-        "id": "v-1797322185267-1",
-        "src": "/art/a-bear-5-halloween/bear5cube.png",
-        "type": "image",
-        "label": "bear5cube",
-        "date": "2024-10-18"
-      }
-    ]
-  },
-  {
-    "id": "community-brainrot",
-    "title": "Community Brainrot",
-    "startDate": "2024-09-04",
-    "endDate": "2024-09-21",
-    "note": "Shout out to Torcado! Play Windowkill",
-    "defaultVersionIndex": 0,
-    "versions": [
-      {
-        "id": "v-1797322138450-1",
-        "src": "/art/community-brainrot/BrainrotMonitor.png",
-        "type": "image",
-        "label": "BrainrotMonitor",
-        "date": "2024-09-04"
-      },
-      {
-        "id": "v-1797322133423-1",
-        "src": "/art/community-brainrot/BrainrotMonitor2.png",
-        "type": "image",
-        "label": "BrainrotMonitor2",
-        "date": "2024-09-04"
-      },
-      {
-        "id": "v-1797322959609-1",
-        "src": "/art/community-brainrot/star-windowkill.png",
-        "type": "image",
-        "label": "star windowkill",
-        "date": "2024-09-21"
-      }
-    ]
-  },
-  {
-    "id": "cheeseburger-wallpaper",
-    "title": "Cheeseburger wallpaper",
-    "startDate": "2024-09-23",
-    "note": "",
-    "defaultVersionIndex": 0,
-    "versions": [
-      {
-        "id": "v-1797322067153-1",
-        "src": "/art/cheeseburger-wallpaper/Cheeseburger-Exponential.png",
-        "type": "image",
-        "label": "Cheeseburger Exponential",
-        "date": "2024-09-23"
       }
     ]
   },
@@ -343,7 +129,7 @@
     "id": "jerboa-green",
     "title": "Jerboa (green)",
     "startDate": "2026-10-21",
-    "note": "",
+    "note": "Fun with MS Paint and the bucket tool",
     "defaultVersionIndex": 0,
     "versions": [
       {
@@ -382,9 +168,10 @@
   {
     "id": "sky-hooks",
     "title": "Evil Intimidating Horse",
-    "startDate": "2026-10-02",
+    "startDate": "2025-08-25",
+    "endDate": "2026-10-02",
     "note": "",
-    "defaultVersionIndex": 0,
+    "defaultVersionIndex": 1,
     "versions": [
       {
         "id": "v-1797319899903-1",
@@ -392,6 +179,13 @@
         "type": "video",
         "label": "Skull horse appears",
         "date": "2026-10-02"
+      },
+      {
+        "id": "v-1797324396733-1",
+        "src": "/art/sky-hooks/horsey.gif",
+        "type": "image",
+        "label": "horsey",
+        "date": "2025-08-23"
       }
     ]
   },
@@ -534,22 +328,6 @@
     ]
   },
   {
-    "id": "jerboa-racing-game",
-    "title": "Jerboa Racing Game",
-    "startDate": "2025-05-09",
-    "note": "Jerboa racing games are in development",
-    "defaultVersionIndex": 0,
-    "versions": [
-      {
-        "id": "v-1797320546826-1",
-        "src": "/art/jerboa-racing-game/you-did-it-1.jpg",
-        "type": "image",
-        "label": "you did it 1",
-        "date": "2025-05-09"
-      }
-    ]
-  },
-  {
     "id": "it-girl-croc",
     "title": "IT GIRL CROC",
     "startDate": "2026-02-07",
@@ -582,6 +360,45 @@
     ]
   },
   {
+    "id": "anime-girl-voices",
+    "title": "Anime girl voices.",
+    "startDate": "2025-07-30",
+    "note": "Effects of taking a friend's music recommendation - Animal Land by Camellia, Nanahira",
+    "defaultVersionIndex": 1,
+    "versions": [
+      {
+        "id": "v-1797322354031-1",
+        "src": "/art/anime-girl-voices/Anime-girl-voices.png",
+        "type": "image",
+        "label": "Anime girl voices.",
+        "date": "2025-07-30"
+      },
+      {
+        "id": "v-1797324695684-1",
+        "src": "/art/anime-girl-voices/gojo-pretty-great.png",
+        "type": "image",
+        "label": "gojo pretty great",
+        "date": "2025-07-30"
+      }
+    ]
+  },
+  {
+    "id": "jerboa-racing-game",
+    "title": "Jerboa Racing Game",
+    "startDate": "2025-05-09",
+    "note": "Jerboa racing games are in development",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797320546826-1",
+        "src": "/art/jerboa-racing-game/you-did-it-1.jpg",
+        "type": "image",
+        "label": "you did it 1",
+        "date": "2025-05-09"
+      }
+    ]
+  },
+  {
     "id": "they-force-him-to-dance-cube",
     "title": "They force him to dance cube",
     "startDate": "2024-09-24",
@@ -594,6 +411,92 @@
         "type": "image",
         "label": "cat dance cube oh yeah",
         "date": "2024-09-24"
+      }
+    ]
+  },
+  {
+    "id": "community-brainrot",
+    "title": "Community Brainrot",
+    "startDate": "2024-09-04",
+    "endDate": "2024-09-21",
+    "note": "Shout out to Torcado! Play Windowkill",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797322138450-1",
+        "src": "/art/community-brainrot/BrainrotMonitor.png",
+        "type": "image",
+        "label": "BrainrotMonitor",
+        "date": "2024-09-04"
+      },
+      {
+        "id": "v-1797322133423-1",
+        "src": "/art/community-brainrot/BrainrotMonitor2.png",
+        "type": "image",
+        "label": "BrainrotMonitor2",
+        "date": "2024-09-04"
+      },
+      {
+        "id": "v-1797322959609-1",
+        "src": "/art/community-brainrot/star-windowkill.png",
+        "type": "image",
+        "label": "star windowkill",
+        "date": "2024-09-21"
+      }
+    ]
+  },
+  {
+    "id": "a-bear-5-halloween",
+    "title": "A Bear 5 Halloween",
+    "startDate": "2024-10-18",
+    "note": "",
+    "defaultVersionIndex": 1,
+    "versions": [
+      {
+        "id": "v-1797322882034-1",
+        "src": "/art/a-bear-5-halloween/Halloween-wallpapers.mp4",
+        "type": "video",
+        "label": "Halloween wallpapers",
+        "date": "2024-10-18"
+      },
+      {
+        "id": "v-1797322185267-1",
+        "src": "/art/a-bear-5-halloween/bear5cube.png",
+        "type": "image",
+        "label": "bear5cube",
+        "date": "2024-10-18"
+      }
+    ]
+  },
+  {
+    "id": "cheeseburger-wallpaper",
+    "title": "Cheeseburger wallpaper",
+    "startDate": "2024-09-23",
+    "note": "",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797322067153-1",
+        "src": "/art/cheeseburger-wallpaper/Cheeseburger-Exponential.png",
+        "type": "image",
+        "label": "Cheeseburger Exponential",
+        "date": "2024-09-23"
+      }
+    ]
+  },
+  {
+    "id": "apple-cat-wallpaper",
+    "title": "Apple Cat Wallpaper",
+    "startDate": "2024-09-22",
+    "note": "",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797322324489-1",
+        "src": "/art/apple-cat-wallpaper/AppleCat-exponetial.png",
+        "type": "image",
+        "label": "AppleCat exponetial",
+        "date": "2024-09-22"
       }
     ]
   },
@@ -626,6 +529,54 @@
         "label": "Original PussC",
         "caption": "Found on google",
         "date": "2023-10-09"
+      }
+    ]
+  },
+  {
+    "id": "arrow-swarm",
+    "title": "Arrow Swarm",
+    "startDate": "2023-04-02",
+    "note": "Mobilized arrows over the sea.\nYou've seen this one somewhere I'm sure.",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797322223840-1",
+        "src": "/art/arrow-swarm/Arrow-Swarm-trails.png",
+        "type": "image",
+        "label": "Arrow Swarm trails",
+        "date": "2023-04-02"
+      }
+    ]
+  },
+  {
+    "id": "caat",
+    "title": "CaaT",
+    "startDate": "2023-12-04",
+    "note": "",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797325241868-1",
+        "src": "/art/caat/Normal-CaaT.gif",
+        "type": "image",
+        "label": "Normal CaaT",
+        "date": "2023-12-04"
+      }
+    ]
+  },
+  {
+    "id": "milk-face-cat",
+    "title": "Milk Face Cat",
+    "startDate": "2023-06-02",
+    "note": "",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797324253104-1",
+        "src": "/art/milk-face-cat/milk-face-cat-gif.gif",
+        "type": "image",
+        "label": "milk face cat gif",
+        "date": "2023-06-02"
       }
     ]
   },
@@ -761,22 +712,6 @@
     ]
   },
   {
-    "id": "snowman",
-    "title": "Snowman",
-    "startDate": "2021-12-15",
-    "note": "",
-    "defaultVersionIndex": 0,
-    "versions": [
-      {
-        "id": "v-1797323531735-1",
-        "src": "/art/snowman/Snowman-for-Discord-GIF.gif",
-        "type": "image",
-        "label": "Snowman for Discord GIF",
-        "date": "2026-12-15"
-      }
-    ]
-  },
-  {
     "id": "demo-trails-study",
     "title": "Trails & Motion Study (Demo)",
     "isPrivate": true,
@@ -844,6 +779,118 @@
         "label": "Daylight Pass",
         "caption": "High-contrast daytime atmosphere study.",
         "date": "2026-11-14"
+      }
+    ]
+  },
+  {
+    "id": "snowman",
+    "title": "Snowman",
+    "startDate": "2021-12-15",
+    "note": "",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797323531735-1",
+        "src": "/art/snowman/Snowman-for-Discord-GIF.gif",
+        "type": "image",
+        "label": "Snowman for Discord GIF",
+        "date": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "late-assignment",
+    "title": "Late Assignment",
+    "startDate": "2022-07-15",
+    "note": "",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797323715560-1",
+        "src": "/art/late-assignment/Late342CrimeScene-GIF.gif",
+        "type": "image",
+        "label": "Crime Scene",
+        "date": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "jump-course",
+    "title": "Jump Course",
+    "startDate": "2022-05-15",
+    "note": "",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797323682043-1",
+        "src": "/art/jump-course/Jump-course-1.gif",
+        "type": "image",
+        "label": "Jump course 1",
+        "date": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "very-angry-birds",
+    "title": "VERY Angry Birds",
+    "startDate": "2022-05-15",
+    "note": "",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797323652064-1",
+        "src": "/art/very-angry-birds/VeryAngryBird-redv1.gif",
+        "type": "image",
+        "label": "VeryAngryBird redv1",
+        "date": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "angry-bird-nft-1",
+    "title": "Angry Bird NFT #1",
+    "startDate": "2021-09-15",
+    "note": "There would be no more \"NFTs\" after this point",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797323367628-1",
+        "src": "/art/angry-bird-nft-1/Angry-Bird-NFT-1.jpg",
+        "type": "image",
+        "label": "Angry Bird NFT #1",
+        "date": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "atrocious-fire-barrel",
+    "title": "Atrocious Fire Barrel",
+    "startDate": "2021-09-15",
+    "note": "\"Atrocious Fire Barrel\" This was the title from the beginning",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797323282563-1",
+        "src": "/art/atrocious-fire-barrel/Atrocious-Fire-Barrel.jpg",
+        "type": "image",
+        "label": "Atrocious Fire Barrel",
+        "date": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "m4-sherman",
+    "title": "M4 Sherman",
+    "startDate": "2021-09-15",
+    "note": "My first digital animation",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797323228361-1",
+        "src": "/art/m4-sherman/_-M4-Sherman-Motion-Color-GIF.gif",
+        "type": "image",
+        "label": "M4 Sherman Motion Color GIF",
+        "date": "2026-12-15"
       }
     ]
   }

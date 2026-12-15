@@ -11,10 +11,13 @@ import {
 import type { ArtPiece } from "../types/art";
 import { formatArtDateRange, getDefaultVersion } from "../data/artworks";
 import ArtMedia from "./ArtMedia";
+import OrderNumberInput from "./OrderNumberInput";
 
 export interface ArtProps {
   artContent: ArtPiece;
   isExpanded?: boolean;
+  position?: number;
+  totalCount?: number;
   canMovePrev?: boolean;
   canMoveNext?: boolean;
   isDragging?: boolean;
@@ -29,6 +32,7 @@ export interface ArtProps {
   onDelete?: (piece: ArtPiece) => void;
   onMovePrev?: (piece: ArtPiece) => void;
   onMoveNext?: (piece: ArtPiece) => void;
+  onMoveToPosition?: (piece: ArtPiece, nextPosition: number) => void;
   onTogglePrivate?: (piece: ArtPiece) => void;
   onDragStart?: (piece: ArtPiece) => void;
   onDragOver?: (piece: ArtPiece, e: React.DragEvent<HTMLElement>) => void;
@@ -39,6 +43,8 @@ export interface ArtProps {
 export default function Art({
   artContent,
   isExpanded = false,
+  position,
+  totalCount,
   canMovePrev = false,
   canMoveNext = false,
   isDragging = false,
@@ -48,6 +54,7 @@ export default function Art({
   onDelete,
   onMovePrev,
   onMoveNext,
+  onMoveToPosition,
   onTogglePrivate,
   onDragStart,
   onDragOver,
@@ -145,6 +152,15 @@ export default function Art({
 
       {hasDevControls && (
         <div className="art-card-dev-actions">
+          {onMoveToPosition && position !== undefined && totalCount !== undefined && totalCount > 1 && (
+            <OrderNumberInput
+              position={position}
+              max={totalCount}
+              ariaLabel={`Order position for ${artContent.title}`}
+              className="art-card-order-input"
+              onCommit={(nextPos) => onMoveToPosition(artContent, nextPos)}
+            />
+          )}
           {onMovePrev && (
             <button
               type="button"
