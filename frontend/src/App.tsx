@@ -9,6 +9,7 @@ import { useState, useEffect } from "react";
 import Home from "./pages/Home";
 import Resume from "./pages/Resume";
 import Social from "./pages/Social";
+import Gallery from "./pages/Gallery";
 
 function App() {
   const [isTop, setIsTop] = useState(true);
@@ -87,6 +88,9 @@ function App() {
               <Nav.Link as={Link} to="/social" className="navbar-link" style={{ cursor: "pointer" }}>
                 Social
               </Nav.Link>
+              <Nav.Link as={Link} to="/gallery" className="navbar-link" style={{ cursor: "pointer" }}>
+                Gallery
+              </Nav.Link>
               <Nav.Link className="navbar-link" onClick={toggleTheme} style={{ cursor: "pointer" }}>
                 {theme === "light" ? <FaMoon /> : <FaSun />}
               </Nav.Link>
@@ -99,6 +103,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/resume" element={<Resume />} />
         <Route path="/social" element={<Social />} />
+        <Route path="/gallery" element={<Gallery />} />
         {/* Render Home on /social for now to mirror previous behavior or can just leave it to default 404 behavior */}
         <Route path="*" element={<Home />} />
       </Routes>

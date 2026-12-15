@@ -80,6 +80,13 @@
 
 }
 
+.page-label {
+  background: var(--background-color);
+  padding: 4px 14px;
+  /* display: inline-block; */
+  /* width: fit-content; */
+}
+
 .transparent-bg {
   background: transparent !important;
 }

@@ -6,7 +6,7 @@ function Resume() {
       <section id="hero-section" style={{ height: "15vh", minHeight: "15vh", margin: 0 }}>
         <div className="hero-content" style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <div className="container hero text-center">
-            <h1 style={{padding: 0}}>Adrian O. Knight</h1>
+            <h1 className="page-label" style={{padding: 0}}>Adrian O. Knight</h1>
             <Link className="navbar-link" to="/" style={{ display: 'inline-block', position:"relative", zIndex:9000}}>
               Back to Home
             </Link>
@@ -14,7 +14,7 @@ function Resume() {
         </div>
       </section>
       <iframe
-        src="/resume.pdf"
+        src="\resume.pdf"
         title="Adrian O. Knight Resume"
         style={{ width: "100%", height: "85vh", border: "none" }}
       />

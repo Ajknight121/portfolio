@@ -1,0 +1,97 @@
+[
+  {
+    "id": "look",
+    "title": "LOOK",
+    "note": "Inspired by a hectic experience at a Little Ceasars and The Prequel webseries",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797311784493-1",
+        "src": "/art/look/LOOK-cc2.gif",
+        "type": "image",
+        "label": "LOOK Final Color"
+      },
+      {
+        "id": "v-1797311807795-1",
+        "src": "/art/look/LOOK.gif",
+        "type": "image",
+        "label": "LOOK sketch"
+      },
+      {
+        "id": "v-1797311787709-1",
+        "src": "/art/look/LOOK-cc.gif",
+        "type": "image",
+        "label": "LOOK alt speed"
+      }
+    ]
+  },
+  {
+    "id": "demo-trails-study",
+    "title": "Trails & Motion Study (Demo)",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-14",
+    "note": "Sample multi-version artwork demonstrating images, animated GIFs, and video versions together in one piece.\n\nReplace or delete this demo entry using the Dev Uploader (+ Add Artwork) or by editing frontend/src/data/artworks.json.",
+    "tags": [
+      "Demo",
+      "Digital",
+      "Motion"
+    ],
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v1-final",
+        "src": "/img/arrow swarm trails.png",
+        "type": "image",
+        "label": "Final Still",
+        "caption": "Default cover version shown in the gallery grid.",
+        "date": "2026-12-14"
+      },
+      {
+        "id": "v2-animated",
+        "src": "/img/hyperspace.gif",
+        "type": "image",
+        "label": "Animated Loop",
+        "caption": "Animated motion iteration exploring color trails.",
+        "date": "2026-12-10"
+      },
+      {
+        "id": "v3-video",
+        "src": "/img/Storybookie-Demo.mp4",
+        "type": "video",
+        "label": "Video Reel",
+        "caption": "Video version verifying playback controls inside the detail viewer.",
+        "date": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "demo-skyline-lighting",
+    "title": "Chicago Skyline Lighting Study (Demo)",
+    "startDate": "2026-11-15",
+    "note": "Sample two-version comparison piece contrasting night and daylight color palettes.\n\nClick any thumbnail in the carousel below or use the Left/Right arrow keys to compare versions.",
+    "tags": [
+      "Demo",
+      "Lighting",
+      "Study"
+    ],
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "night",
+        "src": "/img/chicago-il-skyline-night.jpg",
+        "type": "image",
+        "label": "Night Pass",
+        "caption": "Cool shadows and warm city highlights.",
+        "date": "2026-11-15"
+      },
+      {
+        "id": "daylight",
+        "src": "/img/chicago-il-skyline-sunny-1093880.jpg",
+        "type": "image",
+        "label": "Daylight Pass",
+        "caption": "High-contrast daytime atmosphere study.",
+        "date": "2026-11-14"
+      }
+    ]
+  }
+]

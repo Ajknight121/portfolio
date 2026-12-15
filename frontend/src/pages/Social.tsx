@@ -6,7 +6,7 @@ export default function Social() {
       <section id="hero-section" style={{ height: "15vh", minHeight: "15vh", margin: 0 }}>
         <div className="hero-content" style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <div className="container hero text-center">
-            <h1 style={{padding: 0}}>Social</h1>
+            <h1 className="page-label" style={{padding: 0}}>Social</h1>
             <Link className="navbar-link" to="/" style={{ display: 'inline-block', position:"relative", zIndex:9000}}>
               Back to Home
             </Link>

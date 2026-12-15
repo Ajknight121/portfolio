@@ -34,16 +34,12 @@ function Home() {
             <div className="col-sm">
               <h3>Hey, I'm Adrian!</h3>
               <p>
-                I'm a computer science master student currently doing Human Computer Interaction
-                research with a biomechanical team to support rehabilitation of speech.
+                I'm a computer science master graduate! I completed a Human Computer Interaction thesis through research with a biomechanical team supporting
+                rehabilitation of tongue control.
               </p>
               <p>
                 I believe Web technology has matured a great deal, giving us the tools to create highly capable projects. I enjoy teaching web development and fostering collaboration on functional projects.
                 I'm particularly interested in interactive websites and making sure they have high usability across screen sizes.
-              </p>
-              <p>
-                I'm expecting to graduate from University of Illinois Chicago (UIC) with a masters
-                in computer science in December 2025!
               </p>
               <p>
                 Programming Languages: TypeScript, Java, Python, C#, JavaScript, C++, SQL, HTML, CSS

@@ -1,0 +1,374 @@
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import {
+  FaCalendarAlt,
+  FaChevronLeft,
+  FaChevronRight,
+  FaTag,
+  FaTimes,
+} from "react-icons/fa";
+import type { ArtPiece } from "../types/art";
+import { formatArtDateRange, getDefaultVersionIndex } from "../data/artworks";
+import ArtMedia from "./ArtMedia";
+
+interface ArtDetailModalProps {
+  piece: ArtPiece;
+  originRect: DOMRect;
+  originMediaEl: HTMLElement | null;
+  triggerEl: HTMLElement | null;
+  onClose: () => void;
+}
+
+type ModalPhase = "entering" | "open" | "closing";
+
+export default function ArtDetailModal({
+  piece,
+  originRect,
+  originMediaEl,
+  triggerEl,
+  onClose,
+}: ArtDetailModalProps) {
+  const [activeIndex, setActiveIndex] = useState<number>(() =>
+    getDefaultVersionIndex(piece)
+  );
+  const [phase, setPhase] = useState<ModalPhase>("entering");
+
+  const stageRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const isClosingRef = useRef(false);
+
+  const versions = piece.versions;
+  const activeVersion = versions[activeIndex] ?? versions[0];
+  const hasMultipleVersions = versions.length > 1;
+  const dateRange = formatArtDateRange(piece.startDate, piece.endDate);
+
+  // FLIP Enter Animation: measure modal stage, invert back to clicked card rect, then play to identity
+  useLayoutEffect(() => {
+    const stageEl = stageRef.current;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!stageEl || prefersReducedMotion) {
+      setPhase("open");
+      return;
+    }
+
+    const targetRect = stageEl.getBoundingClientRect();
+    if (targetRect.width === 0 || targetRect.height === 0) {
+      setPhase("open");
+      return;
+    }
+
+    const dx =
+      originRect.left +
+      originRect.width / 2 -
+      (targetRect.left + targetRect.width / 2);
+    const dy =
+      originRect.top +
+      originRect.height / 2 -
+      (targetRect.top + targetRect.height / 2);
+    const sx = originRect.width / targetRect.width;
+    const sy = originRect.height / targetRect.height;
+
+    // Invert immediately before paint
+    stageEl.style.transition = "none";
+    stageEl.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+    stageEl.style.borderRadius = "14px";
+
+    // Force layout flush so the inverted start state commits
+    stageEl.getBoundingClientRect();
+
+    let rafId2 = 0;
+    const rafId1 = requestAnimationFrame(() => {
+      stageEl.style.transition =
+        "transform 360ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 360ms cubic-bezier(0.22, 1, 0.36, 1)";
+      stageEl.style.transform = "translate3d(0, 0, 0) scale(1, 1)";
+      stageEl.style.borderRadius = "12px";
+
+      rafId2 = requestAnimationFrame(() => {
+        setPhase("open");
+      });
+    });
+
+    return () => {
+      cancelAnimationFrame(rafId1);
+      cancelAnimationFrame(rafId2);
+    };
+  }, [originRect]);
+
+  // Reverse FLIP Close Animation: shrink stage smoothly back into its gallery slot
+  const handleRequestClose = useCallback(() => {
+    if (isClosingRef.current) return;
+    isClosingRef.current = true;
+    setPhase("closing");
+
+    const finishClose = () => {
+      onClose();
+      triggerEl?.focus();
+    };
+
+    const stageEl = stageRef.current;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!stageEl || prefersReducedMotion) {
+      window.setTimeout(finishClose, 160);
+      return;
+    }
+
+    const currentOriginRect =
+      originMediaEl && document.body.contains(originMediaEl)
+        ? originMediaEl.getBoundingClientRect()
+        : originRect;
+
+    // Reset any inline transform briefly to measure true resting rect
+    stageEl.style.transition = "none";
+    stageEl.style.transform = "translate3d(0, 0, 0) scale(1, 1)";
+    const targetRect = stageEl.getBoundingClientRect();
+
+    if (
+      targetRect.width === 0 ||
+      targetRect.height === 0 ||
+      currentOriginRect.width === 0 ||
+      currentOriginRect.height === 0
+    ) {
+      window.setTimeout(finishClose, 180);
+      return;
+    }
+
+    const dx =
+      currentOriginRect.left +
+      currentOriginRect.width / 2 -
+      (targetRect.left + targetRect.width / 2);
+    const dy =
+      currentOriginRect.top +
+      currentOriginRect.height / 2 -
+      (targetRect.top + targetRect.height / 2);
+    const sx = currentOriginRect.width / targetRect.width;
+    const sy = currentOriginRect.height / targetRect.height;
+
+    let finished = false;
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      stageEl.removeEventListener("transitionend", onEnd);
+      finishClose();
+    };
+
+    const onEnd = (e: TransitionEvent) => {
+      if (e.target === stageEl && e.propertyName === "transform") {
+        done();
+      }
+    };
+
+    stageEl.addEventListener("transitionend", onEnd);
+    stageEl.style.transition =
+      "transform 280ms cubic-bezier(0.4, 0, 0.2, 1), border-radius 280ms cubic-bezier(0.4, 0, 0.2, 1)";
+    stageEl.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+    stageEl.style.borderRadius = "14px";
+
+    window.setTimeout(done, 340);
+  }, [onClose, originMediaEl, originRect, triggerEl]);
+
+  const goPrev = useCallback(() => {
+    setActiveIndex((prev) => (prev - 1 + versions.length) % versions.length);
+  }, [versions.length]);
+
+  const goNext = useCallback(() => {
+    setActiveIndex((prev) => (prev + 1) % versions.length);
+  }, [versions.length]);
+
+  // Lock page scroll & focus close button on open
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, []);
+
+  // Keyboard shortcuts (Escape, ArrowLeft, ArrowRight)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        handleRequestClose();
+      } else if (hasMultipleVersions && e.key === "ArrowLeft") {
+        e.preventDefault();
+        goPrev();
+      } else if (hasMultipleVersions && e.key === "ArrowRight") {
+        e.preventDefault();
+        goNext();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [goNext, goPrev, handleRequestClose, hasMultipleVersions]);
+
+  // Smoothly scroll the active thumbnail into view in the carousel
+  useEffect(() => {
+    const activeThumb = thumbRefs.current[activeIndex];
+    activeThumb?.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+  }, [activeIndex]);
+
+  const modalContent = (
+    <div
+      className={`art-modal-overlay phase-${phase}`}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="art-modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          handleRequestClose();
+        }
+      }}
+    >
+      <div className="art-modal-shell">
+        <header className="art-modal-topbar">
+          <div className="art-modal-counter">
+            {hasMultipleVersions
+              ? `Version ${activeIndex + 1} of ${versions.length}`
+              : "1 Version"}
+            {activeVersion?.label ? ` • ${activeVersion.label}` : ""}
+          </div>
+          <button
+            ref={closeBtnRef}
+            type="button"
+            className="art-modal-close-btn"
+            onClick={handleRequestClose}
+            aria-label="Close artwork details"
+          >
+            <FaTimes />
+          </button>
+        </header>
+
+        <div className="art-modal-body">
+          {/* Left / Main column: Big current view + Version Carousel */}
+          <div className="art-modal-viewer-col">
+            <div className="art-modal-stage-wrap">
+              {hasMultipleVersions && (
+                <button
+                  type="button"
+                  className="art-stage-nav art-stage-nav-prev"
+                  onClick={goPrev}
+                  aria-label="Previous version"
+                >
+                  <FaChevronLeft />
+                </button>
+              )}
+
+              <div ref={stageRef} className="art-modal-media-stage">
+                {activeVersion && (
+                  <ArtMedia
+                    key={activeVersion.id || activeVersion.src}
+                    version={activeVersion}
+                    alt={`${piece.title}${activeVersion.label ? ` — ${activeVersion.label}` : ""}`}
+                    mode="stage"
+                  />
+                )}
+              </div>
+
+              {hasMultipleVersions && (
+                <button
+                  type="button"
+                  className="art-stage-nav art-stage-nav-next"
+                  onClick={goNext}
+                  aria-label="Next version"
+                >
+                  <FaChevronRight />
+                </button>
+              )}
+            </div>
+
+            {/* Version Carousel Strip */}
+            <div className="art-carousel-strip" role="tablist" aria-label="Artwork versions">
+              {versions.map((version, idx) => {
+                const isSelected = idx === activeIndex;
+                return (
+                  <button
+                    key={version.id || `${version.src}-${idx}`}
+                    ref={(el) => {
+                      thumbRefs.current[idx] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    className={`art-carousel-thumb ${isSelected ? "is-active" : ""}`}
+                    onClick={() => setActiveIndex(idx)}
+                  >
+                    <div className="art-carousel-thumb-media">
+                      <ArtMedia
+                        version={version}
+                        alt={version.label || `Version ${idx + 1}`}
+                        mode="thumb"
+                      />
+                    </div>
+                    <span className="art-carousel-thumb-label">
+                      {version.label || `Version ${idx + 1}`}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right / Bottom column: Artwork Details & Notes */}
+          <aside className="art-modal-details-col">
+            <h2 id="art-modal-title" className="art-details-title">
+              {piece.title}
+            </h2>
+
+            {dateRange && (
+              <div className="art-details-meta-row">
+                <FaCalendarAlt aria-hidden="true" />
+                <span>{dateRange}</span>
+              </div>
+            )}
+
+            {piece.tags && piece.tags.length > 0 && (
+              <div className="art-details-tags">
+                {piece.tags.map((tag) => (
+                  <span key={tag} className="art-tag-chip">
+                    <FaTag aria-hidden="true" />
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {(activeVersion?.label || activeVersion?.caption || activeVersion?.date) && (
+              <div className="art-version-note-box">
+                <div className="art-version-note-header">
+                  <strong>{activeVersion.label || `Version ${activeIndex + 1}`}</strong>
+                  {activeVersion.date && (
+                    <span className="art-version-note-date">{activeVersion.date}</span>
+                  )}
+                </div>
+                {activeVersion.caption && (
+                  <p className="art-version-note-caption">{activeVersion.caption}</p>
+                )}
+              </div>
+            )}
+
+            <div className="art-details-notes-section">
+              <h3 className="art-details-notes-heading">Notes</h3>
+              <p className="art-details-notes-text">
+                {piece.note || "No notes added for this artwork yet."}
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  );
+
+  return createPortal(modalContent, document.body);
+}
