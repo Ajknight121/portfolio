@@ -34,8 +34,8 @@ function Home() {
             <div className="col-sm">
               <h3>Hey, I'm Adrian!</h3>
               <p>
-                I'm a computer science master graduate! I completed a Human Computer Interaction thesis through research with a biomechanical team supporting
-                rehabilitation of tongue control.
+                I'm a computer science master's graduate! I completed a Human Computer Interaction thesis through research with the <b>Wearable Tech & Sensory Enhancement lab (WTSE) </b> 
+                 supporting rehabilitation of tongue control through the Tongue Trackpad!
               </p>
               <p>
                 I believe Web technology has matured a great deal, giving us the tools to create highly capable projects. I enjoy teaching web development and fostering collaboration on functional projects.

@@ -254,17 +254,6 @@ export default function ArtDetailModal({
           {/* Left / Main column: Big current view + Version Carousel */}
           <div className="art-modal-viewer-col">
             <div className="art-modal-stage-wrap">
-              {hasMultipleVersions && (
-                <button
-                  type="button"
-                  className="art-stage-nav art-stage-nav-prev"
-                  onClick={goPrev}
-                  aria-label="Previous version"
-                >
-                  <FaChevronLeft />
-                </button>
-              )}
-
               <div ref={stageRef} className="art-modal-media-stage">
                 {activeVersion && (
                   <ArtMedia
@@ -275,48 +264,65 @@ export default function ArtDetailModal({
                   />
                 )}
               </div>
+            </div>
+
+            {/* Version Carousel Strip with Left/Right Arrows */}
+            <div className="art-carousel-wrap">
+              {hasMultipleVersions && (
+                <button
+                  type="button"
+                  className="art-carousel-nav art-carousel-nav-prev"
+                  onClick={goPrev}
+                  aria-label="Previous version"
+                >
+                  <FaChevronLeft />
+                </button>
+              )}
+
+              <div
+                className={`art-carousel-strip ${hasMultipleVersions ? "has-nav" : ""}`}
+                role="tablist"
+                aria-label="Artwork versions"
+              >
+                {versions.map((version, idx) => {
+                  const isSelected = idx === activeIndex;
+                  return (
+                    <button
+                      key={version.id || `${version.src}-${idx}`}
+                      ref={(el) => {
+                        thumbRefs.current[idx] = el;
+                      }}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      className={`art-carousel-thumb ${isSelected ? "is-active" : ""}`}
+                      onClick={() => setActiveIndex(idx)}
+                    >
+                      <div className="art-carousel-thumb-media">
+                        <ArtMedia
+                          version={version}
+                          alt={version.label || `Version ${idx + 1}`}
+                          mode="thumb"
+                        />
+                      </div>
+                      <span className="art-carousel-thumb-label">
+                        {version.label || `Version ${idx + 1}`}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
 
               {hasMultipleVersions && (
                 <button
                   type="button"
-                  className="art-stage-nav art-stage-nav-next"
+                  className="art-carousel-nav art-carousel-nav-next"
                   onClick={goNext}
                   aria-label="Next version"
                 >
                   <FaChevronRight />
                 </button>
               )}
-            </div>
-
-            {/* Version Carousel Strip */}
-            <div className="art-carousel-strip" role="tablist" aria-label="Artwork versions">
-              {versions.map((version, idx) => {
-                const isSelected = idx === activeIndex;
-                return (
-                  <button
-                    key={version.id || `${version.src}-${idx}`}
-                    ref={(el) => {
-                      thumbRefs.current[idx] = el;
-                    }}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    className={`art-carousel-thumb ${isSelected ? "is-active" : ""}`}
-                    onClick={() => setActiveIndex(idx)}
-                  >
-                    <div className="art-carousel-thumb-media">
-                      <ArtMedia
-                        version={version}
-                        alt={version.label || `Version ${idx + 1}`}
-                        mode="thumb"
-                      />
-                    </div>
-                    <span className="art-carousel-thumb-label">
-                      {version.label || `Version ${idx + 1}`}
-                    </span>
-                  </button>
-                );
-              })}
             </div>
           </div>
 
