@@ -1,5 +1,207 @@
 [
   {
+    "id": "flappy-bird",
+    "title": "Hiii still working on this!",
+    "startDate": "2026-12-14",
+    "note": "Flappy bird",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797319986342-1",
+        "src": "/art/flappy-bird/flappy-bird-1.1.gif",
+        "type": "image",
+        "label": "flappy bird .2",
+        "date": "2026-12-14"
+      },
+      {
+        "id": "v-1797319984254-1",
+        "src": "/art/flappy-bird/flappy-bird.gif",
+        "type": "image",
+        "label": "flappy bird .1",
+        "date": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "mff-2026",
+    "title": "MFF 2026",
+    "startDate": "2026-11-29",
+    "endDate": "2026-12-02",
+    "note": "",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797320282751-1",
+        "src": "/art/mff-2026/mff-2026-groupv1.1.png",
+        "type": "image",
+        "label": "mff 2026 group - clothes",
+        "date": "2026-12-02"
+      },
+      {
+        "id": "v-1797320288700-1",
+        "src": "/art/mff-2026/mff-2026-group.png",
+        "type": "image",
+        "label": "mff 2026 group",
+        "date": "2026-11-29"
+      },
+      {
+        "id": "v-1797320288701-3",
+        "src": "/art/mff-2026/mff-2026-croc.png",
+        "type": "image",
+        "label": "mff 2026 croc",
+        "date": "2026-11-29"
+      }
+    ]
+  },
+  {
+    "id": "curse-crackers",
+    "title": "Curse Crackers!",
+    "startDate": "2026-11-23",
+    "note": "",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797320204877-1",
+        "src": "/art/curse-crackers/CurseCrackersSelfie.gif",
+        "type": "image",
+        "label": "Chime Flip!",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  {
+    "id": "dancing-line",
+    "title": "Dancing Line",
+    "startDate": "2026-11-20",
+    "note": "A useless tool that jitters around",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797320127535-1",
+        "src": "/art/dancing-line/OutlookMeter.gif",
+        "type": "image",
+        "label": "OutlookMeter",
+        "date": "2026-11-20"
+      }
+    ]
+  },
+  {
+    "id": "jerboa-green",
+    "title": "Jerboa (green)",
+    "startDate": "2026-10-21",
+    "note": "",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797320506582-1",
+        "src": "/art/jerboa-green/jerboa3---Copy.jpg",
+        "type": "image",
+        "label": "jerboa3   Copy",
+        "date": "2026-10-21"
+      }
+    ]
+  },
+  {
+    "id": "croc-balalaika",
+    "title": "Croc Balalaika",
+    "startDate": "2026-09-26",
+    "endDate": "2026-09-27",
+    "note": "In progress visualizer for Balalaika by Cokira",
+    "defaultVersionIndex": 1,
+    "versions": [
+      {
+        "id": "v-1797320402116-1",
+        "src": "/art/croc-balalaika/croc-balalaika.gif",
+        "type": "image",
+        "label": "croc balalaika",
+        "date": "2026-09-26"
+      },
+      {
+        "id": "v-1797320407276-1",
+        "src": "/art/croc-balalaika/croc-walk-army-c.gif",
+        "type": "image",
+        "label": "croc walk army c",
+        "date": "2026-09-27"
+      }
+    ]
+  },
+  {
+    "id": "sky-hooks",
+    "title": "Evil Intimidating Horse",
+    "startDate": "2026-10-02",
+    "note": "",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797319899903-1",
+        "src": "/art/sky-hooks/Skull-horse-appears.mp4",
+        "type": "video",
+        "label": "Skull horse appears",
+        "date": "2026-10-02"
+      }
+    ]
+  },
+  {
+    "id": "look",
+    "title": "LOOK",
+    "note": "Inspired by a hectic experience at a Little Ceasars and The Prequel webseries",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797311784493-1",
+        "src": "/art/look/LOOK-cc2.gif",
+        "type": "image",
+        "label": "LOOK Final Color"
+      },
+      {
+        "id": "v-1797311807795-1",
+        "src": "/art/look/LOOK.gif",
+        "type": "image",
+        "label": "LOOK sketch"
+      },
+      {
+        "id": "v-1797311787709-1",
+        "src": "/art/look/LOOK-cc.gif",
+        "type": "image",
+        "label": "LOOK alt speed"
+      }
+    ]
+  },
+  {
+    "id": "how-to-popcorn-plant",
+    "title": "How to Popcorn Plant",
+    "startDate": "2026-08-04",
+    "endDate": "2026-08-11",
+    "note": "",
+    "tags": [
+      "Rotoscope"
+    ],
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797319848230-1",
+        "src": "/art/how-to-popcorn-plant/pineappleRef1NoExtra.gif",
+        "type": "image",
+        "label": "pineappleRef1NoExtra",
+        "date": "2026-08-11"
+      },
+      {
+        "id": "v-1797319731479-2",
+        "src": "/art/how-to-popcorn-plant/pineappleRefENOT.gif",
+        "type": "image",
+        "label": "ENOT full anim",
+        "date": "2026-08-11"
+      },
+      {
+        "id": "v-1797319731476-1",
+        "src": "/art/how-to-popcorn-plant/pineappleRef1.gif",
+        "type": "image",
+        "label": "Watcher",
+        "date": "2026-08-04"
+      }
+    ]
+  },
+  {
     "id": "coconut-go-long",
     "title": "Coconut go long!",
     "startDate": "2026-06-23",
@@ -27,32 +229,6 @@
         "type": "image",
         "label": "CocoGoLong - og",
         "date": "2026-06-23"
-      }
-    ]
-  },
-  {
-    "id": "look",
-    "title": "LOOK",
-    "note": "Inspired by a hectic experience at a Little Ceasars and The Prequel webseries",
-    "defaultVersionIndex": 0,
-    "versions": [
-      {
-        "id": "v-1797311784493-1",
-        "src": "/art/look/LOOK-cc2.gif",
-        "type": "image",
-        "label": "LOOK Final Color"
-      },
-      {
-        "id": "v-1797311807795-1",
-        "src": "/art/look/LOOK.gif",
-        "type": "image",
-        "label": "LOOK sketch"
-      },
-      {
-        "id": "v-1797311787709-1",
-        "src": "/art/look/LOOK-cc.gif",
-        "type": "image",
-        "label": "LOOK alt speed"
       }
     ]
   },
@@ -104,6 +280,22 @@
     ]
   },
   {
+    "id": "jerboa-racing-game",
+    "title": "Jerboa Racing Game",
+    "startDate": "2025-05-09",
+    "note": "Jerboa racing games are in development",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797320546826-1",
+        "src": "/art/jerboa-racing-game/you-did-it-1.jpg",
+        "type": "image",
+        "label": "you did it 1",
+        "date": "2025-05-09"
+      }
+    ]
+  },
+  {
     "id": "it-girl-croc",
     "title": "IT GIRL CROC",
     "startDate": "2026-02-07",
@@ -132,6 +324,114 @@
         "type": "image",
         "label": "Ball sway (that makes me nauseous)",
         "date": "2026-03-24"
+      }
+    ]
+  },
+  {
+    "id": "tropicastle-sprites",
+    "title": "Tropicastle sprites",
+    "startDate": "2022-04-30",
+    "endDate": "2023-08-21",
+    "note": "My first ever pixel art, done for ACM@UIC's SIG Game development as a freshman",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797320933006-1",
+        "src": "/art/tropicastle-sprites/fern1.png",
+        "type": "image",
+        "label": "fern1",
+        "date": "2022-05-03"
+      },
+      {
+        "id": "v-1797320933006-2",
+        "src": "/art/tropicastle-sprites/Fishing-UI-Fish.png",
+        "type": "image",
+        "label": "Fishing UI Fish",
+        "date": "2023-08-21"
+      },
+      {
+        "id": "v-1797320933006-3",
+        "src": "/art/tropicastle-sprites/FishingRod.png",
+        "type": "image",
+        "label": "FishingRod",
+        "date": "2023-08-21"
+      },
+      {
+        "id": "v-1797320933006-4",
+        "src": "/art/tropicastle-sprites/Goldfish---Copy.png",
+        "type": "image",
+        "label": "Goldfish   Copy",
+        "date": "2023-06-10"
+      },
+      {
+        "id": "v-1797320933006-5",
+        "src": "/art/tropicastle-sprites/Hook.png",
+        "type": "image",
+        "label": "Hook",
+        "date": "2023-08-21"
+      },
+      {
+        "id": "v-1797320933006-6",
+        "src": "/art/tropicastle-sprites/Lifesaver.png",
+        "type": "image",
+        "label": "Lifesaver",
+        "date": "2023-06-10"
+      },
+      {
+        "id": "v-1797320933007-7",
+        "src": "/art/tropicastle-sprites/Marlin---Copy.png",
+        "type": "image",
+        "label": "Marlin   Copy",
+        "date": "2023-06-10"
+      },
+      {
+        "id": "v-1797320933007-8",
+        "src": "/art/tropicastle-sprites/Marlin.png",
+        "type": "image",
+        "label": "Marlin",
+        "date": "2023-08-21"
+      },
+      {
+        "id": "v-1797320933007-9",
+        "src": "/art/tropicastle-sprites/MarlinHighlight.png",
+        "type": "image",
+        "label": "MarlinHighlight",
+        "date": "2023-06-10"
+      },
+      {
+        "id": "v-1797320933007-10",
+        "src": "/art/tropicastle-sprites/Pufferfish.png",
+        "type": "image",
+        "label": "Pufferfish",
+        "date": "2023-08-21"
+      },
+      {
+        "id": "v-1797320933007-11",
+        "src": "/art/tropicastle-sprites/bananas.png",
+        "type": "image",
+        "label": "bananas",
+        "date": "2022-04-30"
+      },
+      {
+        "id": "v-1797320933007-12",
+        "src": "/art/tropicastle-sprites/Book.png",
+        "type": "image",
+        "label": "Book",
+        "date": "2022-05-03"
+      },
+      {
+        "id": "v-1797320933007-13",
+        "src": "/art/tropicastle-sprites/Butterflyfish.png",
+        "type": "image",
+        "label": "Butterflyfish",
+        "date": "2023-08-21"
+      },
+      {
+        "id": "v-1797320933007-14",
+        "src": "/art/tropicastle-sprites/Carrot.png",
+        "type": "image",
+        "label": "Carrot",
+        "date": "2023-06-10"
       }
     ]
   },
