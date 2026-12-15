@@ -1,7 +1,7 @@
 [
   {
     "id": "flappy-bird",
-    "title": "Hiii! still working on this!",
+    "title": "hihi! still working on this one!",
     "startDate": "2026-12-14",
     "note": "Flappy bird",
     "defaultVersionIndex": 0,
@@ -809,7 +809,7 @@
     "id": "arrow-swarm",
     "title": "Arrow Swarm",
     "startDate": "2023-04-02",
-    "note": "Mobilized arrows over the sea.\nYou've seen this one somewhere I'm sure.",
+    "note": "Mobilized arrows over the sea. You've seen this one somewhere else I'm sure.\n\nOne of the last drawings from my 2in1 laptop & tablet. I drew it in one night while hanging with my dorm clustermates so I could have a wallpaper that points to where all my icons are, on the left!\n\nI just really love the colors",
     "defaultVersionIndex": 0,
     "versions": [
       {
@@ -1038,7 +1038,7 @@
         "src": "/art/roblox-paint-paint/RobloxScreenShot20220725_193254125.png",
         "type": "image",
         "label": "Spray paint car",
-        "caption": "The anime hater phase is dead! Thank god!",
+        "caption": "The anime hater phase is over! Thank god!",
         "date": "2022-07-25"
       }
     ]
@@ -1189,15 +1189,23 @@
     "id": "very-angry-birds",
     "title": "VERY Angry Birds",
     "startDate": "2022-05-15",
-    "note": "",
+    "note": "Angry birds in the middle east. The song pairing is Bosnia Artiljerija! The instruments and rhythm totally match the game",
     "defaultVersionIndex": 0,
     "versions": [
       {
         "id": "v-1797323652064-1",
         "src": "/art/very-angry-birds/VeryAngryBird-redv1.gif",
         "type": "image",
-        "label": "VeryAngryBird redv1",
+        "label": "VeryAngryBird red v1",
         "date": "2026-12-15"
+      },
+      {
+        "id": "yt-2uErjN4LffA",
+        "src": "https://www.youtube.com/watch?v=2uErjN4LffA",
+        "type": "youtube",
+        "label": "Bosnia Artiljerija",
+        "caption": "Future song pair for this idea",
+        "date": "2022-05-15"
       }
     ]
   },
