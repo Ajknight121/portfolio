@@ -181,10 +181,12 @@ export default function Gallery() {
                 </span>
               )}
             </p>
-            <p>
-              Here is a collections of art I created! I do art for fun! I do art for myself!
-            </p>
-            <p>*Generally in order of creation, don't trust the dates!*</p>
+            <h3>
+              Here is a collections of art I created! I do art for myself! I do art for fun!
+            </h3>
+            <p>*Works are in no true order, don't trust the dates!*</p>
+            <div style={{marginTop: "-10px"}}>*Click images for larger view*</div>
+            
             {import.meta.env.DEV && artworks.length > 1 && (
               <p className="gallery-dev-hint">
                 Type a position number, drag cards, or use arrows to reorder • Eye toggles public/private

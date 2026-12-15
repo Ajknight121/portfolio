@@ -1,32 +1,24 @@
 [
   {
-    "id": "look",
-    "title": "LOOK",
-    "startDate": "2026-09-19",
-    "endDate": "2026-09-20",
-    "note": "Inspired by The Prequel web series and a terrible trip to Little Ceasars",
+    "id": "flappy-bird",
+    "title": "Hiii still working on this!",
+    "startDate": "2026-12-14",
+    "note": "Flappy bird",
     "defaultVersionIndex": 0,
     "versions": [
       {
-        "id": "v-1797325862947-2",
-        "src": "/art/look/LOOK-cc2.gif",
+        "id": "v-1797319986342-1",
+        "src": "/art/flappy-bird/flappy-bird-1.1.gif",
         "type": "image",
-        "label": "LOOK",
-        "date": "2026-09-20"
+        "label": "flappy bird .2",
+        "date": "2026-12-14"
       },
       {
-        "id": "v-1797325870944-1",
-        "src": "/art/look/LOOK.gif",
+        "id": "v-1797319984254-1",
+        "src": "/art/flappy-bird/flappy-bird.gif",
         "type": "image",
-        "label": "LOOK",
-        "date": "2026-09-19"
-      },
-      {
-        "id": "v-1797325862946-1",
-        "src": "/art/look/LOOK-cc.gif",
-        "type": "image",
-        "label": "LOOK",
-        "date": "2026-09-19"
+        "label": "flappy bird .1",
+        "date": "2026-12-14"
       }
     ]
   },
@@ -71,25 +63,47 @@
     ]
   },
   {
-    "id": "flappy-bird",
-    "title": "Hiii still working on this!",
-    "startDate": "2026-12-14",
-    "note": "Flappy bird",
-    "defaultVersionIndex": 0,
+    "id": "javelin-throw",
+    "title": "Javelin Throw",
+    "startDate": "2024-07-31",
+    "endDate": "2024-08-10",
+    "note": "",
+    "defaultVersionIndex": 1,
     "versions": [
       {
-        "id": "v-1797319986342-1",
-        "src": "/art/flappy-bird/flappy-bird-1.1.gif",
+        "id": "v-1797326695041-1",
+        "src": "/art/javelin-throw/Spear-thow.gif",
         "type": "image",
-        "label": "flappy bird .2",
-        "date": "2026-12-14"
+        "label": "Spear thow",
+        "date": "2024-07-31"
       },
       {
-        "id": "v-1797319984254-1",
-        "src": "/art/flappy-bird/flappy-bird.gif",
+        "id": "v-1797326713731-1",
+        "src": "/art/javelin-throw/Javelin-Throw.gif",
         "type": "image",
-        "label": "flappy bird .1",
-        "date": "2026-12-14"
+        "label": "Javelin Throw",
+        "date": "2024-07-31"
+      },
+      {
+        "id": "v-1797326717322-1",
+        "src": "/art/javelin-throw/Javelin-Throw-v1.2.mp4",
+        "type": "video",
+        "label": "Javelin Throw v1.2",
+        "date": "2024-08-02"
+      },
+      {
+        "id": "v-1797326719142-1",
+        "src": "/art/javelin-throw/Javelin-Throw-v1.3.mp4",
+        "type": "video",
+        "label": "Javelin Throw v1.3",
+        "date": "2024-08-09"
+      },
+      {
+        "id": "v-1797326721287-1",
+        "src": "/art/javelin-throw/Javelin-Throw-v1.4.mp4",
+        "type": "video",
+        "label": "Javelin Throw v1.4",
+        "date": "2024-08-10"
       }
     ]
   },
@@ -173,6 +187,37 @@
     ]
   },
   {
+    "id": "look",
+    "title": "LOOK",
+    "startDate": "2026-09-19",
+    "endDate": "2026-09-20",
+    "note": "Inspired by The Prequel web series and a terrible trip to Little Ceasars",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797325862947-2",
+        "src": "/art/look/LOOK-cc2.gif",
+        "type": "image",
+        "label": "LOOK",
+        "date": "2026-09-20"
+      },
+      {
+        "id": "v-1797325870944-1",
+        "src": "/art/look/LOOK.gif",
+        "type": "image",
+        "label": "LOOK",
+        "date": "2026-09-19"
+      },
+      {
+        "id": "v-1797325862946-1",
+        "src": "/art/look/LOOK-cc.gif",
+        "type": "image",
+        "label": "LOOK",
+        "date": "2026-09-19"
+      }
+    ]
+  },
+  {
     "id": "croc-balalaika",
     "title": "Croc Balalaika",
     "startDate": "2026-09-26",
@@ -198,7 +243,7 @@
   },
   {
     "id": "sky-hooks",
-    "title": "Evil Intimidating Horse",
+    "title": "Evil & Intimidating Horse",
     "startDate": "2025-08-25",
     "endDate": "2026-10-02",
     "note": "",
@@ -235,14 +280,14 @@
         "id": "v-1797319848230-1",
         "src": "/art/how-to-popcorn-plant/pineappleRef1NoExtra.gif",
         "type": "image",
-        "label": "pineappleRef1NoExtra",
+        "label": "ENOT full anim",
         "date": "2026-08-11"
       },
       {
         "id": "v-1797319731479-2",
         "src": "/art/how-to-popcorn-plant/pineappleRefENOT.gif",
         "type": "image",
-        "label": "ENOT full anim",
+        "label": "ENOT half",
         "date": "2026-08-11"
       },
       {
@@ -314,7 +359,7 @@
     "startDate": "2026-05-15",
     "endDate": "2026-06-01",
     "note": "Alternate idea for fall art contest",
-    "defaultVersionIndex": 1,
+    "defaultVersionIndex": 0,
     "versions": [
       {
         "id": "v-1797318408592-1",
@@ -506,6 +551,29 @@
     ]
   },
   {
+    "id": "lexycat-collage",
+    "title": "Lexycat collage",
+    "startDate": "2024-10-17",
+    "note": "Shoutout to Lexycat! Incredible music",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797326276516-1",
+        "src": "/art/lexycat-collage/Lexycat-mega-1.png",
+        "type": "image",
+        "label": "Lexycat mega 1",
+        "date": "2024-10-17"
+      },
+      {
+        "id": "v-1797326276517-2",
+        "src": "/art/lexycat-collage/Lexycat-meta-1.png",
+        "type": "image",
+        "label": "Lexycat meta 1",
+        "date": "2024-10-17"
+      }
+    ]
+  },
+  {
     "id": "jolteon-hard-drive",
     "title": "Jolteon Hard Drive",
     "startDate": "2024-01-07",
@@ -582,6 +650,57 @@
         "type": "image",
         "label": "milk face cat gif",
         "date": "2023-06-02"
+      }
+    ]
+  },
+  {
+    "id": "kinger-scp",
+    "title": "Kinger SCP",
+    "startDate": "2023-10-19",
+    "note": "Kinger #1",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797326922438-3",
+        "src": "/art/kinger-scp/Kinger-breaks-containment.gif",
+        "type": "image",
+        "label": "Kinger breaks containment",
+        "date": "2023-10-19"
+      },
+      {
+        "id": "v-1797326922437-1",
+        "src": "/art/kinger-scp/Kinger-kills.gif",
+        "type": "image",
+        "label": "Kinger attacks Gaggle",
+        "date": "2023-10-19"
+      },
+      {
+        "id": "v-1797326922437-2",
+        "src": "/art/kinger-scp/Kinger-attacks-Gaggle.gif",
+        "type": "image",
+        "label": "Kinger kills Gaggle",
+        "date": "2023-10-19"
+      },
+      {
+        "id": "v-1797326922438-6",
+        "src": "/art/kinger-scp/Kinger-is-Keter.gif",
+        "type": "image",
+        "label": "Kinger is Keter",
+        "date": "2023-10-19"
+      },
+      {
+        "id": "v-1797326922438-4",
+        "src": "/art/kinger-scp/Kinger-freakout-gif.gif",
+        "type": "image",
+        "label": "Kinger freakout ext",
+        "date": "2023-10-19"
+      },
+      {
+        "id": "v-1797326922438-5",
+        "src": "/art/kinger-scp/Kinger-freakout.gif",
+        "type": "image",
+        "label": "Kinger freakout",
+        "date": "2023-10-19"
       }
     ]
   },
