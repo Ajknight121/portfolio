@@ -182,7 +182,7 @@ export default function Gallery() {
               )}
             </p>
             <h3>
-              Here is a collections of art I created! I do art for myself! I do art for fun!
+              A collection my art! I do art for myself! I do art for fun!!
             </h3>
             <p>*Works mostly in order of creation but don't trust the dates!*</p>
             <div style={{marginTop: "-10px"}}>*Click images for larger view*</div>
