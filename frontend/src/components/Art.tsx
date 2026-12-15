@@ -26,7 +26,8 @@ export interface ArtProps {
     piece: ArtPiece,
     originRect: DOMRect,
     mediaFrameEl: HTMLElement,
-    triggerEl: HTMLElement
+    triggerEl: HTMLElement,
+    options?: { autoPlay?: boolean }
   ) => void;
   onEdit?: (piece: ArtPiece) => void;
   onDelete?: (piece: ArtPiece) => void;
@@ -68,11 +69,17 @@ export default function Art({
   const versionCount = artContent.versions.length;
   const isPrivate = Boolean(artContent.isPrivate);
 
-  const handleOpen = () => {
+  const handleOpen = (autoPlay = false) => {
     const mediaEl = mediaFrameRef.current;
     const triggerEl = triggerRef.current;
     if (!mediaEl || !triggerEl) return;
-    onSelect(artContent, mediaEl.getBoundingClientRect(), mediaEl, triggerEl);
+    onSelect(
+      artContent,
+      mediaEl.getBoundingClientRect(),
+      mediaEl,
+      triggerEl,
+      autoPlay ? { autoPlay: true } : undefined
+    );
   };
 
   const hasDevControls =
@@ -112,7 +119,7 @@ export default function Art({
         ref={triggerRef}
         type="button"
         className="art-card-trigger"
-        onClick={handleOpen}
+        onClick={() => handleOpen(false)}
         aria-label={`Inspect artwork ${artContent.title}${versionCount > 1 ? `, ${versionCount} versions` : ""}`}
       >
         <div ref={mediaFrameRef} className="art-card-media-frame">
@@ -121,6 +128,7 @@ export default function Art({
               version={defaultVersion}
               alt={`${artContent.title}${defaultVersion.label ? ` — ${defaultVersion.label}` : ""}`}
               mode="card"
+              onPlayBadgeClick={() => handleOpen(true)}
             />
           ) : (
             <div className="art-card-empty-media">No media</div>

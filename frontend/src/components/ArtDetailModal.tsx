@@ -25,6 +25,7 @@ interface ArtDetailModalProps {
   originRect: DOMRect;
   originMediaEl: HTMLElement | null;
   triggerEl: HTMLElement | null;
+  autoPlay?: boolean;
   onClose: () => void;
 }
 
@@ -46,11 +47,13 @@ export default function ArtDetailModal({
   originRect,
   originMediaEl,
   triggerEl,
+  autoPlay = false,
   onClose,
 }: ArtDetailModalProps) {
   const [activeIndex, setActiveIndex] = useState<number>(() =>
     getDefaultVersionIndex(piece)
   );
+  const [shouldAutoPlay, setShouldAutoPlay] = useState<boolean>(autoPlay);
   const [phase, setPhase] = useState<ModalPhase>("entering");
   const [detectedDefaultModes, setDetectedDefaultModes] = useState<
     Record<string, StageImageSizeMode>
@@ -265,10 +268,12 @@ export default function ArtDetailModal({
   }, [onClose, originMediaEl, originRect, triggerEl]);
 
   const goPrev = useCallback(() => {
+    setShouldAutoPlay(false);
     setActiveIndex((prev) => (prev - 1 + versions.length) % versions.length);
   }, [versions.length]);
 
   const goNext = useCallback(() => {
+    setShouldAutoPlay(false);
     setActiveIndex((prev) => (prev + 1) % versions.length);
   }, [versions.length]);
 
@@ -384,6 +389,7 @@ export default function ArtDetailModal({
                     alt={`${piece.title}${activeVersion.label ? ` — ${activeVersion.label}` : ""}`}
                     mode="stage"
                     imageSizeMode={imageSizeMode}
+                    autoPlay={shouldAutoPlay}
                     onImageClick={isActiveImage ? toggleImageSizeMode : undefined}
                     onImageDimensions={
                       isActiveImage ? handleStageImageDimensions : undefined
@@ -423,7 +429,10 @@ export default function ArtDetailModal({
                       role="tab"
                       aria-selected={isSelected}
                       className={`art-carousel-thumb ${isSelected ? "is-active" : ""}`}
-                      onClick={() => setActiveIndex(idx)}
+                      onClick={() => {
+                        setShouldAutoPlay(false);
+                        setActiveIndex(idx);
+                      }}
                     >
                       <div className="art-carousel-thumb-media">
                         <ArtMedia

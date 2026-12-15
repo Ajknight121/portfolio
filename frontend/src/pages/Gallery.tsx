@@ -16,6 +16,7 @@ interface ExpandedArtState {
   originRect: DOMRect;
   originMediaEl: HTMLElement;
   triggerEl: HTMLElement;
+  autoPlay?: boolean;
 }
 
 export default function Gallery() {
@@ -43,9 +44,16 @@ export default function Gallery() {
     piece: ArtPiece,
     originRect: DOMRect,
     originMediaEl: HTMLElement,
-    triggerEl: HTMLElement
+    triggerEl: HTMLElement,
+    options?: { autoPlay?: boolean }
   ) => {
-    setExpanded({ piece, originRect, originMediaEl, triggerEl });
+    setExpanded({
+      piece,
+      originRect,
+      originMediaEl,
+      triggerEl,
+      autoPlay: options?.autoPlay,
+    });
   };
 
   const persistOrder = async (orderedIds: string[]) => {
@@ -300,6 +308,7 @@ export default function Gallery() {
           originRect={expanded.originRect}
           originMediaEl={expanded.originMediaEl}
           triggerEl={expanded.triggerEl}
+          autoPlay={expanded.autoPlay}
           onClose={() => setExpanded(null)}
         />
       )}

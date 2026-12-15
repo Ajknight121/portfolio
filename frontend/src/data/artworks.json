@@ -1,29 +1,5 @@
 [
   {
-    "id": "roblox-paint-paint",
-    "title": "Roblox Paint Paint",
-    "startDate": "2022-07-22",
-    "note": "Spray painting spray paint in Roblox Spray Paint",
-    "defaultVersionIndex": 0,
-    "versions": [
-      {
-        "id": "v-1797355215103-1",
-        "src": "/art/roblox-paint-paint/Roblox-Paint-Paint.png",
-        "type": "image",
-        "label": "Roblox Paint Paint",
-        "date": "2022-07-25"
-      },
-      {
-        "id": "v-1797355489740-1",
-        "src": "/art/roblox-paint-paint/RobloxScreenShot20220725_193254125.png",
-        "type": "image",
-        "label": "Spray paint car",
-        "caption": "The anime hater phase is dead! Thank god!",
-        "date": "2022-07-25"
-      }
-    ]
-  },
-  {
     "id": "flappy-bird",
     "title": "Hiii! still working on this!",
     "startDate": "2026-12-14",
@@ -50,7 +26,7 @@
     "id": "spotify-playlist-covers",
     "title": "Spotify Playlist Covers",
     "startDate": "2026-12-15",
-    "note": "My Spotify: https://open.spotify.com/user/4r65cet53pl5640fbe0liiwxw",
+    "note": "My Spotify: https://open.spotify.com/user/4r65cet53pl5640fbe0liiwxw\n\nI LOVE music!!! If you're reading this and like Hardcore, Breakcore, Electronic, DnB, FUNK, MUSIC WITH ENERGY, ATMOSPHERIC MUSIC with no energy, or you just have something to share? You have permission to add me on discord @Ajknight. Just add a message to let me know you're not a bot.",
     "defaultVersionIndex": 2,
     "versions": [
       {
@@ -311,9 +287,9 @@
   {
     "id": "sky-hooks",
     "title": "Evil & Intimidating Horse",
-    "startDate": "2025-08-25",
+    "startDate": "2025-08-23",
     "endDate": "2026-10-02",
-    "note": "",
+    "note": "\"I think it would be really scary to run into long horse in a maze.\" Yeah",
     "defaultVersionIndex": 1,
     "versions": [
       {
@@ -357,8 +333,15 @@
     "tags": [
       "Rotoscope"
     ],
-    "defaultVersionIndex": 0,
+    "defaultVersionIndex": 1,
     "versions": [
+      {
+        "id": "v-1797359489758-1",
+        "src": "/art/how-to-popcorn-plant/Popcorn-trick.mp4",
+        "type": "video",
+        "label": "Popcorn trick",
+        "date": "2026-12-15"
+      },
       {
         "id": "v-1797319848230-1",
         "src": "/art/how-to-popcorn-plant/pineappleRef1NoExtra.gif",
@@ -379,6 +362,14 @@
         "type": "image",
         "label": "Watcher",
         "date": "2026-08-04"
+      },
+      {
+        "id": "v-1797359744022-1",
+        "src": "/art/how-to-popcorn-plant/pineapple-trick.mp4",
+        "type": "video",
+        "label": "pineapple trick - original",
+        "caption": "https://x.com/LocalBateman/status/2077936574558507184?a=0lCxqkOslEsMADbRawA&s=20",
+        "date": "2026-07-16"
       }
     ]
   },
@@ -503,8 +494,8 @@
   {
     "id": "s-wimming",
     "title": "(S)wimming",
-    "startDate": "2026-12-15",
-    "note": "How to look cool swimming",
+    "startDate": "2025-08-18",
+    "note": "Went on a little wim",
     "defaultVersionIndex": 0,
     "versions": [
       {
@@ -512,6 +503,7 @@
         "src": "/art/s-wimming/wimming.gif",
         "type": "image",
         "label": "wimming",
+        "caption": "\"What is wimming?\" - Regular Person",
         "date": "2026-12-15"
       }
     ]
@@ -520,7 +512,6 @@
     "id": "it-girl-croc",
     "title": "IT GIRL CROC",
     "startDate": "2026-02-07",
-    "endDate": "2026-03-24",
     "note": "For bumping IT GIRL by Aliyah's Interlude\nThere is a video version but youtube but it can't be shared here YET",
     "defaultVersionIndex": 0,
     "versions": [
@@ -1029,6 +1020,53 @@
     ]
   },
   {
+    "id": "roblox-paint-paint",
+    "title": "Roblox Paint Paint",
+    "startDate": "2022-07-22",
+    "note": "Spray painting spray paint in Roblox Spray Paint",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797355215103-1",
+        "src": "/art/roblox-paint-paint/Roblox-Paint-Paint.png",
+        "type": "image",
+        "label": "Roblox Paint Paint",
+        "date": "2022-07-25"
+      },
+      {
+        "id": "v-1797355489740-1",
+        "src": "/art/roblox-paint-paint/RobloxScreenShot20220725_193254125.png",
+        "type": "image",
+        "label": "Spray paint car",
+        "caption": "The anime hater phase is dead! Thank god!",
+        "date": "2022-07-25"
+      }
+    ]
+  },
+  {
+    "id": "late-assignment",
+    "title": "Late Assignment",
+    "startDate": "2022-07-15",
+    "note": "",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797355740729-1",
+        "src": "/art/late-assignment/Crime-scene---chair.gif",
+        "type": "image",
+        "label": "Crime scene - final chair",
+        "date": "2026-12-15"
+      },
+      {
+        "id": "v-1797323715560-1",
+        "src": "/art/late-assignment/Late342CrimeScene-GIF.gif",
+        "type": "image",
+        "label": "Crime Scene",
+        "date": "2026-12-15"
+      }
+    ]
+  },
+  {
     "id": "cheeseburger",
     "title": "Cheeseburger",
     "startDate": "2022-02-12",
@@ -1127,29 +1165,6 @@
         "src": "/art/snowman/Snowman-for-Discord-GIF.gif",
         "type": "image",
         "label": "Snowman for Discord GIF",
-        "date": "2026-12-15"
-      }
-    ]
-  },
-  {
-    "id": "late-assignment",
-    "title": "Late Assignment",
-    "startDate": "2022-07-15",
-    "note": "",
-    "defaultVersionIndex": 0,
-    "versions": [
-      {
-        "id": "v-1797355740729-1",
-        "src": "/art/late-assignment/Crime-scene---chair.gif",
-        "type": "image",
-        "label": "Crime scene - final chair",
-        "date": "2026-12-15"
-      },
-      {
-        "id": "v-1797323715560-1",
-        "src": "/art/late-assignment/Late342CrimeScene-GIF.gif",
-        "type": "image",
-        "label": "Crime Scene",
         "date": "2026-12-15"
       }
     ]
