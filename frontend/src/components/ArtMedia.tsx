@@ -178,6 +178,8 @@ export default function ArtMedia({
             muted
             playsInline
             preload="metadata"
+            disablePictureInPicture
+            disableRemotePlayback
             className={`art-media-${mode}-video`}
           />
         )}

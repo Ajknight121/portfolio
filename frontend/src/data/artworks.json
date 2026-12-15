@@ -492,23 +492,6 @@
     ]
   },
   {
-    "id": "s-wimming",
-    "title": "(S)wimming",
-    "startDate": "2025-08-18",
-    "note": "Went on a little wim",
-    "defaultVersionIndex": 0,
-    "versions": [
-      {
-        "id": "v-1797352964760-1",
-        "src": "/art/s-wimming/wimming.gif",
-        "type": "image",
-        "label": "wimming",
-        "caption": "\"What is wimming?\" - Regular Person",
-        "date": "2026-12-15"
-      }
-    ]
-  },
-  {
     "id": "it-girl-croc",
     "title": "IT GIRL CROC",
     "startDate": "2026-02-07",
@@ -536,6 +519,23 @@
         "type": "image",
         "label": "Ball sway (that makes me nauseous)",
         "date": "2026-03-24"
+      }
+    ]
+  },
+  {
+    "id": "s-wimming",
+    "title": "(S)wimming",
+    "startDate": "2025-08-18",
+    "note": "Went on a little wim",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797352964760-1",
+        "src": "/art/s-wimming/wimming.gif",
+        "type": "image",
+        "label": "wimming",
+        "caption": "\"What is wimming?\" - Regular Person",
+        "date": "2026-12-15"
       }
     ]
   },
