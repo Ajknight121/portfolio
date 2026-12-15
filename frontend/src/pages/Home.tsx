@@ -31,20 +31,20 @@ function Home() {
             <div className="col-sm small-hide">
               <LazyImage src="/img/chicago-il-skyline-night.jpg" />
             </div>
-            <div className="col-sm">
+            <div className="col-sm about-me-box">
               <h3>Hey, I'm Adrian!</h3>
               <p>
-                I'm a computer science master's graduate! I completed a Human Computer Interaction thesis through research with the <b>Wearable Tech & Sensory Enhancement lab (WTSE) </b> 
-                 supporting rehabilitation of tongue control through the Tongue Trackpad!
+                I'm a computer science master's graduate! I completed a Human-Computer Interaction thesis through research with the <b>Wearable Tech &amp; Sensory Enhancement Lab (WTSE)</b>{" "}
+                supporting rehabilitation of tongue control through the Tongue Trackpad!
               </p>
               <p>
-                I believe Web technology has matured a great deal, giving us the tools to create highly capable projects. I enjoy teaching web development and fostering collaboration on functional projects.
+                I believe web technology has matured a great deal, giving us the tools to create highly capable projects. I enjoy teaching web development and fostering collaboration on functional projects.
                 I'm particularly interested in interactive websites and making sure they have high usability across screen sizes.
               </p>
               <p>
-                Programming Languages: TypeScript, Java, Python, C#, JavaScript, C++, SQL, HTML, CSS
+                Programming Languages: TypeScript, Java, Python, C#, JavaScript, C++, SQL, HTML, CSS, Gamemaker
               </p>
-              <p>Frameworks: React, Node.js, Express.js, Next.js, Unity, Agile, git</p>
+              <p>Frameworks &amp; Tools: React, Node.js, Express.js, Next.js, Astro, Unity, TailwindCSS Agile, Git</p>
             </div>
           </div>
           <div className="contact row justify-content-center gap-3">
@@ -67,12 +67,12 @@ function Home() {
               <LazyImage className="project-img" src="/img/tongue-tracker-home.png" />
               <div className="project-desc-section">
                 <h4>WTSE Tongue Trackpad Interface</h4>
-                <h6>UIC Masters Thesis</h6>
+                <h6>UIC Master's Thesis</h6>
                 
                 <div className="project-desc">
-                  <p>A web interface for bluetooth connected biomedical tongue trackpad device used for tongue rehabilitation</p>
+                  <p>A web interface for a Bluetooth-connected biomedical tongue trackpad device used for tongue rehabilitation.</p>
 
-                  <p>Development across vanilla HTML and JS to React and TypeScript</p>
+                  <p>Developed from vanilla HTML and JS to React and TypeScript.</p>
                 </div>
               </div>
             </div>
@@ -86,10 +86,10 @@ function Home() {
               />
               <div className="project-desc-section">
                   <h4>Data Lens</h4>
-                Human Computer Interaction class project
+                Human-Computer Interaction class project
                 <div>
                   <p>
-                    Course project to help people skeptical of information to analyze and understand public datasets of information with an AI assistant
+                    Course project to help skeptical readers analyze and understand public datasets with an AI assistant.
                   </p>
 
                   <p>
@@ -102,21 +102,21 @@ function Home() {
             <div className="project">
               <LazyImage className="project-img" src="/img/Idle-Fire-Trailer-optimize.gif" />
               <div className="project-desc-section">
-                <a href="https://idle-fire.aokspace.com" className="project-title" target="blank">
+                <a href="https://idle-fire.aokspace.com" className="project-title" target="_blank" rel="noopener noreferrer">
                   <h4>Idle Fire</h4>
                 </a>
-                Idle Fire is an incremental clicker game
+                Incremental clicker game
                 <div>
                   <p>
                     Idle Fire is a clicker game where the aim of the game is to click to create
-                    embers and to use those embers to purchase upgrades that help make more embers
-                    by either producing embers automatically or increasing the amount of embers you
-                    make when you click. Watch out for firemen they want to spoil the fun and slow
+                    embers and use those embers to purchase upgrades that help make more embers
+                    by either producing embers automatically or increasing the number of embers you
+                    make when you click. Watch out for firemen! they want to spoil the fun and slow
                     the growth of your fire.
                   </p>
 
                   <p>
-                    Coded in Reactjs and Typescript and uses React's useReducer to
+                    Coded in React and TypeScript, using React's useReducer to
                     follow the Redux design pattern. A factory design pattern is used for managing
                     the game's upgrades.
                   </p>
@@ -130,14 +130,15 @@ function Home() {
                 <a
                   href="https://sanctuaryoslive.aokspace.com"
                   className="project-title"
-                  target="blank"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <h4>SanctuaryOS Recreation</h4>
                 </a>
-                Interactive recreation of SanctuaryOS music video
+                Interactive recreation of the SanctuaryOS music video
                 <div className="project-desc">
                   <p></p>
-                  <p>Developed in React.js and Typescript</p>
+                  <p>Developed in React and TypeScript</p>
                 </div>
               </div>
             </div>
@@ -145,8 +146,8 @@ function Home() {
             <div className="project">
               <LazyImage className="project-img" src="/img/sparkhacks-trailer.gif" />
               <div className="project-desc-section">
-                <h4>Sparkhacks 2025</h4>
-                UIC's student organized annual hackathon homepage
+                <h4>SparkHacks 2025</h4>
+                UIC's student-organized annual hackathon homepage
                 <div className="project-desc">
                   <p></p>
 
@@ -165,8 +166,8 @@ function Home() {
 
               <div className="project-desc-section">
                 <h4>XR Classroom</h4>
-                <p>A VR experience to showcase a possible future for students learning with XR resources to address the UN sustainable development goal of Quality Education</p>
-                <p>This was presented through UIC's CAVE 2 allowing viewers to also inhabit the space of the experience</p>
+                <p>A VR experience to showcase a possible future for students learning with XR resources to address the UN Sustainable Development Goal of Quality Education.</p>
+                <p>This was presented in UIC's CAVE2, allowing viewers to inhabit the space of the experience.</p>
                 <div className="project-desc">
                   <p></p>
                   <p>Crafted in Unity</p>
@@ -182,7 +183,7 @@ function Home() {
                 <div className="project-desc">
                   <p></p>
 
-                  <p>Collaboratively developed with Reactjs, nodejs, and typescript</p>
+                  <p>Collaboratively developed with React, Node.js, and TypeScript</p>
                 </div>
               </div>
             </div>
@@ -191,11 +192,11 @@ function Home() {
               <LazyImage className="project-img" src="/img/acm-jukebox.png" />
               <div className="project-desc-section">
                 <h4>ACM Jukebox</h4>
-                Shared queue youtube music player
+                Shared-queue YouTube music player
                 <div className="project-desc">
                   <p></p>
 
-                  <p>Collaboratively developed with Reactjs, nodejs, and JavaScript</p>
+                  <p>Collaboratively developed with React, Node.js, and JavaScript</p>
                 </div>
               </div>
             </div>
@@ -210,10 +211,10 @@ function Home() {
 
               <div className="project-desc-section">
                 <h4>Storybookie</h4>
-                AI integrated story & drawing panels website
+                AI-integrated story &amp; drawing panels website
                 <div className="project-desc">
                   <p></p>
-                  <p>Developed with Reactjs, nodejs, and TypeScript</p>
+                  <p>Developed with React, Node.js, and TypeScript</p>
                 </div>
               </div>
             </div>
@@ -231,7 +232,7 @@ function Home() {
                 Info site for a planned health conference
                 <div className="project-desc">
                   <p></p>
-                  <p>Created with Reactjs</p>
+                  <p>Created with React</p>
                 </div>
               </div>
             </div>
@@ -239,19 +240,17 @@ function Home() {
             <div className="project">
               <LazyImage className="project-img" src="/img/affinity diagram crop comp.png" />
               <div className="project-desc-section">
-                <a href="https://idle-fire.aokspace.com" className="project-title" target="blank">
-                  <h4>Supperlust</h4>
-                </a>
+                <h4>Supperlust</h4>
                 Restaurant leftovers ordering app
                 <div>
                   <p>
-                    Working from the Too Good To Go's idea we designed our app to assist financially-conscious young adults acquire low-cost meals in as little time and distance as possible while reducing their own food waste at home.
+                    Inspired by Too Good To Go, we designed our app to help financially conscious young adults find low-cost meals with as little time and travel as possible while reducing their own food waste at home.
                   </p>
 
                   <p>
-                    A collaborative design doc, user research, wireframes, figma prototypes, and React implementation
+                    A collaborative design doc, user research, wireframes, Figma prototypes, and React implementation.
                   </p>
-                  <p>A Human Computer Interaction course project</p>
+                  <p>A Human-Computer Interaction course project</p>
                 </div>
               </div>
             </div>
@@ -263,7 +262,7 @@ function Home() {
                 Travel between planets with data collected from NASA
                 <div className="project-desc">
                   <p></p>
-                  <p>Collaboratively developed with Reactjs and TypeScript</p>
+                  <p>Collaboratively developed with React and TypeScript</p>
                 </div>
               </div>
             </div>
@@ -274,7 +273,7 @@ function Home() {
                 <div className="flex-row justify-center">
                   <h4>ACM Marketplace</h4> <Github link="https://github.com/acm-uic/marketplace" />
                 </div>
-                Next.js Storefront for ACM@UIC student org
+                Next.js storefront for the ACM@UIC student org
                 <div className="project-desc">
                   <p></p>
                   <p>Developed collaboratively with Next.js</p>
@@ -293,12 +292,12 @@ function Home() {
           <div className="footer-content">
             <a className="" href="https://www.linkedin.com/in/adrian-o-knight/">
               <FaLinkedin />
-              linkedin
+              LinkedIn
             </a>
             © Adrian Knight
             <a className="" href="https://github.com/Ajknight121">
               <FaGithub />
-              github
+              GitHub
             </a>
             <Link className="" to="/resume" style={{ cursor: "pointer" }}>
               Resume

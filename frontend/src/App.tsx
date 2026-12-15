@@ -85,9 +85,9 @@ function App() {
               <Nav.Link as={Link} to="/resume" className="navbar-link" style={{ cursor: "pointer" }}>
                 Resume
               </Nav.Link>
-              <Nav.Link as={Link} to="/social" className="navbar-link" style={{ cursor: "pointer" }}>
+              {/* <Nav.Link as={Link} to="/social" className="navbar-link" style={{ cursor: "pointer" }}>
                 Social
-              </Nav.Link>
+              </Nav.Link> */}
               <Nav.Link as={Link} to="/gallery" className="navbar-link" style={{ cursor: "pointer" }}>
                 Gallery
               </Nav.Link>

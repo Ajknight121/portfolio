@@ -184,7 +184,7 @@ export default function Gallery() {
             <h3>
               Here is a collections of art I created! I do art for myself! I do art for fun!
             </h3>
-            <p>*Works are in no true order, don't trust the dates!*</p>
+            <p>*Works mostly in order of creation but don't trust the dates!*</p>
             <div style={{marginTop: "-10px"}}>*Click images for larger view*</div>
             
             {import.meta.env.DEV && artworks.length > 1 && (
