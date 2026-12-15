@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaPlay, FaYoutube } from "react-icons/fa";
 import type { ArtVersion } from "../types/art";
 import { inferMediaType } from "../data/artworks";
@@ -8,17 +8,44 @@ import {
   getYouTubeThumbnailUrl,
 } from "../utils/youtube";
 
+export type StageImageSizeMode = "original" | "fit";
+
 interface ArtMediaProps {
   version: ArtVersion;
   alt: string;
   mode: "card" | "stage" | "thumb";
   className?: string;
+  imageSizeMode?: StageImageSizeMode;
+  onImageClick?: () => void;
 }
 
-export default function ArtMedia({ version, alt, mode, className = "" }: ArtMediaProps) {
+export default function ArtMedia({
+  version,
+  alt,
+  mode,
+  className = "",
+  imageSizeMode = "original",
+  onImageClick,
+}: ArtMediaProps) {
   const [loaded, setLoaded] = useState(false);
+  const [isPixelArt, setIsPixelArt] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
   const mediaType = version.type || inferMediaType(version.src);
   const youtubeId = extractYouTubeId(version.src);
+
+  const inspectImageDimensions = (img: HTMLImageElement) => {
+    if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+      setLoaded(true);
+      setIsPixelArt(img.naturalWidth <= 256 && img.naturalHeight <= 256);
+    }
+  };
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete) {
+      inspectImageDimensions(img);
+    }
+  }, [version.src]);
 
   if (mediaType === "youtube" || youtubeId) {
     if (mode === "stage" && youtubeId) {
@@ -102,13 +129,32 @@ export default function ArtMedia({ version, alt, mode, className = "" }: ArtMedi
     );
   }
 
+  const stageToggleClasses =
+    mode === "stage"
+      ? [
+          imageSizeMode === "fit" ? "is-fit" : "is-original",
+          onImageClick ? "is-toggleable" : "",
+        ]
+          .filter(Boolean)
+          .join(" ")
+      : "";
+
   return (
     <img
+      ref={imgRef}
       src={version.src}
       alt={alt}
       loading={mode === "stage" ? "eager" : "lazy"}
-      className={`art-media-${mode}-img ${loaded ? "is-loaded" : ""} ${className}`.trim()}
-      onLoad={() => setLoaded(true)}
+      className={`art-media-${mode}-img ${loaded ? "is-loaded" : ""} ${isPixelArt ? "is-pixel-art" : ""} ${stageToggleClasses} ${className}`.trim()}
+      title={
+        mode === "stage" && onImageClick
+          ? imageSizeMode === "fit"
+            ? "Click for original size"
+            : "Click to fit view"
+          : undefined
+      }
+      onClick={mode === "stage" ? onImageClick : undefined}
+      onLoad={(e) => inspectImageDimensions(e.currentTarget)}
     />
   );
 }

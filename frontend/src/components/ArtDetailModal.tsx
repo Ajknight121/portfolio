@@ -4,12 +4,18 @@ import {
   FaCalendarAlt,
   FaChevronLeft,
   FaChevronRight,
+  FaCompress,
+  FaExpand,
   FaTag,
   FaTimes,
 } from "react-icons/fa";
 import type { ArtPiece } from "../types/art";
-import { formatArtDateRange, getDefaultVersionIndex } from "../data/artworks";
-import ArtMedia from "./ArtMedia";
+import {
+  formatArtDateRange,
+  getDefaultVersionIndex,
+  inferMediaType,
+} from "../data/artworks";
+import ArtMedia, { type StageImageSizeMode } from "./ArtMedia";
 
 interface ArtDetailModalProps {
   piece: ArtPiece;
@@ -32,6 +38,8 @@ export default function ArtDetailModal({
     getDefaultVersionIndex(piece)
   );
   const [phase, setPhase] = useState<ModalPhase>("entering");
+  const [imageSizeMode, setImageSizeMode] =
+    useState<StageImageSizeMode>("original");
 
   const stageRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -42,6 +50,14 @@ export default function ArtDetailModal({
   const activeVersion = versions[activeIndex] ?? versions[0];
   const hasMultipleVersions = versions.length > 1;
   const dateRange = formatArtDateRange(piece.startDate, piece.endDate);
+  const isActiveImage = Boolean(
+    activeVersion &&
+      (activeVersion.type || inferMediaType(activeVersion.src)) === "image"
+  );
+
+  const toggleImageSizeMode = useCallback(() => {
+    setImageSizeMode((prev) => (prev === "original" ? "fit" : "original"));
+  }, []);
 
   // FLIP Enter Animation: measure modal stage, invert back to clicked card rect, then play to identity
   useLayoutEffect(() => {
@@ -239,15 +255,46 @@ export default function ArtDetailModal({
               : "1 Version"}
             {activeVersion?.label ? ` • ${activeVersion.label}` : ""}
           </div>
-          <button
-            ref={closeBtnRef}
-            type="button"
-            className="art-modal-close-btn"
-            onClick={handleRequestClose}
-            aria-label="Close artwork details"
-          >
-            <FaTimes />
-          </button>
+          <div className="art-modal-topbar-actions">
+            {isActiveImage && (
+              <button
+                type="button"
+                className="art-modal-size-btn"
+                onClick={toggleImageSizeMode}
+                title={
+                  imageSizeMode === "original"
+                    ? "Switch to Fit view"
+                    : "Switch to Original size"
+                }
+                aria-label={
+                  imageSizeMode === "original"
+                    ? "Scale image to fit view"
+                    : "Reset image to original size"
+                }
+              >
+                {imageSizeMode === "original" ? (
+                  <>
+                    <FaExpand aria-hidden="true" />
+                    <span>Original</span>
+                  </>
+                ) : (
+                  <>
+                    <FaCompress aria-hidden="true" />
+                    <span>Fit</span>
+                  </>
+                )}
+              </button>
+            )}
+            <button
+              ref={closeBtnRef}
+              type="button"
+              className="art-modal-close-btn"
+              onClick={handleRequestClose}
+              aria-label="Close artwork details"
+            >
+              <FaTimes />
+            </button>
+          </div>
         </header>
 
         <div className="art-modal-body">
@@ -261,6 +308,8 @@ export default function ArtDetailModal({
                     version={activeVersion}
                     alt={`${piece.title}${activeVersion.label ? ` — ${activeVersion.label}` : ""}`}
                     mode="stage"
+                    imageSizeMode={imageSizeMode}
+                    onImageClick={isActiveImage ? toggleImageSizeMode : undefined}
                   />
                 )}
               </div>
