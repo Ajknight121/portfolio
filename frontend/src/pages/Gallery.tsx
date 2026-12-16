@@ -287,9 +287,9 @@ export default function Gallery() {
         </a>
         <p>
           There continue to be challenges between me and feeling like i'm truly living my life,
-          namely grueling job searching and car troubles. But I have been building a greater sense of
-          invigoration embracing <b>ALL</b> the things I love and showing it. I've had the nagging
-          conception that I must appear always cool and lowkey on social media but that place is not
+          namely the dark souls hollowing job search process and car troubles. But I have been building a greater sense of
+          invigoration embracing <b>ALL</b> the things I love and showing it. I've had nagging
+          conceptions about social media that ultimatly led to believing I must always manage a cool and lowkey presense on social media but that place is not
           real.
           <p>
             I love art & music, I love dramatic and funny things, and I love all those guys with
