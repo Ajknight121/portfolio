@@ -531,11 +531,13 @@ export default function ArtDetailModal({
 
             <div className="art-details-notes-section">
               <h3 className="art-details-notes-heading">Notes</h3>
-              <p className="art-details-notes-text">
-                {piece.note
-                  ? renderTextWithLinks(piece.note)
-                  : "No notes added for this artwork yet."}
-              </p>
+              <div className="art-details-notes-body">
+                <p className="art-details-notes-text">
+                  {piece.note
+                    ? renderTextWithLinks(piece.note)
+                    : "No notes added for this artwork yet."}
+                </p>
+              </div>
             </div>
           </aside>
         </div>
