@@ -34,11 +34,11 @@ function Home() {
             <div className="col-sm about-me-box">
               <h3>Hey, I'm Adrian!</h3>
               <p>
-                I'm a computer science master's graduate! I completed a Human-Computer Interaction thesis through research with the <b>Wearable Tech &amp; Sensory Enhancement Lab (WTSE)</b>{" "}
+                I'm a computer science master's graduate! I completed a Human-Computer Interaction thesis through research with the Wearable Tech &amp; Sensory Enhancement Lab (WTSE){" "}
                 supporting rehabilitation of tongue control through the Tongue Trackpad!
               </p>
               <p>
-                I believe web technology has matured a great deal, giving us the tools to create highly capable projects. I enjoy teaching web development and fostering collaboration on functional projects.
+                I believe web technology has matured a great deal, giving us the tools to create highly capable projects within the browser. I enjoy teaching web development and fostering collaboration on functional projects.
                 I'm particularly interested in interactive websites and making sure they have high usability across screen sizes.
               </p>
               <p>

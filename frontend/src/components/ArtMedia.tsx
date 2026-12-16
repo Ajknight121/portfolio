@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FaPlay, FaYoutube } from "react-icons/fa";
 import type { ArtVersion } from "../types/art";
 import { inferMediaType } from "../data/artworks";
@@ -10,13 +10,29 @@ import {
 
 export type StageImageSizeMode = "original" | "fit";
 
+export interface ImageDimensions {
+  width: number;
+  height: number;
+}
+
+const imageDimensionCache = new Map<string, ImageDimensions>();
+
+export function getCachedImageDimensions(
+  src: string
+): ImageDimensions | undefined {
+  return imageDimensionCache.get(src);
+}
+
 interface ArtMediaProps {
   version: ArtVersion;
   alt: string;
   mode: "card" | "stage" | "thumb";
   className?: string;
   imageSizeMode?: StageImageSizeMode;
+  autoPlay?: boolean;
   onImageClick?: () => void;
+  onPlayBadgeClick?: (e: React.MouseEvent<HTMLElement>) => void;
+  onImageDimensions?: (dimensions: ImageDimensions) => void;
 }
 
 export default function ArtMedia({
@@ -25,27 +41,59 @@ export default function ArtMedia({
   mode,
   className = "",
   imageSizeMode = "original",
+  autoPlay = false,
   onImageClick,
+  onPlayBadgeClick,
+  onImageDimensions,
 }: ArtMediaProps) {
-  const [loaded, setLoaded] = useState(false);
-  const [isPixelArt, setIsPixelArt] = useState(false);
+  const cachedDims = getCachedImageDimensions(version.src);
+  const [loaded, setLoaded] = useState(() => Boolean(cachedDims));
+  const [isPixelArt, setIsPixelArt] = useState(() =>
+    cachedDims ? cachedDims.width <= 256 && cachedDims.height <= 256 : false
+  );
   const imgRef = useRef<HTMLImageElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const mediaType = version.type || inferMediaType(version.src);
   const youtubeId = extractYouTubeId(version.src);
 
-  const inspectImageDimensions = (img: HTMLImageElement) => {
-    if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-      setLoaded(true);
-      setIsPixelArt(img.naturalWidth <= 256 && img.naturalHeight <= 256);
-    }
-  };
+  const inspectImageDimensions = useCallback(
+    (img: HTMLImageElement) => {
+      if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+        const dims: ImageDimensions = {
+          width: img.naturalWidth,
+          height: img.naturalHeight,
+        };
+        imageDimensionCache.set(version.src, dims);
+        setLoaded(true);
+        setIsPixelArt(dims.width <= 256 && dims.height <= 256);
+        onImageDimensions?.(dims);
+      }
+    },
+    [version.src, onImageDimensions]
+  );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const img = imgRef.current;
-    if (img && img.complete) {
+    if (img && img.complete && img.naturalWidth > 0 && img.naturalHeight > 0) {
       inspectImageDimensions(img);
     }
-  }, [version.src]);
+  }, [version.src, inspectImageDimensions]);
+
+  useEffect(() => {
+    if (mode !== "stage" || mediaType !== "video" || !autoPlay) return;
+    const video = videoRef.current;
+    if (!video || !video.paused) return;
+
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        video.muted = true;
+        void video.play().catch(() => {});
+      });
+    }
+  }, [mode, mediaType, autoPlay, version.src]);
+
+  const isPlayBadgeInteractive = mode === "card" && Boolean(onPlayBadgeClick);
 
   if (mediaType === "youtube" || youtubeId) {
     if (mode === "stage" && youtubeId) {
@@ -53,7 +101,7 @@ export default function ArtMedia({
         <iframe
           key={youtubeId}
           className={`art-media-stage-youtube ${className}`.trim()}
-          src={getYouTubeEmbedUrl(youtubeId)}
+          src={getYouTubeEmbedUrl(youtubeId, autoPlay)}
           title={alt}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
@@ -78,8 +126,17 @@ export default function ArtMedia({
           <div className="art-card-empty-media">YouTube</div>
         )}
         <span
-          className={`art-video-badge art-video-badge-${mode} art-youtube-badge`}
-          aria-hidden="true"
+          className={`art-video-badge art-video-badge-${mode} art-youtube-badge ${isPlayBadgeInteractive ? "is-interactive" : ""}`.trim()}
+          aria-hidden={!isPlayBadgeInteractive}
+          title={isPlayBadgeInteractive ? "Play video" : undefined}
+          onClick={
+            isPlayBadgeInteractive
+              ? (e) => {
+                  e.stopPropagation();
+                  onPlayBadgeClick?.(e);
+                }
+              : undefined
+          }
         >
           <FaYoutube />
         </span>
@@ -91,13 +148,15 @@ export default function ArtMedia({
     if (mode === "stage") {
       return (
         <video
+          ref={videoRef}
           key={version.src}
           className={`art-media-stage-video ${className}`.trim()}
           src={version.src}
           poster={version.poster}
           controls
+          autoPlay={autoPlay}
           playsInline
-          preload="metadata"
+          preload={autoPlay ? "auto" : "metadata"}
         >
           Your browser does not support video playback.
         </video>
@@ -119,10 +178,24 @@ export default function ArtMedia({
             muted
             playsInline
             preload="metadata"
+            disablePictureInPicture
+            disableRemotePlayback
             className={`art-media-${mode}-video`}
           />
         )}
-        <span className={`art-video-badge art-video-badge-${mode}`} aria-hidden="true">
+        <span
+          className={`art-video-badge art-video-badge-${mode} ${isPlayBadgeInteractive ? "is-interactive" : ""}`.trim()}
+          aria-hidden={!isPlayBadgeInteractive}
+          title={isPlayBadgeInteractive ? "Play video" : undefined}
+          onClick={
+            isPlayBadgeInteractive
+              ? (e) => {
+                  e.stopPropagation();
+                  onPlayBadgeClick?.(e);
+                }
+              : undefined
+          }
+        >
           <FaPlay />
         </span>
       </div>

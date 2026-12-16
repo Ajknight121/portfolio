@@ -1,7 +1,7 @@
 [
   {
     "id": "flappy-bird",
-    "title": "Hiii still working on this!",
+    "title": "hihi! still working on this one!",
     "startDate": "2026-12-14",
     "note": "Flappy bird",
     "defaultVersionIndex": 0,
@@ -23,25 +23,39 @@
     ]
   },
   {
-    "id": "wallpaper-compilation",
-    "title": "Wallpaper compilation",
-    "startDate": "2024-10-07",
-    "note": "My greatest hits all together!",
-    "defaultVersionIndex": 0,
+    "id": "spotify-playlist-covers",
+    "title": "Spotify Playlist Covers",
+    "startDate": "2026-12-15",
+    "note": "My Spotify: https://open.spotify.com/user/4r65cet53pl5640fbe0liiwxw\n\nI LOVE music!!! If you're reading this and like Hardcore, Breakcore, Electronic, DnB, FUNK, MUSIC WITH ENERGY, ATMOSPHERIC MUSIC with no energy, or you just have something to share? You have permission to add me on discord @Ajknight. Just add a message to let me know you're not a bot.",
+    "defaultVersionIndex": 2,
     "versions": [
       {
-        "id": "v-1797322597746-1",
-        "src": "/art/wallpaper-compilation/Wallpaper-compilation.gif",
+        "id": "v-1797353664415-4",
+        "src": "/art/spotify-playlist-covers/AOK.SPACE.jpg",
         "type": "image",
-        "label": "Desktop Wallpapers",
-        "date": "2024-10-07"
+        "label": "AOK.SPACE",
+        "date": "2026-12-15"
       },
       {
-        "id": "v-1797322541608-1",
-        "src": "/art/wallpaper-compilation/discord-wallpaper-comp.gif",
+        "id": "v-1797353664415-3",
+        "src": "/art/spotify-playlist-covers/New-Flow.jpg",
         "type": "image",
-        "label": "Discord Banner edition",
-        "date": "2024-10-07"
+        "label": "New Flow",
+        "date": "2026-12-15"
+      },
+      {
+        "id": "v-1797353664414-1",
+        "src": "/art/spotify-playlist-covers/Holdin-On.jpg",
+        "type": "image",
+        "label": "Holdin' On",
+        "date": "2026-12-15"
+      },
+      {
+        "id": "v-1797353664414-2",
+        "src": "/art/spotify-playlist-covers/Holding-Space.jpg",
+        "type": "image",
+        "label": "Holding Space",
+        "date": "2026-12-15"
       }
     ]
   },
@@ -49,8 +63,7 @@
     "id": "athena",
     "title": "Athena!",
     "startDate": "2024-08-07",
-    "endDate": "2049-10-15",
-    "note": "",
+    "note": "Cat 1 of 2",
     "defaultVersionIndex": 0,
     "versions": [
       {
@@ -63,13 +76,43 @@
     ]
   },
   {
+    "id": "loki",
+    "title": "Loki!",
+    "startDate": "2026-12-06",
+    "note": "Cat 2 of 2",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797351945574-1",
+        "src": "/art/loki/Loki-blep.jpg",
+        "type": "image",
+        "label": "Loki blep",
+        "date": "2026-12-06"
+      },
+      {
+        "id": "v-1797351945574-2",
+        "src": "/art/loki/Loki-christmas.jpg",
+        "type": "image",
+        "label": "Loki christmas",
+        "date": "2026-12-06"
+      }
+    ]
+  },
+  {
     "id": "javelin-throw",
     "title": "Javelin Throw",
     "startDate": "2024-07-31",
     "endDate": "2024-08-10",
-    "note": "",
-    "defaultVersionIndex": 1,
+    "note": "In honor of the Olympics",
+    "defaultVersionIndex": 0,
     "versions": [
+      {
+        "id": "v-1797355053900-1",
+        "src": "/art/javelin-throw/Javelin_Throw_gif.gif",
+        "type": "image",
+        "label": "Javelin Throw gif",
+        "date": "2026-12-15"
+      },
       {
         "id": "v-1797326695041-1",
         "src": "/art/javelin-throw/Spear-thow.gif",
@@ -205,7 +248,7 @@
         "id": "v-1797325870944-1",
         "src": "/art/look/LOOK.gif",
         "type": "image",
-        "label": "LOOK",
+        "label": "My dearest friend, I urgently request that you direct your attention to the spectacle that is occurring in front of us",
         "date": "2026-09-19"
       },
       {
@@ -244,9 +287,9 @@
   {
     "id": "sky-hooks",
     "title": "Evil & Intimidating Horse",
-    "startDate": "2025-08-25",
+    "startDate": "2025-08-23",
     "endDate": "2026-10-02",
-    "note": "",
+    "note": "\"I think it would be really scary to run into long horse in a maze.\" Yeah",
     "defaultVersionIndex": 1,
     "versions": [
       {
@@ -266,6 +309,22 @@
     ]
   },
   {
+    "id": "lantern-mouse-gang",
+    "title": "Lantern Mouse Gang",
+    "startDate": "2026-09-08",
+    "note": "",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797353409880-1",
+        "src": "/art/lantern-mouse-gang/LanternMouserollGang.gif",
+        "type": "image",
+        "label": "LanternMouserollGang",
+        "date": "2026-12-15"
+      }
+    ]
+  },
+  {
     "id": "how-to-popcorn-plant",
     "title": "How to Popcorn Plant",
     "startDate": "2026-08-04",
@@ -274,8 +333,15 @@
     "tags": [
       "Rotoscope"
     ],
-    "defaultVersionIndex": 0,
+    "defaultVersionIndex": 1,
     "versions": [
+      {
+        "id": "v-1797359489758-1",
+        "src": "/art/how-to-popcorn-plant/Popcorn-trick.mp4",
+        "type": "video",
+        "label": "Popcorn trick",
+        "date": "2026-12-15"
+      },
       {
         "id": "v-1797319848230-1",
         "src": "/art/how-to-popcorn-plant/pineappleRef1NoExtra.gif",
@@ -296,6 +362,47 @@
         "type": "image",
         "label": "Watcher",
         "date": "2026-08-04"
+      },
+      {
+        "id": "v-1797359744022-1",
+        "src": "/art/how-to-popcorn-plant/pineapple-trick.mp4",
+        "type": "video",
+        "label": "pineapple trick - original",
+        "caption": "https://x.com/LocalBateman/status/2077936574558507184?a=0lCxqkOslEsMADbRawA&s=20",
+        "date": "2026-07-16"
+      }
+    ]
+  },
+  {
+    "id": "power-blackout-art",
+    "title": "Power blackout art",
+    "startDate": "2026-08-05",
+    "note": "Neighborhood power outage, I drew my friend's art requests by lantern and flashlight",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797361953578-1",
+        "src": "/art/power-blackout-art/burger-on-the-run.jpg",
+        "type": "image",
+        "label": "burger on the run",
+        "caption": "🍔 - Me",
+        "date": "2026-12-15"
+      },
+      {
+        "id": "v-1797361953578-2",
+        "src": "/art/power-blackout-art/frog-outtage.jpg",
+        "type": "image",
+        "label": "Frog outtage",
+        "caption": "\"A very angry frog, frustrated at the internet not working in his mini pc on his leaf desk, with a fused lightbulb uptop because it's pouring\"",
+        "date": "2026-12-15"
+      },
+      {
+        "id": "v-1797361953578-3",
+        "src": "/art/power-blackout-art/STARZ-out.jpg",
+        "type": "image",
+        "label": "STARZ' out",
+        "caption": "\"A very sad teenager sitting in front of a blank tv screen during a power outage wondering aloud why it no worky\"",
+        "date": "2026-12-15"
       }
     ]
   },
@@ -378,11 +485,50 @@
     ]
   },
   {
+    "id": "space-funny",
+    "title": "Space Funny",
+    "startDate": "2026-04-19",
+    "note": "The funniest Project Hail Mary scene\n\n\nThere's a planet with my name :)",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797353146086-1",
+        "src": "/art/space-funny/Space-funny.gif",
+        "type": "image",
+        "label": "Space funny",
+        "date": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "victory-moves-wip",
+    "title": "Victory Moves (WIP)",
+    "startDate": "2026-03-18",
+    "endDate": "2026-03-18",
+    "note": "How I move after earning all my college credits",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797352482400-1",
+        "src": "/art/victory-moves-wip/WalkUp.gif",
+        "type": "image",
+        "label": "WalkUp",
+        "date": "2026-03-18"
+      },
+      {
+        "id": "v-1797352485561-1",
+        "src": "/art/victory-moves-wip/Walk_up_wip1_short.mp4",
+        "type": "video",
+        "label": "Walk up - I'VE SEEN FOOTAGE",
+        "date": "2026-12-15"
+      }
+    ]
+  },
+  {
     "id": "it-girl-croc",
     "title": "IT GIRL CROC",
     "startDate": "2026-02-07",
-    "endDate": "2026-03-24",
-    "note": "",
+    "note": "For bumping IT GIRL by Aliyah's Interlude\nThere is a video version but youtube but it can't be shared here YET",
     "defaultVersionIndex": 0,
     "versions": [
       {
@@ -410,6 +556,39 @@
     ]
   },
   {
+    "id": "s-wimming",
+    "title": "(S)wimming",
+    "startDate": "2025-08-18",
+    "note": "Went on a little wim",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797352964760-1",
+        "src": "/art/s-wimming/wimming.gif",
+        "type": "image",
+        "label": "wimming",
+        "caption": "\"What is wimming?\" - Regular Person",
+        "date": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "cakey-cake",
+    "title": "Cakey Cake",
+    "startDate": "2025-07-12",
+    "note": "NOT for someone's birthday",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797354539850-1",
+        "src": "/art/cakey-cake/Cakey-Cake.mp4",
+        "type": "video",
+        "label": "Cakey Cake",
+        "date": "2026-12-15"
+      }
+    ]
+  },
+  {
     "id": "anime-girl-voices",
     "title": "Anime girl voices.",
     "startDate": "2025-07-30",
@@ -433,10 +612,27 @@
     ]
   },
   {
+    "id": "bubblerock",
+    "title": "BubbleRock",
+    "startDate": "2025-05-21",
+    "note": "First Aesprite art",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797354692752-1",
+        "src": "/art/bubblerock/bubblerock.gif",
+        "type": "image",
+        "label": "bubblerock",
+        "date": "2025-05-21"
+      }
+    ]
+  },
+  {
     "id": "jerboa-racing-game",
     "title": "Jerboa Racing Game",
     "startDate": "2025-05-09",
-    "note": "Jerboa racing games are in development",
+    "endDate": "2026-12-15",
+    "note": "I have a Jerboa racing games are in development. This is a reminder to work on it",
     "defaultVersionIndex": 0,
     "versions": [
       {
@@ -445,6 +641,13 @@
         "type": "image",
         "label": "you did it 1",
         "date": "2025-05-09"
+      },
+      {
+        "id": "v-1797354954122-1",
+        "src": "/art/jerboa-racing-game/Missiles-wip.mp4",
+        "type": "video",
+        "label": "Missiles! wip",
+        "date": "2026-12-15"
       }
     ]
   },
@@ -461,6 +664,29 @@
         "type": "image",
         "label": "cat dance cube oh yeah",
         "date": "2024-09-24"
+      }
+    ]
+  },
+  {
+    "id": "wallpaper-compilation",
+    "title": "Wallpaper compilation",
+    "startDate": "2024-10-07",
+    "note": "My greatest hits all together!",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797322597746-1",
+        "src": "/art/wallpaper-compilation/Wallpaper-compilation.gif",
+        "type": "image",
+        "label": "Desktop Wallpapers",
+        "date": "2024-10-07"
+      },
+      {
+        "id": "v-1797322541608-1",
+        "src": "/art/wallpaper-compilation/discord-wallpaper-comp.gif",
+        "type": "image",
+        "label": "Discord Banner edition",
+        "date": "2024-10-07"
       }
     ]
   },
@@ -554,21 +780,28 @@
     "id": "lexycat-collage",
     "title": "Lexycat collage",
     "startDate": "2024-10-17",
-    "note": "Shoutout to Lexycat! Incredible music",
+    "note": "\"How many picture in picture views are you allowed to have on windows?\"\n\nShoutout to Lexycat! HARDCORE MUSIC!",
     "defaultVersionIndex": 0,
     "versions": [
       {
         "id": "v-1797326276516-1",
         "src": "/art/lexycat-collage/Lexycat-mega-1.png",
         "type": "image",
-        "label": "Lexycat mega 1",
+        "label": "Lexycat mega",
         "date": "2024-10-17"
       },
       {
         "id": "v-1797326276517-2",
         "src": "/art/lexycat-collage/Lexycat-meta-1.png",
         "type": "image",
-        "label": "Lexycat meta 1",
+        "label": "Lexycat meta",
+        "date": "2024-10-17"
+      },
+      {
+        "id": "v-1797351229443-1",
+        "src": "/art/lexycat-collage/Lexycat-dark-2.png",
+        "type": "image",
+        "label": "Lexycat - original floating window",
         "date": "2024-10-17"
       }
     ]
@@ -609,7 +842,7 @@
     "id": "arrow-swarm",
     "title": "Arrow Swarm",
     "startDate": "2023-04-02",
-    "note": "Mobilized arrows over the sea.\nYou've seen this one somewhere I'm sure.",
+    "note": "Mobilized arrows over the sea. You've seen this one somewhere else I'm sure.\n\nOne of the last drawings from my 2in1 laptop & tablet. I drew it in one night while hanging with my dorm clustermates so I could have a wallpaper that points to where all my icons are, on the left!\n\nI just really love the colors",
     "defaultVersionIndex": 0,
     "versions": [
       {
@@ -820,6 +1053,53 @@
     ]
   },
   {
+    "id": "roblox-paint-paint",
+    "title": "Roblox Paint Paint",
+    "startDate": "2022-07-22",
+    "note": "Spray painting spray paint in Roblox Spray Paint",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797355215103-1",
+        "src": "/art/roblox-paint-paint/Roblox-Paint-Paint.png",
+        "type": "image",
+        "label": "Roblox Paint Paint",
+        "date": "2022-07-25"
+      },
+      {
+        "id": "v-1797355489740-1",
+        "src": "/art/roblox-paint-paint/RobloxScreenShot20220725_193254125.png",
+        "type": "image",
+        "label": "Spray paint car",
+        "caption": "The anime hater phase is over! Thank god!",
+        "date": "2022-07-25"
+      }
+    ]
+  },
+  {
+    "id": "late-assignment",
+    "title": "Late Assignment",
+    "startDate": "2022-07-15",
+    "note": "",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1797355740729-1",
+        "src": "/art/late-assignment/Crime-scene---chair.gif",
+        "type": "image",
+        "label": "Crime scene - final chair",
+        "date": "2026-12-15"
+      },
+      {
+        "id": "v-1797323715560-1",
+        "src": "/art/late-assignment/Late342CrimeScene-GIF.gif",
+        "type": "image",
+        "label": "Crime Scene",
+        "date": "2026-12-15"
+      }
+    ]
+  },
+  {
     "id": "cheeseburger",
     "title": "Cheeseburger",
     "startDate": "2022-02-12",
@@ -923,22 +1203,6 @@
     ]
   },
   {
-    "id": "late-assignment",
-    "title": "Late Assignment",
-    "startDate": "2022-07-15",
-    "note": "",
-    "defaultVersionIndex": 0,
-    "versions": [
-      {
-        "id": "v-1797323715560-1",
-        "src": "/art/late-assignment/Late342CrimeScene-GIF.gif",
-        "type": "image",
-        "label": "Crime Scene",
-        "date": "2026-12-15"
-      }
-    ]
-  },
-  {
     "id": "jump-course",
     "title": "Jump Course",
     "startDate": "2022-05-15",
@@ -958,15 +1222,23 @@
     "id": "very-angry-birds",
     "title": "VERY Angry Birds",
     "startDate": "2022-05-15",
-    "note": "",
+    "note": "Angry birds in the middle east. The song pairing is Bosnia Artiljerija! The instruments and rhythm totally match the game",
     "defaultVersionIndex": 0,
     "versions": [
       {
         "id": "v-1797323652064-1",
         "src": "/art/very-angry-birds/VeryAngryBird-redv1.gif",
         "type": "image",
-        "label": "VeryAngryBird redv1",
+        "label": "VeryAngryBird red v1",
         "date": "2026-12-15"
+      },
+      {
+        "id": "yt-2uErjN4LffA",
+        "src": "https://www.youtube.com/watch?v=2uErjN4LffA",
+        "type": "youtube",
+        "label": "Bosnia Artiljerija",
+        "caption": "Future song pair for this idea",
+        "date": "2022-05-15"
       }
     ]
   },
@@ -1006,7 +1278,7 @@
     "id": "m4-sherman",
     "title": "M4 Sherman",
     "startDate": "2021-09-15",
-    "note": "My first digital animation",
+    "note": "My first digital animation. Created on a 2in1 laptop & tablet in Adobe Fresco. I started with Fresco because it was free.",
     "defaultVersionIndex": 0,
     "versions": [
       {

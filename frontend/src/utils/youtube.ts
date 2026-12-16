@@ -67,8 +67,8 @@ export function getYouTubeWatchUrl(videoId: string): string {
   return `https://www.youtube.com/watch?v=${videoId}`;
 }
 
-export function getYouTubeEmbedUrl(videoId: string): string {
-  return `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
+export function getYouTubeEmbedUrl(videoId: string, autoPlay = false): string {
+  return `https://www.youtube-nocookie.com/embed/${videoId}?rel=0${autoPlay ? "&autoplay=1" : ""}`;
 }
 
 export function getYouTubeThumbnailUrl(

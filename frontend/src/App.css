@@ -148,6 +148,10 @@
   color: var(--trail-yellow);
 }
 
+.navbar-button {
+  background-color: color-mix(in srgb, var(--background-color) 70%, transparent) !important;
+}
+
 .navbar-link {
   font-weight: 600 !important;
   color: var(--trail-yellow) !important;
@@ -224,8 +228,22 @@ img {
   background-size: cover;
   background-attachment: fixed;
   background-position: center;
-  height: 37vh;
+  height: min(37vh, 300px);
   margin: 0;
+}
+
+@supports (-webkit-touch-callout: none) {
+  #hero-section,
+  .hero-content {
+    background-attachment: scroll;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  #hero-section,
+  .hero-content {
+    /* background-attachment: scroll; */
+  }
 }
 
 .page-content {
@@ -379,14 +397,93 @@ section > h4 {
   font-size: larger;
 }
 
-@media (max-width: 768px) {  
+.navbar-menu-panel {
+  display: contents;
+}
+
+.navbar-maroon-accent {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .navbar {
+    background-color: transparent !important;
+    pointer-events: none;
+  }
+
+  .navbar-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: auto;
+    color: var(--trail-yellow);
+    border: 1px solid rgba(255, 249, 66, 0.45);
+    padding: 6px 12px;
+  }
+
+  .navbar-menu-toggle:focus {
+    box-shadow: 0 0 0 0.2rem rgba(255, 249, 66, 0.35);
+  }
+
+  .navbar-menu-toggle .navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+  }
+
+  .navbar-menu-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--trail-yellow);
+    line-height: 1;
+  }
+
+  .navbar-menu-panel {
+    display: block;
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    width: auto;
+  }
+
+  .navbar .navbar-collapse {
+    position: relative;
+    z-index: 1;
+    width: auto;
+  }
+
+  .navbar-maroon-accent {
+    display: block;
+    position: absolute;
+    top: -5px;
+    left: -10px;
+    right: 8px;
+    height: 64px;
+    background-color: var(--trail-dark-orange);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(64px);
+    transition: transform 0.18s ease, opacity 0.15s ease;
+  }
+
+  .navbar.nav-open .navbar-maroon-accent {
+    opacity: 1;
+    transform: translateY(0);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, opacity 0.18s ease 0.12s;
+  }
+
+  .navbar-nav {
+    float: none;
+    position: relative;
+    z-index: 1;
+    padding: 0;
+    margin: 0 !important;
+    text-align: right;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 768px) {
   .small-hide {
     display: none;
-  }
-  .navbar-nav {
-    position: relative;
-    right: -20px;
-    top: -50px; 
-    text-align: "left"; 
   }
 }
