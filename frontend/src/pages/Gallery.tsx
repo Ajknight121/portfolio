@@ -304,7 +304,7 @@ export default function Gallery() {
               styleNo={{ color: "green" }}
             />.</p>{" "}
           
-             But I don't care as I've done this art and will continue to do art firstly for myself.
+             But I don't care as I've created this art and will continue to create art firstly for myself.
         </p>
       </div>
 
