@@ -1,9 +1,124 @@
-import { FaLinkedin, FaGithub } from "react-icons/fa";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { FaLinkedin, FaGithub, FaPlus } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import Github from "../components/Github";
 import LazyImage from "../components/LazyImage";
+import Project from "../components/Project";
+import { projects } from "../data/projects";
+import type { CodeProject } from "../types/project";
+
+const DevProjectUploadModal = import.meta.env.DEV
+  ? lazy(() => import("../components/ProjectUploadModal"))
+  : null;
 
 function Home() {
+  const [uploadModalOpen, setUploadModalOpen] = useState(false);
+  const [editingProject, setEditingProject] = useState<CodeProject | null>(null);
+  const [hasNewDraft, setHasNewDraft] = useState(false);
+  const [draggingId, setDraggingId] = useState<string | null>(null);
+  const [dragOverId, setDragOverId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    let cancelled = false;
+    void import("../utils/projectDraftStore").then(({ hasProjectDraft }) =>
+      hasProjectDraft("new").then((exists) => {
+        if (!cancelled) setHasNewDraft(exists);
+      })
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [uploadModalOpen]);
+
+  const persistOrder = async (orderedIds: string[]) => {
+    if (!import.meta.env.DEV) return;
+    await fetch("/__dev-projects/reorder", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ids: orderedIds }),
+    });
+  };
+
+  const handleMoveProject = async (project: CodeProject, delta: -1 | 1) => {
+    if (!import.meta.env.DEV) return;
+    const idx = projects.findIndex((p) => p.id === project.id);
+    const targetIdx = idx + delta;
+    if (idx === -1 || targetIdx < 0 || targetIdx >= projects.length) return;
+    const ids = projects.map((p) => p.id);
+    const [moved] = ids.splice(idx, 1);
+    ids.splice(targetIdx, 0, moved);
+    await persistOrder(ids);
+  };
+
+  const handleMoveProjectToPosition = async (
+    project: CodeProject,
+    nextPosition: number
+  ) => {
+    if (!import.meta.env.DEV) return;
+    const fromIdx = projects.findIndex((p) => p.id === project.id);
+    const toIdx = Math.max(0, Math.min(projects.length - 1, nextPosition - 1));
+    if (fromIdx === -1 || fromIdx === toIdx) return;
+    const ids = projects.map((p) => p.id);
+    const [moved] = ids.splice(fromIdx, 1);
+    ids.splice(toIdx, 0, moved);
+    await persistOrder(ids);
+  };
+
+  const handleDropReorder = async (
+    targetProject: CodeProject,
+    e: React.DragEvent<HTMLElement>
+  ) => {
+    e.preventDefault();
+    setDragOverId(null);
+    if (!import.meta.env.DEV || !draggingId || draggingId === targetProject.id) {
+      setDraggingId(null);
+      return;
+    }
+
+    const fromIdx = projects.findIndex((p) => p.id === draggingId);
+    const toIdx = projects.findIndex((p) => p.id === targetProject.id);
+    setDraggingId(null);
+    if (fromIdx === -1 || toIdx === -1 || fromIdx === toIdx) return;
+
+    const ids = projects.map((p) => p.id);
+    const [moved] = ids.splice(fromIdx, 1);
+    ids.splice(toIdx, 0, moved);
+    await persistOrder(ids);
+  };
+
+  const handleTogglePrivate = async (project: CodeProject) => {
+    if (!import.meta.env.DEV) return;
+    await fetch("/__dev-projects/privacy", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: project.id,
+        isPrivate: !project.isPrivate,
+      }),
+    });
+  };
+
+  const handleDeleteProject = async (project: CodeProject) => {
+    if (!import.meta.env.DEV) return;
+    const confirmed = window.confirm(
+      `Delete "${project.title}" from projects.json? (Any uploaded files inside public/projects/${project.id}/ will also be removed.)`
+    );
+    if (!confirmed) return;
+
+    const params = new URLSearchParams({
+      id: project.id,
+      deleteFiles: "true",
+    });
+    await fetch(`/__dev-projects/delete?${params.toString()}`, {
+      method: "DELETE",
+    });
+  };
+
+  const privateCount = import.meta.env.DEV
+    ? projects.filter((p) => p.isPrivate).length
+    : 0;
+  const publicCount = projects.length - privateCount;
+
   return (
     <>
       {/* <!-- Hero section --> */}
@@ -32,7 +147,7 @@ function Home() {
               <LazyImage src="/img/chicago-il-skyline-night.jpg" />
             </div>
             <div className="col-sm about-me-box">
-              <h3>Hey, I'm Adrian!</h3>
+              <h3>Hello, I'm Adrian!</h3>
               <p>
                 I'm a computer science master's graduate! I completed a Human-Computer Interaction thesis through research with the Wearable Tech &amp; Sensory Enhancement Lab (WTSE){" "}
                 supporting rehabilitation of tongue control through the Tongue Trackpad!
@@ -61,229 +176,124 @@ function Home() {
         <div id="projects-target"></div>
         <section id="projects-section">
           <h4 className="text-center">Project Short List</h4>
-          <div className="projects">
 
-            <div className="project">
-              <LazyImage className="project-img" src="/img/3d exploration-cmp.png" />
-              <div className="project-desc-section">
-                <h4>WTSE Tongue Trackpad Interface</h4>
-                <h6>UIC Master's Thesis</h6>
-                
-                <div className="project-desc">
-                  <p>A web interface for a Bluetooth-connected biomedical tongue trackpad device used for tongue rehabilitation.</p>
-
-                  <p>Developed from vanilla HTML and JS to React and TypeScript.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="project">
-              <video
-                className="project-video project-img"
-                src="/img/Data Lens demo.mov"
-                controls
-                preload="auto"
-              />
-              <div className="project-desc-section">
-                  <h4>Data Lens</h4>
-                Human-Computer Interaction class project
-                <div>
-                  <p>
-                    Course project to help skeptical readers analyze and understand public datasets with an AI assistant.
+          {import.meta.env.DEV && (
+            <div className="projects-dev-toolbar">
+              <div className="projects-dev-toolbar-info">
+                <p className="projects-count">
+                  {projects.length} {projects.length === 1 ? "Project" : "Projects"}
+                  {privateCount > 0 && (
+                    <span className="projects-count-sub">
+                      {" "}
+                      ({publicCount} public, {privateCount} private)
+                    </span>
+                  )}
+                </p>
+                {projects.length > 1 && (
+                  <p className="projects-dev-hint">
+                    Type a position number, drag cards, or use arrows to reorder • Eye toggles
+                    public/private • Pencil edits text &amp; slides
                   </p>
-
-                  <p>
-                    
-                  </p>
-                </div>
+                )}
               </div>
+
+              <button
+                type="button"
+                className="projects-add-btn"
+                onClick={() => {
+                  setEditingProject(null);
+                  setUploadModalOpen(true);
+                }}
+              >
+                <FaPlus aria-hidden="true" />
+                <span>{hasNewDraft ? "Resume Draft" : "Add Project"}</span>
+              </button>
             </div>
+          )}
 
-            <div className="project">
-              <LazyImage className="project-img" src="/img/Idle-Fire-Trailer-optimize.gif" />
-              <div className="project-desc-section">
-                <a href="https://idle-fire.aokspace.com" className="project-title" target="_blank" rel="noopener noreferrer">
-                  <h4>Idle Fire</h4>
-                </a>
-                Incremental clicker game
-                <div>
-                  <p>
-                    Idle Fire is a clicker game where the aim of the game is to click to create
-                    embers and use those embers to purchase upgrades that help make more embers
-                    by either producing embers automatically or increasing the number of embers you
-                    make when you click. Watch out for firemen! they want to spoil the fun and slow
-                    the growth of your fire.
-                  </p>
-
-                  <p>
-                    Coded in React and TypeScript, using React's useReducer to
-                    follow the Redux design pattern. A factory design pattern is used for managing
-                    the game's upgrades.
-                  </p>
-                </div>
-              </div>
+          {projects.length === 0 ? (
+            <div className="projects-empty">
+              <p>
+                {import.meta.env.DEV
+                  ? 'Click "Add Project" above to add a web or code project.'
+                  : "More projects coming soon!"}
+              </p>
             </div>
-
-            <div className="project">
-              <LazyImage className="project-img" src="/img/SanctuaryOS-trailer-optimize.gif" />
-              <div className="project-desc-section">
-                <a
-                  href="https://sanctuaryoslive.aokspace.com"
-                  className="project-title"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <h4>SanctuaryOS Recreation</h4>
-                </a>
-                Interactive recreation of the SanctuaryOS music video
-                <div className="project-desc">
-                  <p></p>
-                  <p>Developed in React and TypeScript</p>
-                </div>
-              </div>
+          ) : (
+            <div className="projects">
+              {projects.map((project, idx) => (
+                <Project
+                  key={project.id}
+                  project={project}
+                  position={idx + 1}
+                  totalCount={projects.length}
+                  canMovePrev={idx > 0}
+                  canMoveNext={idx < projects.length - 1}
+                  isDragging={draggingId === project.id}
+                  isDragOver={dragOverId === project.id && draggingId !== project.id}
+                  onMoveToPosition={
+                    import.meta.env.DEV
+                      ? (target, nextPos) =>
+                          void handleMoveProjectToPosition(target, nextPos)
+                      : undefined
+                  }
+                  onMovePrev={
+                    import.meta.env.DEV
+                      ? (target) => void handleMoveProject(target, -1)
+                      : undefined
+                  }
+                  onMoveNext={
+                    import.meta.env.DEV
+                      ? (target) => void handleMoveProject(target, 1)
+                      : undefined
+                  }
+                  onTogglePrivate={
+                    import.meta.env.DEV
+                      ? (target) => void handleTogglePrivate(target)
+                      : undefined
+                  }
+                  onEdit={
+                    import.meta.env.DEV
+                      ? (target) => {
+                          setEditingProject(target);
+                          setUploadModalOpen(true);
+                        }
+                      : undefined
+                  }
+                  onDelete={import.meta.env.DEV ? handleDeleteProject : undefined}
+                  onDragStart={
+                    import.meta.env.DEV
+                      ? (target) => setDraggingId(target.id)
+                      : undefined
+                  }
+                  onDragOver={
+                    import.meta.env.DEV
+                      ? (target, e) => {
+                          e.preventDefault();
+                          if (dragOverId !== target.id) setDragOverId(target.id);
+                        }
+                      : undefined
+                  }
+                  onDrop={
+                    import.meta.env.DEV
+                      ? (target, e) => void handleDropReorder(target, e)
+                      : undefined
+                  }
+                  onDragEnd={
+                    import.meta.env.DEV
+                      ? () => {
+                          setDraggingId(null);
+                          setDragOverId(null);
+                        }
+                      : undefined
+                  }
+                />
+              ))}
             </div>
+          )}
 
-            <div className="project">
-              <LazyImage className="project-img" src="/img/sparkhacks-trailer.gif" />
-              <div className="project-desc-section">
-                <h4>SparkHacks 2025</h4>
-                UIC's student-organized annual hackathon homepage
-                <div className="project-desc">
-                  <p></p>
-
-                  <p>Collaboratively made with Astro and React</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="project">
-              <video
-                className="project-video project-img"
-                src="/img/XR_Classroom_Video_Documentation.mp4"
-                controls
-                preload="auto"
-              />
-
-              <div className="project-desc-section">
-                <h4>XR Classroom</h4>
-                <p>A VR experience to showcase a possible future for students learning with XR resources to address the UN Sustainable Development Goal of Quality Education.</p>
-                <p>This was presented in UIC's CAVE2, allowing viewers to inhabit the space of the experience.</p>
-                <div className="project-desc">
-                  <p></p>
-                  <p>Crafted in Unity</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="project">
-              <LazyImage className="project-img" src="/img/3DBattleship-trailer-optimize.gif" />
-              <div className="project-desc-section">
-                <h4>Dreadnought</h4>
-                3D battleship for up to 8 players
-                <div className="project-desc">
-                  <p></p>
-
-                  <p>Collaboratively developed with React, Node.js, and TypeScript</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="project">
-              <LazyImage className="project-img" src="/img/acm-jukebox.png" />
-              <div className="project-desc-section">
-                <h4>ACM Jukebox</h4>
-                Shared-queue YouTube music player
-                <div className="project-desc">
-                  <p></p>
-
-                  <p>Collaboratively developed with React, Node.js, and JavaScript</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="project">
-              <video
-                className="project-video project-img"
-                src="/img/Storybookie-Demo.mp4"
-                controls
-                preload="auto"
-              />
-
-              <div className="project-desc-section">
-                <h4>Storybookie</h4>
-                AI-integrated story &amp; drawing panels website
-                <div className="project-desc">
-                  <p></p>
-                  <p>Developed with React, Node.js, and TypeScript</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="project">
-              <video
-                className="project-video project-img"
-                src="/img/CONVERGEHEALTH-mobile.mp4"
-                controls
-                preload="auto"
-              />
-
-              <div className="project-desc-section">
-                <h4>CONVERGEHEALTH</h4>
-                Info site for a planned health conference
-                <div className="project-desc">
-                  <p></p>
-                  <p>Created with React</p>
-                </div>
-              </div>
-            </div>
-            
-            <div className="project">
-              <LazyImage className="project-img" src="/img/affinity diagram crop comp.png" />
-              <div className="project-desc-section">
-                <h4>Supperlust</h4>
-                Restaurant leftovers ordering app
-                <div>
-                  <p>
-                    Inspired by Too Good To Go, we designed our app to help financially conscious young adults find low-cost meals with as little time and travel as possible while reducing their own food waste at home.
-                  </p>
-
-                  <p>
-                    A collaborative design doc, user research, wireframes, Figma prototypes, and React implementation.
-                  </p>
-                  <p>A Human-Computer Interaction course project</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="project">
-              <LazyImage className="project-img" src="/img/space-exploration.PNG" />
-              <div className="project-desc-section">
-                <h4>Space Exploration Game</h4>
-                Travel between planets with data collected from NASA
-                <div className="project-desc">
-                  <p></p>
-                  <p>Collaboratively developed with React and TypeScript</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="project">
-              <LazyImage className="project-img" src="/img/acm-marketplace-hero.png" />
-              <div className="project-desc-section">
-                <div className="flex-row justify-center">
-                  <h4>ACM Marketplace</h4> <Github link="https://github.com/acm-uic/marketplace" />
-                </div>
-                Next.js storefront for the ACM@UIC student org
-                <div className="project-desc">
-                  <p></p>
-                  <p>Developed collaboratively with Next.js</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="project flex-row">
-              <div className="notice">More projects and descriptions to be added</div>
-            </div>
+          <div className="project-notice-wrap">
+            <div className="notice">More projects and descriptions to be added</div>
           </div>
         </section>
 
@@ -305,6 +315,19 @@ function Home() {
           </div>
         </section>
       </div>
+
+      {import.meta.env.DEV && DevProjectUploadModal && uploadModalOpen && (
+        <Suspense fallback={null}>
+          <DevProjectUploadModal
+            initialProject={editingProject}
+            onDraftChange={setHasNewDraft}
+            onClose={() => {
+              setUploadModalOpen(false);
+              setEditingProject(null);
+            }}
+          />
+        </Suspense>
+      )}
     </>
   );
 }

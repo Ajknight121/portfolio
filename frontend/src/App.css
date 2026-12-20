@@ -376,12 +376,6 @@ section > h4 {
   flex-direction: column;
 }
 
-.projects {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-}
-
 .icon-link-small {
   width: 20px;
   height: 30px;

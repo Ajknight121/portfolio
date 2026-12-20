@@ -1,0 +1,256 @@
+[
+  {
+    "id": "wtse-tongue-trackpad-interface",
+    "title": "WTSE Tongue Trackpad Interface",
+    "subtitle": "UIC Master's Thesis",
+    "shortDescription": "A web interface for a Bluetooth-connected biomedical tongue trackpad device used for tongue rehabilitation.\n\nDeveloped from vanilla HTML and JS to React and TypeScript.",
+    "techStack": [
+      "React",
+      "TypeScript",
+      "Web Bluetooth",
+      "University Research"
+    ],
+    "defaultMediaIndex": 0,
+    "media": [
+      {
+        "id": "wtse-1",
+        "src": "/img/3d exploration-cmp.png",
+        "type": "image",
+        "caption": "3D Exploration interface"
+      },
+      {
+        "id": "wtse-2",
+        "src": "/img/tongue-tracker-home.png",
+        "type": "image",
+        "caption": "Tongue Trackpad home view"
+      }
+    ]
+  },
+  {
+    "id": "idle-fire",
+    "title": "Idle Fire",
+    "subtitle": "Incremental clicker game",
+    "liveUrl": "https://idle-fire.aokspace.com",
+    "shortDescription": "Idle Fire is a clicker game where the aim of the game is to click to create embers and use those embers to purchase upgrades that help make more embers by either producing embers automatically or increasing the number of embers you make when you click. Watch out for firemen! they want to spoil the fun and slow the growth of your fire.\n\nCoded in React and TypeScript, using React's useReducer to follow the Redux design pattern. A factory design pattern is used for managing the game's upgrades.",
+    "techStack": [
+      "React",
+      "TypeScript"
+    ],
+    "defaultMediaIndex": 0,
+    "media": [
+      {
+        "id": "idle-fire-1",
+        "src": "/img/Idle-Fire-Trailer-optimize.gif",
+        "type": "image"
+      }
+    ]
+  },
+  {
+    "id": "data-lens",
+    "title": "Data Lens",
+    "subtitle": "Human-Computer Interaction class project",
+    "shortDescription": "Course project to help skeptical readers analyze and understand public datasets with an AI assistant.",
+    "techStack": [
+      "Human Computer Interaction (HCI)",
+      "React"
+    ],
+    "defaultMediaIndex": 0,
+    "media": [
+      {
+        "id": "data-lens-1",
+        "src": "/img/Data Lens demo.mov",
+        "type": "video"
+      }
+    ]
+  },
+  {
+    "id": "sanctuaryos-recreation",
+    "title": "SanctuaryOS Recreation",
+    "subtitle": "Interactive recreation of the SanctuaryOS music video",
+    "shortDescription": "Developed in React and TypeScript",
+    "liveUrl": "https://sanctuaryoslive.aokspace.com",
+    "techStack": [
+      "React",
+      "TypeScript",
+      "Figma"
+    ],
+    "defaultMediaIndex": 0,
+    "media": [
+      {
+        "id": "sanctuaryos-1",
+        "src": "/img/SanctuaryOS-trailer-optimize.gif",
+        "type": "image"
+      }
+    ]
+  },
+  {
+    "id": "sparkhacks-2025",
+    "title": "SparkHacks 2025",
+    "subtitle": "UIC's student-organized annual hackathon homepage",
+    "shortDescription": "Collaboratively made with Astro and React",
+    "techStack": [
+      "Astro",
+      "React",
+      "Figma"
+    ],
+    "defaultMediaIndex": 0,
+    "media": [
+      {
+        "id": "sparkhacks-1",
+        "src": "/img/sparkhacks-trailer.gif",
+        "type": "image"
+      }
+    ]
+  },
+  {
+    "id": "xr-classroom",
+    "title": "XR Classroom",
+    "subtitle": "UIC Cave 2 XR experience",
+    "shortDescription": "A VR experience to showcase a possible future for students learning with XR resources to address the UN Sustainable Development Goal of Quality Education.\n\nThis was presented in UIC's CAVE2, allowing viewers to inhabit the space of the experience.\n\nCrafted in Unity",
+    "techStack": [
+      "Unity",
+      "VR",
+      "C#"
+    ],
+    "defaultMediaIndex": 0,
+    "media": [
+      {
+        "id": "xr-classroom-1",
+        "src": "/img/XR_Classroom_Video_Documentation.mp4",
+        "type": "video"
+      }
+    ]
+  },
+  {
+    "id": "dreadnought",
+    "title": "Dreadnought",
+    "subtitle": "3D battleship for up to 8 players",
+    "shortDescription": "Collaboratively developed with React, Node.js, and TypeScript",
+    "techStack": [
+      "React",
+      "Node.js",
+      "TypeScript"
+    ],
+    "defaultMediaIndex": 0,
+    "media": [
+      {
+        "id": "dreadnought-1",
+        "src": "/img/3DBattleship-trailer-optimize.gif",
+        "type": "image"
+      }
+    ]
+  },
+  {
+    "id": "acm-jukebox",
+    "title": "ACM Jukebox",
+    "subtitle": "Shared-queue YouTube music player",
+    "shortDescription": "Collaboratively developed with React, Node.js, and JavaScript",
+    "techStack": [
+      "React",
+      "Node.js",
+      "JavaScript"
+    ],
+    "defaultMediaIndex": 0,
+    "media": [
+      {
+        "id": "acm-jukebox-1",
+        "src": "/img/acm-jukebox.png",
+        "type": "image"
+      }
+    ]
+  },
+  {
+    "id": "storybookie",
+    "title": "Storybookie",
+    "subtitle": "AI-integrated story & drawing panels website",
+    "shortDescription": "Developed with React, Node.js, and TypeScript",
+    "techStack": [
+      "React",
+      "Node.js",
+      "TypeScript",
+      "Express.js",
+      "Human Computer Interaction (HCI)",
+      "University Research"
+    ],
+    "defaultMediaIndex": 0,
+    "media": [
+      {
+        "id": "storybookie-1",
+        "src": "/img/Storybookie-Demo.mp4",
+        "type": "video"
+      }
+    ]
+  },
+  {
+    "id": "supperlust",
+    "title": "Supperlust",
+    "subtitle": "Restaurant leftovers ordering app",
+    "shortDescription": "Inspired by Too Good To Go, we designed our app to help financially conscious young adults find low-cost meals with as little time and travel as possible while reducing their own food waste at home.\n\nA collaborative design doc, user research, wireframes, Figma prototypes, and React implementation.\n\nA Human-Computer Interaction course project",
+    "techStack": [
+      "Human Computer Interaction (HCI)",
+      "React",
+      "Figma"
+    ],
+    "defaultMediaIndex": 0,
+    "media": [
+      {
+        "id": "supperlust-1",
+        "src": "/img/affinity diagram crop comp.png",
+        "type": "image"
+      }
+    ]
+  },
+  {
+    "id": "convergehealth",
+    "title": "CONVERGEHEALTH",
+    "subtitle": "Info site for a planned health conference",
+    "shortDescription": "Created with React",
+    "techStack": [
+      "React"
+    ],
+    "defaultMediaIndex": 0,
+    "media": [
+      {
+        "id": "convergehealth-1",
+        "src": "/img/CONVERGEHEALTH-mobile.mp4",
+        "type": "video"
+      }
+    ]
+  },
+  {
+    "id": "space-exploration-game",
+    "title": "Space Exploration Game",
+    "subtitle": "Travel between planets with data collected from NASA",
+    "shortDescription": "Collaboratively developed with React and TypeScript",
+    "techStack": [
+      "React",
+      "TypeScript"
+    ],
+    "defaultMediaIndex": 0,
+    "media": [
+      {
+        "id": "space-exploration-1",
+        "src": "/img/space-exploration.PNG",
+        "type": "image"
+      }
+    ]
+  },
+  {
+    "id": "acm-marketplace",
+    "title": "ACM Marketplace",
+    "subtitle": "Next.js storefront for the ACM@UIC student org",
+    "githubUrl": "https://github.com/acm-uic/marketplace",
+    "shortDescription": "Developed collaboratively with Next.js",
+    "techStack": [
+      "Next.js"
+    ],
+    "defaultMediaIndex": 0,
+    "media": [
+      {
+        "id": "acm-marketplace-1",
+        "src": "/img/acm-marketplace-hero.png",
+        "type": "image"
+      }
+    ]
+  }
+]
