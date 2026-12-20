@@ -587,9 +587,18 @@
     "id": "it-girl-croc",
     "title": "IT GIRL CROC",
     "startDate": "2026-02-07",
+    "endDate": "2026-12-19",
     "note": "For bumping IT GIRL by Aliyah's Interlude\nThere is a video version but youtube but it can't be shared here YET",
-    "defaultVersionIndex": 0,
+    "defaultVersionIndex": 1,
     "versions": [
+      {
+        "id": "v-1797743273554-1",
+        "src": "/art/it-girl-croc/IT-GIRL-Croc---compress.mp4",
+        "type": "video",
+        "label": "IT GIRL Croc",
+        "caption": "IT GIRL by Aliyah's Interlude. I still need to practice syncing framrate",
+        "date": "2026-12-19"
+      },
       {
         "id": "v-1797317841386-4",
         "src": "/art/it-girl-croc/heart-sway-no-cloud-2.gif",
