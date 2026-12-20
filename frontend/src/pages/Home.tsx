@@ -64,7 +64,7 @@ function Home() {
           <div className="projects">
 
             <div className="project">
-              <LazyImage className="project-img" src="/img/tongue-tracker-home.png" />
+              <LazyImage className="project-img" src="/img/3d exploration-cmp.png" />
               <div className="project-desc-section">
                 <h4>WTSE Tongue Trackpad Interface</h4>
                 <h6>UIC Master's Thesis</h6>
