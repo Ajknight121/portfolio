@@ -11,11 +11,19 @@ import Resume from "./pages/Resume";
 import Social from "./pages/Social";
 import Gallery from "./pages/Gallery";
 
+function isGalleryPath(pathname: string): boolean {
+  const normalized = pathname.replace(/\/+$/, "").toLowerCase();
+  return normalized === "/gallery";
+}
+
 function App() {
   const [isTop, setIsTop] = useState(true);
   const [navExpanded, setNavExpanded] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const [showGalleryNav, setShowGalleryNav] = useState(() =>
+    isGalleryPath(location.pathname)
+  );
 
   const [theme, setTheme] = useState(() => {
     const storedTheme = localStorage.getItem("theme");
@@ -43,6 +51,12 @@ function App() {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
+
+  useEffect(() => {
+    if (isGalleryPath(location.pathname)) {
+      setShowGalleryNav(true);
+    }
+  }, [location.pathname]);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -100,9 +114,11 @@ function App() {
                 {/* <Nav.Link as={Link} to="/social" className="navbar-link" style={{ cursor: "pointer" }}>
                   Social
                 </Nav.Link> */}
-                <Nav.Link as={Link} to="/gallery" className="navbar-link" style={{ cursor: "pointer" }}>
-                  Gallery
-                </Nav.Link>
+                {showGalleryNav && (
+                  <Nav.Link as={Link} to="/gallery" className="navbar-link" style={{ cursor: "pointer" }}>
+                    Gallery
+                  </Nav.Link>
+                )}
                 <Nav.Link className="navbar-link" onClick={toggleTheme} style={{ cursor: "pointer" }}>
                   {theme === "light" ? <FaMoon /> : <FaSun />}
                 </Nav.Link>
