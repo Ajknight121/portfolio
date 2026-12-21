@@ -748,11 +748,12 @@
 
 /* Details & Notes Side Panel */
 .art-modal-details-col {
+  min-width: 0;
   min-height: 0;
-  overflow-y: auto;
+  overflow: hidden;
   padding: 20px;
   border-radius: 14px;
-  background: rgba(24, 20, 75, 0.88);
+  background: rgba(24, 20, 75, 0.94);
   border: 1px solid rgba(1, 178, 255, 0.3);
   display: flex;
   flex-direction: column;
@@ -780,6 +781,7 @@
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.25;
+  overflow-wrap: anywhere;
   color: #ffffff;
 }
 
@@ -811,6 +813,9 @@
 }
 
 .art-version-note-box {
+  flex-shrink: 0;
+  max-height: 30%;
+  overflow-y: auto;
   padding: 12px 14px;
   border-radius: 0px;
   background: rgba(1, 178, 255, 0.12);
@@ -834,20 +839,42 @@
   margin: 6px 0 0;
   font-size: 0.9rem;
   line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   color: rgba(255, 255, 255, 0.92);
 }
 
 .art-details-notes-section {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   padding-top: 14px;
 }
 
 .art-details-notes-heading {
-  margin: 0 0 8px;
+  flex-shrink: 0;
+  margin: 0;
+  padding-bottom: 10px;
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--trails-bg-cyan);
+}
+
+.art-details-notes-body {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(1, 178, 255, 0.45) transparent;
 }
 
 .art-details-notes-text {
@@ -855,7 +882,20 @@
   font-size: 0.96rem;
   line-height: 1.65;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   color: rgba(255, 255, 255, 0.92);
+}
+
+.art-note-link {
+  color: var(--trail-yellow);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.art-note-link:hover {
+  color: var(--trails-bg-cyan);
 }
 
 /* ==========================================================================
@@ -1274,9 +1314,34 @@
   .art-modal-details-col {
     min-height: 0;
     overflow-y: auto;
+    overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
     padding: 16px;
     transform: translateY(14px);
+  }
+
+  .art-version-note-box {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .art-details-notes-section {
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+
+  .art-details-notes-heading {
+    position: sticky;
+    top: -16px;
+    z-index: 2;
+    padding: 12px 0 8px;
+    margin-top: -12px;
+    background: #18144b;
+  }
+
+  .art-details-notes-body {
+    overflow: visible;
+    padding-right: 0;
   }
 
   .art-modal-overlay.phase-open .art-modal-details-col {

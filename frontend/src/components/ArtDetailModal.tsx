@@ -31,6 +31,33 @@ interface ArtDetailModalProps {
 
 type ModalPhase = "entering" | "open" | "closing";
 
+const URL_SPLIT_REGEX = /(https?:\/\/[^\s]+)/g;
+
+function renderTextWithLinks(text: string) {
+  const parts = text.split(URL_SPLIT_REGEX);
+  return parts.map((part, idx) => {
+    if (part.startsWith("http://") || part.startsWith("https://")) {
+      const match = part.match(/^(.*?)([.,!?;:)]*)$/);
+      const href = match?.[1] || part;
+      const trailing = match?.[2] || "";
+      return (
+        <span key={idx}>
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="art-note-link"
+          >
+            {href}
+          </a>
+          {trailing}
+        </span>
+      );
+    }
+    return part;
+  });
+}
+
 const SMALL_IMAGE_FIT_THRESHOLD_PX = 50;
 
 function isSmallImage(width: number, height: number): boolean {
@@ -495,16 +522,22 @@ export default function ArtDetailModal({
                   )}
                 </div>
                 {activeVersion.caption && (
-                  <p className="art-version-note-caption">{activeVersion.caption}</p>
+                  <p className="art-version-note-caption">
+                    {renderTextWithLinks(activeVersion.caption)}
+                  </p>
                 )}
               </div>
             )}
 
             <div className="art-details-notes-section">
               <h3 className="art-details-notes-heading">Notes</h3>
-              <p className="art-details-notes-text">
-                {piece.note || "No notes added for this artwork yet."}
-              </p>
+              <div className="art-details-notes-body">
+                <p className="art-details-notes-text">
+                  {piece.note
+                    ? renderTextWithLinks(piece.note)
+                    : "No notes added for this artwork yet."}
+                </p>
+              </div>
             </div>
           </aside>
         </div>

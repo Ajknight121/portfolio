@@ -1,7 +1,7 @@
 [
   {
     "id": "flappy-bird",
-    "title": "hihi! still working on this one!",
+    "title": "Hii! still working on this one!",
     "startDate": "2026-12-14",
     "note": "Flappy bird",
     "defaultVersionIndex": 0,
@@ -25,15 +25,22 @@
   {
     "id": "spotify-playlist-covers",
     "title": "Spotify Playlist Covers",
-    "startDate": "2026-12-15",
-    "note": "My Spotify: https://open.spotify.com/user/4r65cet53pl5640fbe0liiwxw\n\nI LOVE music!!! If you're reading this and like Hardcore, Breakcore, Electronic, DnB, FUNK, MUSIC WITH ENERGY, ATMOSPHERIC MUSIC with no energy, or you just have something to share? You have permission to add me on discord @Ajknight. Just add a message to let me know you're not a bot.",
-    "defaultVersionIndex": 2,
+    "note": "My Spotify: https://open.spotify.com/user/4r65cet53pl5640fbe0liiwxw\n\nI LOVE music!!! If you're reading this and like Hardcore, Breakcore, Electronic, DnB, FUNK, MUSIC WITH ENERGY, ATMOSPHERIC MUSIC with no energy, or you just have something to share? You have permission to add me on discord @Ajknight and share. I'm very picky about my favorites but I like hearing new music! Just add a message to let me know you're not a bot.\n\nI create these within Spotify's custom cover art creator and rely on only their limited amount of stickers. Its very fun trying to get more out of their limited selection of weird stickers. One technique is making stickers really big to get gradients or a certain shape.",
+    "defaultVersionIndex": 0,
     "versions": [
       {
         "id": "v-1797353664415-4",
         "src": "/art/spotify-playlist-covers/AOK.SPACE.jpg",
         "type": "image",
         "label": "AOK.SPACE",
+        "caption": "The cloudy sky is actually one blue flow sticker covering the background",
+        "date": "2026-12-15"
+      },
+      {
+        "id": "v-1797450357730-6",
+        "src": "/art/spotify-playlist-covers/UltraChill.jpg",
+        "type": "image",
+        "label": "UltraChill",
         "date": "2026-12-15"
       },
       {
@@ -41,6 +48,7 @@
         "src": "/art/spotify-playlist-covers/New-Flow.jpg",
         "type": "image",
         "label": "New Flow",
+        "caption": "Yippie!",
         "date": "2026-12-15"
       },
       {
@@ -48,6 +56,23 @@
         "src": "/art/spotify-playlist-covers/Holdin-On.jpg",
         "type": "image",
         "label": "Holdin' On",
+        "caption": "Moving along a river through by fenced away eyes",
+        "date": "2026-12-15"
+      },
+      {
+        "id": "v-1797450357728-4",
+        "src": "/art/spotify-playlist-covers/Harder-Beats-Moving-Feets.jpg",
+        "type": "image",
+        "label": "Harder Beats Moving Feets 😼",
+        "caption": "HARDCORE MUSIC!",
+        "date": "2026-12-15"
+      },
+      {
+        "id": "v-1797450357717-2",
+        "src": "/art/spotify-playlist-covers/Long-Day-Pickup.jpg",
+        "type": "image",
+        "label": "Long Day Pickup",
+        "caption": "A secluded waterfall with funky soda to enjoy!",
         "date": "2026-12-15"
       },
       {
@@ -55,6 +80,39 @@
         "src": "/art/spotify-playlist-covers/Holding-Space.jpg",
         "type": "image",
         "label": "Holding Space",
+        "caption": "Trying to utilize negative. A few clouds sailing across a river (which is actually a horse's mane), below a distant sparkling moon for few fun songs I mix into the playlist",
+        "date": "2026-12-15"
+      },
+      {
+        "id": "v-1797450357716-1",
+        "src": "/art/spotify-playlist-covers/Sleep.jpg",
+        "type": "image",
+        "label": "Sleep",
+        "caption": "Not great. Tried to reuse the background idea from Holding Space with soft pillows and feathers",
+        "date": "2026-12-15"
+      },
+      {
+        "id": "v-1797450357728-5",
+        "src": "/art/spotify-playlist-covers/Electronic.jpg",
+        "type": "image",
+        "label": "Electronic+",
+        "caption": "Shock and awe in space",
+        "date": "2026-12-15"
+      },
+      {
+        "id": "v-1797450357718-3",
+        "src": "/art/spotify-playlist-covers/Intense-Vibing.jpg",
+        "type": "image",
+        "label": "Intense Vibing",
+        "caption": "An explosion of good vibes",
+        "date": "2026-12-15"
+      },
+      {
+        "id": "v-1797450524177-1",
+        "src": "/art/spotify-playlist-covers/Collection-of-Atmosphere.jpg",
+        "type": "image",
+        "label": "Collection of Atmosphere",
+        "caption": "Didn't know to aim for here",
         "date": "2026-12-15"
       }
     ]
@@ -426,6 +484,7 @@
         "src": "/art/coconut-go-long/CocoIDK.gif",
         "type": "image",
         "label": "CocoGoLong - alt",
+        "caption": "yummy 😋",
         "date": "2026-06-23"
       },
       {
@@ -488,7 +547,7 @@
     "id": "space-funny",
     "title": "Space Funny",
     "startDate": "2026-04-19",
-    "note": "The funniest Project Hail Mary scene\n\n\nThere's a planet with my name :)",
+    "note": "The funniest Project Hail Mary scene\n\nI really wanted to make this quickly and just let the Aseprite rotate tool garble the ship.\n\nThere's a planet with my name :)",
     "defaultVersionIndex": 0,
     "versions": [
       {
@@ -531,6 +590,14 @@
     "note": "For bumping IT GIRL by Aliyah's Interlude",
     "defaultVersionIndex": 0,
     "versions": [
+      {
+        "id": "v-1797743273554-1",
+        "src": "/art/it-girl-croc/IT-GIRL-Croc---compress.mp4",
+        "type": "video",
+        "label": "IT GIRL Croc",
+        "caption": "IT GIRL by Aliyah's Interlude. I still need to practice syncing framrate",
+        "date": "2026-12-19"
+      },
       {
         "id": "v-1797317841386-4",
         "src": "/art/it-girl-croc/heart-sway-no-cloud-2.gif",
@@ -695,7 +762,7 @@
     "title": "Community Brainrot",
     "startDate": "2024-09-04",
     "endDate": "2024-09-21",
-    "note": "Shout out to Torcado! Play Windowkill",
+    "note": "A moment from a spontaneous and \"enlightening\" 3hr 'top 2000 cheese' watch party in the club room\n\nShout out to Torcado! Play Windowkill",
     "defaultVersionIndex": 0,
     "versions": [
       {
@@ -717,6 +784,7 @@
         "src": "/art/community-brainrot/star-windowkill.png",
         "type": "image",
         "label": "star windowkill",
+        "caption": "Windowkill by Torcado",
         "date": "2024-09-21"
       }
     ]
@@ -725,7 +793,7 @@
     "id": "a-bear-5-halloween",
     "title": "A Bear 5 Halloween",
     "startDate": "2024-10-18",
-    "note": "",
+    "note": "I <3 Bear 5",
     "defaultVersionIndex": 1,
     "versions": [
       {
@@ -1190,15 +1258,15 @@
     "id": "snowman",
     "title": "Snowman",
     "startDate": "2021-12-15",
-    "note": "",
+    "note": "Drawn in one night while on a Discord call with friends",
     "defaultVersionIndex": 0,
     "versions": [
       {
         "id": "v-1797323531735-1",
         "src": "/art/snowman/Snowman-for-Discord-GIF.gif",
         "type": "image",
-        "label": "Snowman for Discord GIF",
-        "date": "2026-12-15"
+        "label": "Snowman",
+        "date": "2021-12-15"
       }
     ]
   },
@@ -1244,7 +1312,7 @@
   },
   {
     "id": "angry-bird-nft-1",
-    "title": "Angry Bird NFT #1",
+    "title": "Angry Bird \"NFT\" #1",
     "startDate": "2021-09-15",
     "note": "There would be no more \"NFTs\" after this point",
     "defaultVersionIndex": 0,

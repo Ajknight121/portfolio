@@ -285,27 +285,34 @@ export default function Gallery() {
         <a href="https://instagram.com/p/Dg2ZEFVRVPK/" target="_blank" rel="noopener noreferrer">
           https://instagram.com/p/Dg2ZEFVRVPK/
         </a>
-        <p>
-          There continue to be challenges between me and feeling like i'm truly living my life,
-          namely lack of job and car troubles. But I have been building a greater sense of
-          invigoration embracing <b>ALL</b> the things I love and showing it. I've had the nagging
-          conception that I must appear always cool and perfect on social media but that place is not
-          real.
+        <div>
+          <p>
+            There continue to be challenges between me and feeling like i'm truly living my life,
+            namely the dark souls hollowing job search process and car troubles. But I have been building a greater sense of
+            invigoration embracing <b>ALL</b> the things I love and showing it. I've had nagging
+            conceptions about social media that ultimatly led to believing I must always manage a cool and lowkey presense on social media but that place is not
+            real.
+          </p>
           <p>
             I love art & music, I love dramatic and funny things, and I love all those guys with
-            paws and claws. I want to wake up to do things I love to do, I want my work to be done
+            paws and claws! I want to wake up to do things I love to do, I want my work to be done
             for more chances to do things I love. I'm not an introvert and also no extrovert but I
             love my friends and I'd like to share more of my things even when they are incomplete
             and be able to talk about them!
           </p>
-          <p>Would I like if this site instead was flooded with people? <YesNo
+          <p>
+            Would I like if all the world saw my me and my art at this point?{" "}
+            <YesNo
               style={{ fontWeight: "bolder" }}
               styleYes={{ color: "red" }}
               styleNo={{ color: "green" }}
-            />.</p>{" "}
-          
-             But I don't care as I've done this art and will continue to do art firstly for myself.
-        </p>
+            />
+            .
+          </p>
+          <p>
+            But I don't care as I've created this art and will continue to create art firstly for myself.
+          </p>
+        </div>
       </div>
 
       {expanded && (
