@@ -11,6 +11,8 @@ import Resume from "./pages/Resume";
 import Social from "./pages/Social";
 import Gallery from "./pages/Gallery";
 
+const GALLERY_VISIBLE_STORAGE_KEY = "galleryVisible";
+
 function isGalleryPath(pathname: string): boolean {
   const normalized = pathname.replace(/\/+$/, "").toLowerCase();
   return normalized === "/gallery";
@@ -21,9 +23,12 @@ function App() {
   const [navExpanded, setNavExpanded] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  const [showGalleryNav, setShowGalleryNav] = useState(() =>
-    isGalleryPath(location.pathname)
-  );
+  const [showGalleryNav, setShowGalleryNav] = useState(() => {
+    if (isGalleryPath(location.pathname)) {
+      return true;
+    }
+    return localStorage.getItem(GALLERY_VISIBLE_STORAGE_KEY) === "true";
+  });
 
   const [theme, setTheme] = useState(() => {
     const storedTheme = localStorage.getItem("theme");
@@ -57,6 +62,12 @@ function App() {
       setShowGalleryNav(true);
     }
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (showGalleryNav) {
+      localStorage.setItem(GALLERY_VISIBLE_STORAGE_KEY, "true");
+    }
+  }, [showGalleryNav]);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
