@@ -1,11 +1,57 @@
 [
   {
-    "id": "flappy-bird",
-    "title": "Hii! still working on this one!",
-    "startDate": "2026-12-14",
-    "note": "Flappy bird",
+    "id": "upside-bird",
+    "title": "Upside Bird",
+    "startDate": "2026-12-30",
+    "endDate": "2026-12-30",
+    "note": "",
     "defaultVersionIndex": 0,
     "versions": [
+      {
+        "id": "v-1798613582112-3",
+        "src": "/art/upside-bird/upside-bird-full-hole.png",
+        "type": "image",
+        "label": "upside bird - hole",
+        "date": "2026-12-30"
+      },
+      {
+        "id": "v-1798613582111-1",
+        "src": "/art/upside-bird/upside-bird.png",
+        "type": "image",
+        "label": "upside bird",
+        "date": "2026-12-29"
+      },
+      {
+        "id": "v-1798613582112-2",
+        "src": "/art/upside-bird/upside-bird-full.png",
+        "type": "image",
+        "label": "upside bird",
+        "date": "2026-12-30"
+      },
+      {
+        "id": "v-1798613582112-4",
+        "src": "/art/upside-bird/upside-bird-full-shatter.png",
+        "type": "image",
+        "label": "upside bird - shatter",
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "id": "flappy-bird",
+    "title": "Bird trot",
+    "startDate": "2026-12-14",
+    "endDate": "2026-12-20",
+    "note": "",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1798613523285-1",
+        "src": "/art/flappy-bird/flappy-bird-1.3.gif",
+        "type": "image",
+        "label": "flappy bird 1.3",
+        "date": "2026-12-20"
+      },
       {
         "id": "v-1797319986342-1",
         "src": "/art/flappy-bird/flappy-bird-1.1.gif",
@@ -21,6 +67,23 @@
         "date": "2026-12-14"
       }
     ]
+  },
+  {
+    "id": "out-the-bag",
+    "title": "Out the bag",
+    "startDate": "2026-12-17",
+    "note": "",
+    "defaultVersionIndex": 0,
+    "versions": [
+      {
+        "id": "v-1798613667694-1",
+        "src": "/art/out-the-bag/out-the-bag.png",
+        "type": "image",
+        "label": "out the bag",
+        "date": "2026-12-17"
+      }
+    ],
+    "isPrivate": true
   },
   {
     "id": "spotify-playlist-covers",
